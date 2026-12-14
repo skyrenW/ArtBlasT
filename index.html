@@ -1,0 +1,1917 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<meta name="theme-color" content="#0b0d13">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>ArtBlast — 15 Ünlü Tablo</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg-0:#090b10;
+  --bg-1:#10141d;
+  --bg-2:#171c28;
+  --fg:#f3f5f8;
+  --muted:#949cb0;
+  --line:rgba(255,255,255,0.09);
+  --line-strong:rgba(255,255,255,0.18);
+  --acc:#7c5cff;
+  --acc-2:#5b3df5;
+  --eco:#10b981;
+  --gold:#f59e0b;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0;min-height:100%}
+body{
+  background:
+    radial-gradient(ellipse 80% 45% at 50% -8%, rgba(124,92,255,0.22), transparent 65%),
+    radial-gradient(ellipse 55% 40% at 88% 18%, rgba(16,185,129,0.11), transparent 60%),
+    linear-gradient(180deg, #090b10 0%, #0d1018 55%, #090b10 100%) fixed;
+  color:var(--fg);
+  font-family:'Plus Jakarta Sans',system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  width:100%;
+  max-width:520px;
+  margin:0 auto;
+  min-height:100dvh;
+  padding:env(safe-area-inset-top,14px) 16px env(safe-area-inset-bottom,20px);
+  -webkit-user-select:none;
+  user-select:none;
+  overflow-x:hidden;
+}
+@media (min-width: 768px) {
+  body {
+    max-width: 1160px;
+    padding: 24px 32px;
+  }
+}
+[hidden]{display:none!important}
+h1,h2,h3,.title-font{
+  font-family:'Space Grotesk','Plus Jakarta Sans',system-ui,sans-serif;
+  letter-spacing:-0.025em;
+}
+h1{
+  font-size:36px;font-weight:700;text-align:center;
+  margin:6px 0 4px;
+  background:linear-gradient(135deg,#ffffff 25%,#b9a8ff 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.sub{
+  text-align:center;color:var(--muted);
+  font-weight:600;font-size:13.5px;margin:0 0 18px;letter-spacing:-0.01em;
+}
+button,label.btn{
+  font-family:'Plus Jakarta Sans',system-ui,sans-serif;
+  border:0;cursor:pointer;color:inherit;
+}
+
+.stats-pill{
+  display:flex;justify-content:center;gap:10px;margin-bottom:20px;flex-wrap:wrap;
+}
+.pill-item{
+  background:rgba(22,27,39,0.88);
+  border:1px solid var(--line-strong);
+  border-radius:14px;
+  padding:7px 14px 7px 10px;
+  font-weight:700;
+  font-size:13px;
+  display:flex;align-items:center;gap:8px;
+  box-shadow:0 8px 20px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+.pill-badge{
+  width:24px;height:24px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+  flex:none;
+}
+.pill-badge.trophy{background:rgba(124,92,255,0.18);color:#a78bfa;border:1px solid rgba(124,92,255,0.35)}
+.pill-badge.gold{
+  background:rgba(245,158,11,0.16);
+  border:1px solid rgba(245,158,11,0.35);
+  color:#fbbf24;font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13px;
+}
+.pill-badge.eco-b{
+  background:rgba(16,185,129,0.16);
+  border:1px solid rgba(16,185,129,0.35);
+  color:#34d399;
+}
+
+a.pill-item, button.pill-item{
+  text-decoration:none;color:inherit;cursor:pointer;
+  transition:transform .14s ease,border-color .14s ease,background .14s ease;
+}
+a.pill-item:hover, button.pill-item:hover{
+  transform:translateY(-2px);
+  border-color:rgba(124,92,255,0.6);
+  background:rgba(32,39,56,0.95);
+}
+.pill-badge.dl-b{
+  background:rgba(56,189,248,0.16);
+  border:1px solid rgba(56,189,248,0.38);
+  color:#38bdf8;
+}
+
+
+.lv{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:12px;
+}
+@media (min-width: 640px) {
+  .lv { grid-template-columns: repeat(3, 1fr); gap: 14px; }
+}
+@media (min-width: 900px) {
+  .lv { grid-template-columns: repeat(5, 1fr); gap: 14px; }
+}
+
+.lc{
+  background:linear-gradient(180deg, rgba(24,29,43,0.92) 0%, rgba(16,20,30,0.95) 100%);
+  border:1px solid var(--line);
+  border-radius:18px;
+  padding:12px 10px;
+  text-align:center;
+  cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;gap:6px;
+  box-shadow:0 10px 24px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.05);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  position:relative;
+}
+.lc:hover:not(.locked){
+  transform:translateY(-3px);
+  border-color:rgba(124,92,255,0.55);
+  box-shadow:0 14px 28px rgba(0,0,0,0.45),0 0 0 1px rgba(124,92,255,0.2);
+}
+.lc:active:not(.locked){transform:translateY(0)}
+.lc.locked{opacity:.52;cursor:not-allowed;filter:grayscale(.65)}
+.lc canvas{
+  width:100%;max-width:116px;aspect-ratio:1/1;
+  border-radius:12px;
+  border:1px solid rgba(255,255,255,0.12);
+  background:#0b0e14;
+  box-shadow:0 6px 14px rgba(0,0,0,0.45);
+}
+.lc b{
+  font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;
+  font-size:13.5px;font-weight:700;color:var(--fg);
+  line-height:1.2;letter-spacing:-0.015em;
+}
+.lc small{color:var(--muted);font-weight:600;font-size:11px}
+.lc .stars-mini{font-size:13px;color:#fbbf24;letter-spacing:2px;height:16px}
+.lock-badge{
+  position:absolute;top:9px;right:9px;
+  background:rgba(11,14,21,0.85);
+  border:1px solid var(--line-strong);
+  color:var(--muted);
+  width:26px;height:26px;border-radius:8px;
+  display:flex;align-items:center;justify-content:center;
+}
+
+.custom-section{
+  margin-top:20px;
+  background:linear-gradient(180deg, rgba(22,27,40,0.92) 0%, rgba(15,19,29,0.96) 100%);
+  border:1px solid var(--line-strong);
+  border-radius:22px;
+  padding:16px 18px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.4),inset 0 1px 0 rgba(255,255,255,0.06);
+}
+@media (min-width: 768px) {
+  .custom-section {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+  }
+  .custom-section .upload-btn { margin-bottom: 0; flex: 1; }
+  .custom-section .grid-wrap { flex: 1; }
+}
+.upload-btn{
+  display:flex;align-items:center;justify-content:center;gap:12px;
+  background:linear-gradient(135deg,#7c5cff 0%,#5b3df5 100%);
+  color:#fff;
+  border-radius:14px;
+  padding:13px 16px;
+  box-shadow:0 8px 20px rgba(91,61,245,0.35),inset 0 1px 0 rgba(255,255,255,0.28);
+  transition:transform .14s ease,filter .14s ease;
+  margin-bottom:14px;
+}
+.upload-btn:hover{filter:brightness(1.06)}
+.upload-btn:active{transform:translateY(2px)}
+.upload-btn b{
+  font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;
+  font-size:15px;font-weight:700;display:block;letter-spacing:-0.015em;
+}
+.upload-btn small{font-size:11.5px;opacity:.9;font-weight:600}
+
+.grid-picker-label{
+  font-size:11.5px;font-weight:700;color:var(--muted);
+  text-transform:uppercase;letter-spacing:0.06em;
+  margin-bottom:8px;display:flex;justify-content:space-between;align-items:center;
+}
+.grid-pills{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.gp{
+  background:rgba(12,15,23,0.85);
+  border:1px solid var(--line);
+  border-radius:12px;
+  padding:8px 4px;text-align:center;
+  transition:all .15s ease;
+}
+.gp:hover{border-color:rgba(255,255,255,0.22)}
+.gp strong{
+  display:block;font-family:'Space Grotesk',sans-serif;
+  font-size:13.5px;font-weight:700;color:var(--fg);
+}
+.gp span{
+  display:block;font-size:10px;
+  font-weight:700;color:var(--muted);margin-top:1px;
+}
+.gp.active{
+  background:rgba(124,92,255,0.18);
+  border-color:#7c5cff;
+  box-shadow:0 0 0 1px rgba(124,92,255,0.35);
+}
+.gp.active strong{color:#c4b5fd}
+.gp.active span{color:#a78bfa}
+
+.game-layout{
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  width:100%;
+}
+.left-col{width:100%;display:flex;flex-direction:column;align-items:center}
+.right-col{width:100%;display:flex;flex-direction:column}
+
+@media (min-width: 768px) and (orientation: landscape), (min-width: 820px) {
+  .game-layout {
+    flex-direction: row;
+    align-items: stretch;
+    justify-content: center;
+    gap: 24px;
+    min-height: calc(100dvh - 48px);
+  }
+  .left-col {
+    flex: 1.25;
+    justify-content: center;
+  }
+  .right-col {
+    flex: 0.95;
+    max-width: 390px;
+    justify-content: space-between;
+    background: rgba(18, 22, 34, 0.78);
+    border: 1px solid var(--line-strong);
+    border-radius: 24px;
+    padding: 16px;
+    box-shadow: 0 16px 36px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.05);
+  }
+}
+
+/* Modern Dark HUD / Seviye Barı */
+.hud-bar{
+  width:100%;
+  display:flex;align-items:center;gap:10px;
+  background:linear-gradient(180deg, rgba(24,29,43,0.94) 0%, rgba(15,19,29,0.96) 100%);
+  border:1px solid var(--line-strong);
+  border-radius:20px;
+  padding:8px 10px;
+  margin:4px 0 14px;
+  box-shadow:0 12px 28px rgba(0,0,0,0.45),inset 0 1px 0 rgba(255,255,255,0.07);
+}
+.stage-chip{
+  display:flex;align-items:center;gap:9px;
+  background:rgba(124,92,255,0.14);
+  border:1px solid rgba(124,92,255,0.35);
+  border-radius:14px;
+  padding:6px 11px;
+  flex:none;
+}
+.stage-ring{
+  position:relative;
+  width:34px;height:34px;border-radius:50%;
+  background:conic-gradient(#7c5cff var(--p,0%), rgba(255,255,255,0.1) 0);
+  display:flex;align-items:center;justify-content:center;
+}
+.stage-ring:before{
+  content:"";position:absolute;inset:3px;border-radius:50%;
+  background:#141824;
+}
+.stage-ring b{
+  position:relative;
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:700;color:#fff;
+}
+.stage-meta{display:flex;flex-direction:column;line-height:1.15}
+.stage-meta small{
+  font-size:10px;font-weight:700;letter-spacing:0.06em;
+  text-transform:uppercase;color:#a78bfa;
+}
+.stage-meta span{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:13px;font-weight:700;color:var(--fg);
+  max-width:118px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.prog-wrap{
+  flex:1;min-width:68px;
+  display:flex;flex-direction:column;gap:5px;
+}
+.prog-head{
+  display:flex;justify-content:space-between;align-items:center;
+  font-size:11px;font-weight:700;color:var(--muted);
+}
+.prog-head b{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:12.5px;color:#34d399;
+}
+.pb{
+  width:100%;height:8px;border-radius:999px;
+  background:rgba(255,255,255,0.08);
+  overflow:hidden;position:relative;
+}
+.pb i{
+  display:block;height:100%;width:0;
+  background:linear-gradient(90deg,#7c5cff 0%,#10b981 100%);
+  transition:width .28s cubic-bezier(.34,1.56,.64,1);
+  border-radius:999px;
+}
+.coin{
+  display:flex;align-items:center;gap:6px;
+  background:rgba(245,158,11,0.12);
+  border:1px solid rgba(245,158,11,0.3);
+  border-radius:12px;
+  padding:6px 10px;
+  font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:13.5px;
+  color:#fbbf24;
+  white-space:nowrap;
+}
+.coin-dot{
+  width:18px;height:18px;border-radius:6px;
+  background:linear-gradient(135deg,#fcd34d,#f59e0b);
+  display:flex;align-items:center;justify-content:center;
+  color:#1f1300;font-style:normal;font-size:11px;font-weight:800;
+}
+.menu-btn{
+  width:38px;height:38px;border-radius:12px;
+  background:rgba(255,255,255,0.06);
+  border:1px solid var(--line-strong);
+  display:flex;align-items:center;justify-content:center;
+  color:var(--fg);flex:none;
+  transition:background .15s ease,transform .1s ease;
+}
+.menu-btn:hover{background:rgba(255,255,255,0.12)}
+.menu-btn:active{transform:translateY(1px)}
+
+#frame{
+  border:1px solid var(--line-strong);
+  border-radius:22px;
+  background:linear-gradient(180deg, rgba(22,27,41,0.9) 0%, rgba(13,16,25,0.95) 100%);
+  padding:10px;
+  box-shadow:0 20px 44px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.08);
+  display:flex;justify-content:center;
+  position:relative;margin-bottom:8px;
+}
+#board{
+  position:relative;
+  background-color:#0e121b;
+  border-radius:12px;
+  overflow:hidden;
+  box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06);
+}
+#ghost{
+  position:absolute;inset:0;
+  background-size:100% 100%;
+  opacity:.36;
+  filter:contrast(1.06) saturate(1.08);
+  transition:opacity 1.5s ease;
+}
+#pat{position:absolute;inset:0}
+
+.cap{
+  position:absolute;
+  border-radius:50%;
+  box-shadow:
+    0 3px 6px rgba(0,0,0,0.6),
+    0 0 0 1.5px rgba(255,255,255,0.18),
+    inset 0 2px 3px rgba(255,255,255,0.45),
+    inset 0 -2.5px 4px rgba(0,0,0,0.45);
+}
+.cap:before{
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  background:repeating-conic-gradient(
+    rgba(0,0,0,.38) 0deg 7deg,
+    rgba(255,255,255,.28) 7deg 15deg
+  );
+  -webkit-mask:radial-gradient(circle, transparent 74%, #000 77%);
+  mask:radial-gradient(circle, transparent 74%, #000 77%);
+}
+.cap:after{
+  content:"";
+  position:absolute;
+  inset:13%;
+  border-radius:50%;
+  border:1px solid rgba(255,255,255,.32);
+  box-shadow:inset 0 0 0 1px rgba(0,0,0,.22);
+  background:radial-gradient(circle at 30% 25%, rgba(255,255,255,.38), transparent 48%);
+}
+
+.pop{animation:pop .32s cubic-bezier(.34,1.56,.64,1)}
+@keyframes pop{from{transform:scale(1.36);opacity:0}to{transform:scale(1);opacity:1}}
+
+.gl{
+  position:absolute;
+  background:rgba(124,92,255,0.28);
+  outline:2px solid #a78bfa;
+  box-shadow:0 0 14px rgba(124,92,255,0.75);
+  border-radius:50%;
+  z-index:2;
+}
+#board.done .cap{opacity:0;transition:opacity 1.5s ease}
+#board.done #ghost{opacity:1;transition:opacity 1.5s ease}
+
+.eco-toast{
+  position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);
+  font-family:'Space Grotesk','Plus Jakarta Sans',sans-serif;font-weight:700;font-size:15.5px;
+  color:#fff;
+  background:linear-gradient(135deg,#7c5cff 0%,#059669 100%);
+  border:1px solid rgba(255,255,255,0.35);border-radius:999px;
+  padding:6px 16px;pointer-events:none;z-index:10;
+  white-space:nowrap;
+  box-shadow:0 10px 24px rgba(0,0,0,0.5);
+  animation:ecoFly .95s cubic-bezier(.22,1,.36,1) forwards;
+}
+@keyframes ecoFly{
+  0%{opacity:0;transform:translate(-50%,-15%) scale(.75)}
+  25%{opacity:1;transform:translate(-50%,-50%) scale(1.04)}
+  100%{opacity:0;transform:translate(-50%,-135%) scale(.95)}
+}
+
+.sp{
+  position:absolute;width:8px;height:8px;border-radius:50%;
+  background:#a78bfa;pointer-events:none;z-index:5;
+  animation:sp .65s ease-out forwards;
+}
+@keyframes sp{to{transform:translate(var(--x),var(--y)) scale(0);opacity:0}}
+
+#tray{
+  margin:10px 0 12px;
+  background:rgba(12,15,24,0.72);
+  border:1px solid var(--line);
+  border-radius:18px;
+  min-height:124px;
+  display:flex;justify-content:space-around;align-items:center;
+  padding:10px 8px;gap:6px;
+}
+@media (min-width: 768px) and (orientation: landscape), (min-width: 820px) {
+  #tray {
+    margin: 0;
+    flex: 1;
+    flex-direction: column;
+    justify-content: space-evenly;
+    min-height: 240px;
+  }
+}
+.slot{
+  touch-action:none;cursor:grab;position:relative;padding:8px;
+  animation:fl 2.4s ease-in-out infinite;
+}
+.slot:nth-child(2){animation-delay:.4s}
+.slot:nth-child(3){animation-delay:.8s}
+@keyframes fl{50%{transform:translateY(-4px)}}
+#fl{position:fixed;pointer-events:none;z-index:20;filter:drop-shadow(0 12px 16px rgba(0,0,0,0.65))}
+
+.tb{
+  display:flex;justify-content:space-around;gap:10px;
+  padding:4px 2px;
+}
+.tb button{
+  flex:1;height:56px;border-radius:14px;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;
+  border:1px solid var(--line-strong);
+  transition:transform .12s ease,filter .12s ease,border-color .12s ease;
+}
+.tb button svg{width:23px;height:23px;stroke-width:2.2}
+.tb button:hover{border-color:rgba(255,255,255,0.28);filter:brightness(1.08)}
+.tb button:active{transform:translateY(2px)}
+#bu{background:rgba(26,32,48,0.92);color:#e2e8f0}
+#bt{background:rgba(239,68,68,0.16);border-color:rgba(239,68,68,0.35);color:#fca5a5}
+#bh{background:rgba(245,158,11,0.16);border-color:rgba(245,158,11,0.35);color:#fcd34d}
+#bm{background:rgba(124,92,255,0.2);border-color:rgba(124,92,255,0.42);color:#c4b5fd}
+
+.cost-tag{
+  position:absolute;top:-7px;right:4px;
+  background:#0b0e15;color:#fbbf24;
+  font-family:'Space Grotesk',sans-serif;font-size:10.5px;font-weight:700;
+  padding:1px 6px;border-radius:999px;
+  border:1px solid rgba(255,255,255,0.16);
+}
+
+#res{
+  position:fixed;inset:0;
+  background:rgba(5,7,12,0.82);
+  backdrop-filter:blur(8px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:30;padding:20px;
+  animation:fadeIn .28s ease;
+}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+.win-card{
+  background:linear-gradient(180deg,#191f2e 0%,#10141f 100%);
+  border:1px solid var(--line-strong);
+  border-radius:24px;
+  padding:24px 20px 22px;
+  text-align:center;
+  max-width:340px;width:100%;
+  box-shadow:0 24px 54px rgba(0,0,0,0.65),inset 0 1px 0 rgba(255,255,255,0.1);
+  position:relative;
+  animation:cardPop .4s cubic-bezier(.34,1.56,.64,1);
+}
+@keyframes cardPop{from{transform:scale(.85) translateY(18px);opacity:0}to{transform:scale(1) translateY(0);opacity:1}}
+.ribbon{
+  background:linear-gradient(135deg,#7c5cff 0%,#10b981 100%);
+  color:#fff;
+  font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;
+  letter-spacing:0.04em;
+  padding:6px 18px;border-radius:999px;
+  display:inline-block;
+  margin-bottom:10px;
+  box-shadow:0 6px 18px rgba(124,92,255,0.35);
+}
+.win-art{
+  width:118px;height:118px;margin:4px auto 10px;
+  border-radius:16px;border:1px solid var(--line-strong);
+  box-shadow:0 10px 24px rgba(0,0,0,0.5);
+  object-fit:cover;display:block;
+}
+.st-row{display:flex;justify-content:center;gap:8px;margin:6px 0}
+.st-item{
+  font-size:34px;color:rgba(255,255,255,0.14);
+  transition:transform .38s cubic-bezier(.34,1.56,.64,1),color .28s;
+  transform:scale(.6);
+}
+.st-item.on{
+  color:#fbbf24;
+  text-shadow:0 0 16px rgba(251,191,36,0.55);
+  transform:scale(1.06);
+}
+.win-title{
+  font-family:'Space Grotesk',sans-serif;font-size:20px;font-weight:700;
+  margin:4px 0;color:var(--fg);
+}
+.win-eco{font-size:12.5px;font-weight:700;color:#34d399;margin-bottom:6px}
+.win-stats{
+  background:rgba(255,255,255,0.05);
+  border:1px solid var(--line);
+  border-radius:14px;padding:9px 12px;
+  margin:8px 0 14px;font-size:13px;font-weight:700;color:var(--muted);
+  display:flex;justify-content:space-around;
+}
+.win-stats span b{color:var(--fg)}
+.btn-row{display:flex;gap:10px;justify-content:center}
+.pri{
+  flex:1;background:linear-gradient(135deg,#7c5cff 0%,#5b3df5 100%);
+  color:#fff;border-radius:14px;padding:12px 16px;
+  font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:700;
+  box-shadow:0 8px 20px rgba(91,61,245,0.35);
+}
+.sec{
+  background:rgba(255,255,255,0.07);
+  border:1px solid var(--line-strong);
+  color:var(--fg);border-radius:14px;padding:12px 16px;
+  font-family:'Space Grotesk',sans-serif;font-size:14.5px;font-weight:700;
+}
+
+.confetti{
+  position:fixed;width:9px;height:13px;top:-20px;z-index:40;
+  pointer-events:none;border-radius:2px;
+  animation:confFall linear forwards;
+}
+@keyframes confFall{to{transform:translateY(105vh) rotate(720deg);opacity:.9}}
+
+#dlModal{
+  position:fixed;inset:0;
+  background:rgba(5,7,12,0.84);
+  backdrop-filter:blur(10px);
+  display:flex;align-items:center;justify-content:center;
+  z-index:50;padding:18px;
+  animation:fadeIn .22s ease;
+}
+.dl-box{
+  width:100%;max-width:520px;
+  background:linear-gradient(180deg,#1a2030 0%,#10141f 100%);
+  border:1px solid var(--line-strong);
+  border-radius:24px;
+  padding:22px 20px;
+  box-shadow:0 24px 56px rgba(0,0,0,0.7),inset 0 1px 0 rgba(255,255,255,0.08);
+  color:var(--fg);
+}
+.dl-top{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  margin-bottom:14px;
+}
+.dl-top h2{font-size:20px;font-weight:700;margin:0}
+.dl-close{
+  width:34px;height:34px;border-radius:10px;
+  background:rgba(255,255,255,0.08);border:1px solid var(--line-strong);
+  color:var(--fg);font-size:16px;font-weight:700;
+  display:flex;align-items:center;justify-content:center;
+}
+.dl-cards{display:grid;grid-template-columns:1fr;gap:12px}
+@media(min-width:560px){.dl-cards{grid-template-columns:1fr 1fr}}
+.dl-panel{
+  background:rgba(12,15,24,0.82);
+  border:1px solid var(--line);
+  border-radius:16px;padding:14px;
+  display:flex;flex-direction:column;justify-content:space-between;gap:10px;
+}
+.dl-panel b{font-family:'Space Grotesk',sans-serif;font-size:15px;display:block}
+.dl-panel small{font-size:12px;color:var(--muted);line-height:1.4;display:block;margin-top:3px}
+.dl-act{
+  width:100%;padding:10px 12px;border-radius:12px;
+  font-family:'Space Grotesk',sans-serif;font-size:13px;font-weight:700;
+  text-align:center;text-decoration:none;display:block;
+}
+.dl-act.pc{background:linear-gradient(135deg,#7c5cff 0%,#5b3df5 100%);color:#fff}
+.dl-act.gp{background:linear-gradient(135deg,#10b981 0%,#059669 100%);color:#fff}
+.dl-act.web{background:rgba(255,255,255,0.08);border:1px solid var(--line-strong);color:var(--fg)}
+.dl-status{
+  margin-top:12px;padding:10px 13px;border-radius:12px;
+  background:rgba(124,92,255,0.12);border:1px solid rgba(124,92,255,0.32);
+  font-size:12px;font-weight:600;color:#e2e8f0;line-height:1.45;
+}
+
+
+#splash{
+  position:fixed;inset:0;z-index:45;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  background:
+    radial-gradient(circle at 18% 16%, rgba(139,92,246,0.36), transparent 48%),
+    radial-gradient(circle at 84% 22%, rgba(168,85,247,0.24), transparent 45%),
+    radial-gradient(circle at 50% 90%, rgba(16,185,129,0.14), transparent 52%),
+    linear-gradient(160deg, #090712 0%, #120d24 52%, #090b12 100%);
+  overflow-y:auto;
+  transition:opacity .28s ease, transform .28s ease;
+}
+#splash.leaving{
+  opacity:0;
+  transform:scale(1.02);
+  pointer-events:none;
+}
+.sp-wrap{
+  width:100%;max-width:740px;
+  background:linear-gradient(180deg, rgba(28,21,49,0.9) 0%, rgba(14,12,26,0.96) 100%);
+  border:1px solid rgba(167,139,250,0.3);
+  border-radius:28px;
+  padding:28px 22px 24px;
+  box-shadow:
+    0 28px 70px rgba(0,0,0,0.72),
+    0 0 0 1px rgba(124,92,255,0.16),
+    inset 0 1px 0 rgba(255,255,255,0.12);
+  position:relative;
+  overflow:hidden;
+}
+@media(min-width:640px){
+  .sp-wrap{padding:36px 34px 30px;border-radius:32px}
+}
+.sp-glow{
+  position:absolute;width:290px;height:290px;border-radius:50%;
+  background:radial-gradient(circle, rgba(124,92,255,0.36), transparent 70%);
+  top:-100px;right:-75px;pointer-events:none;
+}
+.sp-toprow{
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;
+}
+.sp-badge{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 13px;border-radius:999px;
+  background:rgba(124,92,255,0.18);
+  border:1px solid rgba(167,139,250,0.38);
+  color:#ddd6fe;font-size:12px;font-weight:700;letter-spacing:0.03em;
+}
+.sp-dot{
+  width:8px;height:8px;border-radius:50%;
+  background:#a78bfa;box-shadow:0 0 10px #a78bfa;
+}
+.sp-maker{
+  display:inline-flex;align-items:center;gap:6px;
+  padding:6px 12px;border-radius:999px;
+  background:rgba(16,185,129,0.12);
+  border:1px solid rgba(52,211,153,0.32);
+  color:#a7f3d0;font-size:12px;font-weight:700;
+}
+.sp-maker b{color:#ffffff;font-family:'Space Grotesk',sans-serif}
+
+.sp-hero{
+  display:flex;flex-direction:column;gap:22px;margin-top:18px;
+}
+@media(min-width:680px){
+  .sp-hero{flex-direction:row;align-items:center;justify-content:space-between;gap:28px}
+}
+.sp-title{
+  font-family:'Space Grotesk',sans-serif;
+  font-size:40px;line-height:1.05;font-weight:700;margin:0;
+  background:linear-gradient(135deg,#ffffff 15%,#d8b4fe 58%,#818cf8 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+@media(min-width:640px){.sp-title{font-size:48px}}
+.sp-desc{
+  margin:12px 0 0;color:#cbd5e1;font-size:14.5px;line-height:1.6;max-width:440px;
+}
+
+.sp-emblem{
+  flex:none;align-self:center;
+  width:162px;height:162px;border-radius:26px;
+  background:linear-gradient(150deg, rgba(124,92,255,0.22), rgba(16,185,129,0.12), rgba(20,15,40,0.95));
+  border:1px solid rgba(196,181,253,0.35);
+  padding:13px;
+  display:grid;grid-template-columns:repeat(3,1fr);gap:8px;
+  box-shadow:0 18px 38px rgba(76,29,149,0.45),inset 0 1px 0 rgba(255,255,255,0.16);
+  animation:spFloat 3.6s ease-in-out infinite;
+}
+@keyframes spFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+.sp-mcap{
+  border-radius:50%;
+  box-shadow:inset 0 2px 3px rgba(255,255,255,0.45),inset 0 -2.5px 4px rgba(0,0,0,0.48),0 4px 10px rgba(0,0,0,0.42);
+}
+.m-v{background:radial-gradient(circle at 32% 28%,#ddd6fe,#7c5cff 65%,#4c1d95)}
+.m-g{background:radial-gradient(circle at 32% 28%,#fef08a,#f59e0b 65%,#b45309)}
+.m-b{background:radial-gradient(circle at 32% 28%,#93c5fd,#2563eb 65%,#1e3a8a)}
+.m-e{background:radial-gradient(circle at 32% 28%,#6ee7b7,#10b981 65%,#065f46)}
+.m-r{background:radial-gradient(circle at 32% 28%,#fda4af,#e11d48 65%,#881337)}
+
+.sp-feats{
+  display:grid;grid-template-columns:1fr;gap:10px;margin-top:24px;
+}
+@media(min-width:640px){.sp-feats{grid-template-columns:repeat(3,1fr);gap:12px}}
+.sp-feat{
+  background:rgba(15,12,28,0.75);
+  border:1px solid rgba(167,139,250,0.2);
+  border-radius:18px;padding:14px;
+}
+.sp-feat b{
+  display:block;font-family:'Space Grotesk',sans-serif;font-size:14px;color:#f5f3ff;margin-bottom:4px;
+}
+.sp-feat span{display:block;font-size:12.5px;color:#94a3b8;line-height:1.45}
+
+.sp-actions{
+  display:flex;flex-wrap:wrap;gap:12px;margin-top:24px;align-items:center;
+}
+.sp-start{
+  flex:1;min-width:210px;
+  padding:14px 22px;border-radius:16px;
+  background:linear-gradient(135deg,#8b5cf6 0%,#6d28d9 55%,#4f46e5 100%);
+  color:#fff;font-family:'Space Grotesk',sans-serif;font-size:15.5px;font-weight:700;
+  box-shadow:0 12px 28px rgba(109,40,217,0.48),inset 0 1px 0 rgba(255,255,255,0.28);
+  transition:transform .14s ease,filter .14s ease;
+}
+.sp-start:hover{filter:brightness(1.08);transform:translateY(-2px)}
+.sp-start:active{transform:translateY(1px)}
+.sp-subbtn{
+  padding:14px 18px;border-radius:16px;
+  background:rgba(167,139,250,0.12);
+  border:1px solid rgba(167,139,250,0.34);
+  color:#ede9fe;font-family:'Space Grotesk',sans-serif;font-size:14px;font-weight:700;
+  transition:background .14s ease,border-color .14s ease;
+}
+.sp-subbtn:hover{background:rgba(167,139,250,0.2);border-color:rgba(196,181,253,0.55)}
+
+</style>
+</head>
+<body>
+
+
+<div id="splash" role="dialog" aria-label="ArtBlast Tanıtım Ekranı">
+  <div class="sp-wrap">
+    <div class="sp-glow"></div>
+    <div class="sp-toprow">
+      <span class="sp-badge"><span class="sp-dot"></span>Geri Dönüşüm &amp; Sanat Bulmacası</span>
+      <span class="sp-maker">Yapımcı: <b>kaanorl_</b></span>
+    </div>
+    <div class="sp-hero">
+      <div>
+        <h2 class="sp-title">ArtBlast</h2>
+        <p class="sp-desc">
+          Geri dönüşüm kapaklarını doğru yerlere taşıyarak <b>15 ünlü tabloyu</b> adım adım ortaya çıkar.
+          İster klasik eserleri tamamla ister kendi fotoğrafını kapak bulmacasına dönüştür.
+        </p>
+      </div>
+      <div class="sp-emblem" aria-label="Kapak Mozaik Amblemi">
+        <span class="sp-mcap m-b"></span>
+        <span class="sp-mcap m-g"></span>
+        <span class="sp-mcap m-b"></span>
+        <span class="sp-mcap m-v"></span>
+        <span class="sp-mcap m-e"></span>
+        <span class="sp-mcap m-v"></span>
+        <span class="sp-mcap m-b"></span>
+        <span class="sp-mcap m-r"></span>
+        <span class="sp-mcap m-b"></span>
+      </div>
+    </div>
+
+    <div class="sp-feats">
+      <div class="sp-feat">
+        <b>15 Ünlü Tablo</b>
+        <span>Van Gogh, Da Vinci, Hokusai, Klimt ve daha fazlası artan ızgara zorluğuyla.</span>
+      </div>
+      <div class="sp-feat">
+        <b>Geri Dönüşüm &amp; Seri</b>
+        <span>Her kapak geri dönüşüme katkı sağlar; üst üste isabetlerle ekstra altın kazanırsın.</span>
+      </div>
+      <div class="sp-feat">
+        <b>Kendi Fotoğrafın</b>
+        <span>Galerinden seçtiğin görseli 10×10'dan 16×16'ya kadar kapaklara bölersin.</span>
+      </div>
+    </div>
+
+    <div class="sp-actions">
+      <button type="button" class="sp-start" id="enterAppBtn">Tablolara Geç &amp; Başla →</button>
+      <button type="button" class="sp-subbtn" id="splashPlayBtn">Google Play (Mobil)</button>
+    </div>
+  </div>
+</div>
+
+<div id="menu">
+  <h1>ArtBlast</h1>
+  <p class="sub">Geri dönüşüm kapaklarıyla 15 ünlü tabloyu tamamla</p>
+  <div class="stats-pill">
+    <div class="pill-item">
+      <span class="pill-badge trophy">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/>
+          <path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/>
+          <path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/>
+          <path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
+        </svg>
+      </span>
+      <span id="progText">Tablo 1 / 15</span>
+    </div>
+    <div class="pill-item">
+      <span class="pill-badge gold">$</span>
+      <span><b id="menuCoins">30</b> Altın</span>
+    </div>
+    <div class="pill-item">
+      <span class="pill-badge eco-b">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M7 19H4.815a1.83 1.83 0 0 1-1.57-.881 1.785 1.785 0 0 1-.004-1.784L7.196 9.5"/>
+          <path d="M11 19h8.203a1.83 1.83 0 0 0 1.556-.89 1.784 1.784 0 0 0 0-1.775l-1.226-2.12"/>
+          <path d="m14 16-3 3 3 3"/><path d="M8.293 13.596 7.196 9.5 3.1 10.598"/>
+          <path d="m9.344 5.811 1.093-1.892A1.83 1.83 0 0 1 11.985 3a1.784 1.784 0 0 1 1.546.888l3.943 6.843"/>
+          <path d="m13.378 9.633 4.096 1.098 1.097-4.096"/>
+        </svg>
+      </span>
+      <span><b id="recycledCount">0</b> Kapak</span>
+    </div>
+    <button type="button" class="pill-item" id="openSplashBtn" title="Başlangıç Ekranına Dön">
+      <span class="pill-badge trophy">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/>
+        </svg>
+      </span>
+      <span>Başlangıç</span>
+    </button>
+    <button type="button" class="pill-item dl-pill" id="openDlBtn" title="İndirme Ekranına Git">
+      <span class="pill-badge dl-b">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="7 10 12 15 17 10"/>
+          <line x1="12" y1="15" x2="12" y2="3"/>
+        </svg>
+      </span>
+      <span>İndir</span>
+    </button>
+  </div>
+
+  <div class="lv" id="lv"></div>
+
+  <div class="custom-section">
+    <label class="upload-btn">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+        <rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/>
+        <path d="m21 15-5-5L5 21"/>
+      </svg>
+      <div style="text-align:left">
+        <b>Kendi Fotoğrafını Kapaklara Dönüştür</b>
+        <small>Galerinden portre, manzara veya çizim seç</small>
+      </div>
+      <input id="ph" type="file" accept="image/*" hidden>
+    </label>
+
+    <div class="grid-wrap">
+      <div class="grid-picker-label">
+        <span>Özel Fotoğraf Izgara Boyutu</span>
+        <span id="gridHint">12 × 12 Kapak</span>
+      </div>
+      <div class="grid-pills" id="gridPills">
+        <button type="button" class="gp" data-v="10"><strong>10×10</strong><span>Kolay</span></button>
+        <button type="button" class="gp active" data-v="12"><strong>12×12</strong><span>Dengeli</span></button>
+        <button type="button" class="gp" data-v="14"><strong>14×14</strong><span>Detaylı</span></button>
+        <button type="button" class="gp" data-v="16"><strong>16×16</strong><span>Usta</span></button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="game" hidden>
+  <div class="game-layout">
+    <div class="left-col">
+      <div class="hud-bar">
+        <div class="stage-chip">
+          <div class="stage-ring" id="lbr"><b id="ln">1</b></div>
+          <div class="stage-meta">
+            <small>Tablo</small>
+            <span id="artStageName">Yıldızlı Gece</span>
+          </div>
+        </div>
+        <div class="prog-wrap">
+          <div class="prog-head">
+            <span>İlerleme</span>
+            <b id="pt">0%</b>
+          </div>
+          <div class="pb"><i id="pf"></i></div>
+        </div>
+        <div class="coin"><span class="coin-dot">$</span><span id="co">30</span></div>
+        <button class="menu-btn" id="mn" aria-label="Tablolar" title="Tablolar">
+          <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/>
+            <rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="frame">
+        <div id="board">
+          <div id="ghost"></div>
+          <div id="pat"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="right-col">
+      <div id="tray"></div>
+
+      <div class="tb">
+        <button id="bu" title="Son Hamleyi Geri Al">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5v0a5.5 5.5 0 0 1-5.5 5.5H11"/>
+          </svg>
+        </button>
+        <button id="bt" title="Parçayı Değiştir (2 Altın)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/>
+            <path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/>
+          </svg>
+          <span class="cost-tag">2</span>
+        </button>
+        <button id="bh" title="Yer İpucu Göster (5 Altın)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M15 14c.2-1 .7-1.7 1.5-2.5 1-.9 1.5-2.2 1.5-3.5A6 6 0 0 0 6 8c0 1 .2 2.2 1.5 3.5.7.7 1.3 1.5 1.5 2.5"/>
+            <path d="M9 18h6"/><path d="M10 22h4"/>
+          </svg>
+          <span class="cost-tag">5</span>
+        </button>
+        <button id="bm" title="Otomatik Yerleştir (12 Altın)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round">
+            <path d="m14.5 12.5-8 8a2.11 2.11 0 0 1-3-3l8-8"/>
+            <path d="m16 16 6-6"/><path d="m8 8 6-6"/><path d="m9 7 8 8"/><path d="m21 11-8-8"/>
+          </svg>
+          <span class="cost-tag">12</span>
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div id="dlModal" hidden>
+  <div class="dl-box">
+    <div class="dl-top">
+      <div>
+        <h2>ArtBlast — Mobil &amp; Web</h2>
+        <small style="color:var(--muted);font-size:12px">PC'de tarayıcıda akıcı web sürümü · Mobilde Google Play</small>
+      </div>
+      <button type="button" class="dl-close" id="closeDlModal" aria-label="Kapat">✕</button>
+    </div>
+    <div class="dl-cards">
+      <div class="dl-panel">
+        <div>
+          <b>Google Play Store (Mobil)</b>
+          <small>Android telefon ve tablette oyunu doğrudan Google Play üzerinden aç veya yükle.</small>
+        </div>
+        <a class="dl-act gp" id="playStoreLink" href="https://play.google.com/store/search?q=ArtBlast&c=apps" target="_blank" rel="noopener noreferrer">▶ Google Play Store'a Git</a>
+      </div>
+      <div class="dl-panel">
+        <div>
+          <b>Web Sürümü (Ücretsiz)</b>
+          <small>Kurulum gerektirmeden tarayıcıdan tam ekran oynamaya devam et.</small>
+        </div>
+        <button type="button" class="dl-act web" id="continueWebBtn">Tarayıcıda Devam Et</button>
+      </div>
+    </div>
+    <div class="dl-status" id="dlStatus">
+      Mobil cihazlarda <b>İndir</b> butonuna basıldığında doğrudan Google Play Store'a yönlendirilir.
+    </div>
+  </div>
+</div>
+
+<div id="res" hidden>
+  <div class="win-card">
+    <div class="ribbon">TABLO TAMAMLANDI</div>
+    <img id="winImg" class="win-art" alt="Tamamlanan Tablo">
+    <div class="st-row" id="stars">
+      <span class="st-item">★</span><span class="st-item">★</span><span class="st-item">★</span>
+    </div>
+    <h2 class="win-title" id="winName">Yıldızlı Gece</h2>
+    <div class="win-eco" id="winEco">144 Kapak Sanata Dönüştü</div>
+    <div class="win-stats">
+      <span>Süre: <b id="rdTime">0:42</b></span>
+      <span>Ödül: <b id="rdBonus">+15 Altın</b></span>
+    </div>
+    <div class="btn-row">
+      <button class="sec" id="mn2">Tablolar</button>
+      <button class="pri" id="nx">Sonraki Tablo</button>
+    </div>
+  </div>
+</div>
+
+<script>
+var $=function(i){return document.getElementById(i)},B=$("board");
+var cols,rows,s,url,pcs,q,tray,hist,placed,total,lvl,fl=null,dr=null,gl=[],t0,fin,streak=0;
+var customCols=12;
+
+var saveData={unlocked:1,coins:30,stars:{},recycled:0};
+try{
+  var raw=localStorage.getItem("artblast_v1");
+  if(raw)saveData=Object.assign(saveData,JSON.parse(raw));
+}catch(e){}
+function persist(){
+  try{localStorage.setItem("artblast_v1",JSON.stringify(saveData))}catch(e){}
+}
+
+function cv(){var c=document.createElement("canvas");c.width=c.height=600;return c}
+function bg(x,c){x.fillStyle=c;x.fillRect(0,0,600,600)}
+
+var L=[
+  {
+    n:"Yıldızlı Gece (Van Gogh)",
+    short:"Yıldızlı Gece",
+    sub:"1. Tablo · 10×10",
+    c:10,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,0,490);
+      g.addColorStop(0,"#0f2454");g.addColorStop(1,"#28559a");
+      bg(x,g);
+      x.strokeStyle="#5c95d6";x.lineWidth=22;x.lineCap="round";
+      x.beginPath();x.arc(250,230,88,0.4,5.2);x.stroke();
+      x.strokeStyle="#8ab8e6";x.lineWidth=14;
+      x.beginPath();x.arc(250,230,48,1.2,5.8);x.stroke();
+      x.fillStyle="#ffd13b";x.beginPath();x.arc(484,128,56,0,7);x.fill();
+      x.fillStyle="#183673";x.beginPath();x.arc(462,116,44,0,7);x.fill();
+      [[110,110,28],[364,104,22],[150,330,20]].forEach(function(s){
+        x.fillStyle="rgba(255,225,100,.35)";x.beginPath();x.arc(s[0],s[1],s[2]+12,0,7);x.fill();
+        x.fillStyle="#ffe066";x.beginPath();x.arc(s[0],s[1],s[2]-6,0,7);x.fill();
+      });
+      x.fillStyle="#14213d";x.fillRect(0,470,600,130);
+      x.fillStyle="#0b1320";x.beginPath();x.moveTo(70,600);x.quadraticCurveTo(84,260,124,150);x.quadraticCurveTo(160,290,168,600);x.fill();
+    }
+  },
+  {
+    n:"Mona Lisa (Da Vinci)",
+    short:"Mona Lisa",
+    sub:"2. Tablo · 11×11",
+    c:11,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,0,420);
+      g.addColorStop(0,"#5b7553");g.addColorStop(1,"#8c7a4b");
+      bg(x,g);
+      x.fillStyle="#3b2918";x.beginPath();x.moveTo(120,600);x.quadraticCurveTo(140,390,230,375);x.lineTo(370,375);x.quadraticCurveTo(460,390,480,600);x.fill();
+      x.fillStyle="#5a4324";x.beginPath();x.moveTo(150,600);x.lineTo(220,395);x.lineTo(380,395);x.lineTo(450,600);x.fill();
+      x.fillStyle="#e2b488";x.beginPath();x.ellipse(300,255,74,98,0,0,7);x.fill();
+      x.fillStyle="#2e1d0f";x.beginPath();x.arc(300,225,84,Math.PI*0.95,Math.PI*2.05);x.fill();
+      x.beginPath();x.moveTo(216,245);x.quadraticCurveTo(195,360,220,420);x.lineTo(255,410);x.quadraticCurveTo(235,330,235,250);x.fill();
+      x.beginPath();x.moveTo(384,245);x.quadraticCurveTo(405,360,380,420);x.lineTo(345,410);x.quadraticCurveTo(365,330,365,250);x.fill();
+      x.fillStyle="#3b2313";x.beginPath();x.arc(272,248,8,0,7);x.arc(328,248,8,0,7);x.fill();
+      x.strokeStyle="#8d493a";x.lineWidth=6;x.lineCap="round";
+      x.beginPath();x.moveTo(276,305);x.quadraticCurveTo(300,318,324,304);x.stroke();
+    }
+  },
+  {
+    n:"Büyük Dalga (Hokusai)",
+    short:"Büyük Dalga",
+    sub:"3. Tablo · 11×11",
+    c:11,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,0,600);
+      g.addColorStop(0,"#f2dec0");g.addColorStop(1,"#d9be96");
+      bg(x,g);
+      x.fillStyle="#2b4c7e";x.beginPath();x.moveTo(290,490);x.lineTo(410,350);x.lineTo(550,490);x.fill();
+      x.fillStyle="#ffffff";x.beginPath();x.moveTo(376,390);x.lineTo(410,350);x.lineTo(448,390);x.lineTo(424,404);x.lineTo(410,388);x.lineTo(392,402);x.fill();
+      x.fillStyle="#153b6e";x.beginPath();x.moveTo(0,520);x.quadraticCurveTo(60,170,310,190);x.quadraticCurveTo(210,250,230,370);x.quadraticCurveTo(320,470,600,440);x.lineTo(600,600);x.lineTo(0,600);x.fill();
+      x.fillStyle="#3a7ca5";x.beginPath();x.moveTo(30,500);x.quadraticCurveTo(90,230,290,220);x.quadraticCurveTo(190,290,220,410);x.lineTo(30,500);x.fill();
+      x.fillStyle="#fbf8f1";
+      [[310,184,30],[344,204,24],[368,232,20],[284,168,24],[252,176,20],[328,236,18]].forEach(function(p){
+        x.beginPath();x.arc(p[0],p[1],p[2],0,7);x.fill();
+      });
+    }
+  },
+  {
+    n:"Ayçiçekleri (Van Gogh)",
+    short:"Ayçiçekleri",
+    sub:"4. Tablo · 12×12",
+    c:12,
+    d:function(x){
+      bg(x,"#f9e79f");
+      x.fillStyle="#d4ac0d";x.fillRect(0,450,600,150);
+      x.fillStyle="#e67e22";x.beginPath();x.moveTo(220,330);x.lineTo(380,330);x.lineTo(410,490);x.lineTo(190,490);x.fill();
+      x.fillStyle="#f5b041";x.fillRect(210,310,180,28);
+      x.strokeStyle="#1e8449";x.lineWidth=14;
+      [[300,310,300,150],[260,310,190,190],[340,310,410,184],[240,310,170,280],[360,310,430,276]].forEach(function(l){
+        x.beginPath();x.moveTo(l[0],l[1]);x.lineTo(l[2],l[3]);x.stroke();
+      });
+      [[300,144,56],[190,184,48],[410,180,50],[170,276,44],[430,272,44],[296,250,48]].forEach(function(f){
+        x.fillStyle="#f1c40f";x.beginPath();x.arc(f[0],f[1],f[2],0,7);x.fill();
+        x.fillStyle="#7e5109";x.beginPath();x.arc(f[0],f[1],f[2]*0.45,0,7);x.fill();
+      });
+    }
+  },
+  {
+    n:"İnci Küpeli Kız (Vermeer)",
+    short:"İnci Küpeli Kız",
+    sub:"5. Tablo · 12×12",
+    c:12,
+    d:function(x){
+      bg(x,"#121619");
+      x.fillStyle="#9c6b30";x.beginPath();x.ellipse(310,550,170,110,0,Math.PI,0);x.fill();
+      x.fillStyle="#f2efe9";x.beginPath();x.moveTo(250,430);x.lineTo(296,510);x.lineTo(330,430);x.fill();
+      x.fillStyle="#f5cba7";x.beginPath();x.ellipse(290,310,92,116,-.12,0,7);x.fill();
+      x.fillStyle="#1d63b8";x.beginPath();x.arc(304,252,112,2.7,6.1);x.fill();
+      x.fillStyle="#3b82f6";x.beginPath();x.ellipse(296,208,104,44,-.2,0,7);x.fill();
+      x.fillStyle="#eab308";x.beginPath();x.moveTo(370,240);x.quadraticCurveTo(444,350,396,470);x.lineTo(350,450);x.quadraticCurveTo(384,340,350,260);x.fill();
+      x.fillStyle="#2b1d14";x.beginPath();x.arc(248,296,10,0,7);x.arc(304,292,10,0,7);x.fill();
+      x.fillStyle="#c94a4a";x.beginPath();x.ellipse(268,366,20,9,0,0,7);x.fill();
+      x.fillStyle="#ffffff";x.beginPath();x.arc(348,368,18,0,7);x.fill();
+    }
+  },
+  {
+    n:"Çığlık (Edvard Munch)",
+    short:"Çığlık",
+    sub:"6. Tablo · 12×12",
+    c:12,
+    d:function(x){
+      bg(x,"#e65100");
+      x.fillStyle="#ff9800";x.fillRect(0,64,600,68);
+      x.fillStyle="#fdd835";x.fillRect(0,132,600,56);
+      x.fillStyle="#d84315";x.fillRect(0,188,600,52);
+      x.fillStyle="#1a365d";x.beginPath();x.moveTo(0,240);x.quadraticCurveTo(280,290,600,230);x.lineTo(600,500);x.lineTo(0,360);x.fill();
+      x.strokeStyle="#6d4c41";x.lineWidth=36;x.beginPath();x.moveTo(0,330);x.lineTo(600,600);x.stroke();
+      x.strokeStyle="#4e342e";x.lineWidth=20;x.beginPath();x.moveTo(0,410);x.lineTo(480,600);x.stroke();
+      x.fillStyle="#1e293b";x.beginPath();x.ellipse(310,510,68,104,-.15,0,7);x.fill();
+      x.fillStyle="#f3d5b5";x.beginPath();x.ellipse(296,370,44,60,-.1,0,7);x.fill();
+      x.fillStyle="#1e293b";
+      x.beginPath();x.arc(280,356,8,0,7);x.arc(310,354,8,0,7);x.fill();
+      x.beginPath();x.ellipse(296,396,10,18,0,0,7);x.fill();
+    }
+  },
+  {
+    n:"Belleğin Azmi (Dalí)",
+    short:"Belleğin Azmi",
+    sub:"7. Tablo · 13×13",
+    c:13,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,0,330);
+      g.addColorStop(0,"#3a7ca5");g.addColorStop(1,"#f4d58d");
+      bg(x,g);
+      x.fillStyle="#d4a359";x.fillRect(0,310,600,290);
+      x.fillStyle="#b07d3b";x.beginPath();x.moveTo(430,310);x.lineTo(600,230);x.lineTo(600,330);x.fill();
+      x.fillStyle="#5c3a21";x.fillRect(0,370,270,230);
+      x.strokeStyle="#3d2514";x.lineWidth=20;x.beginPath();x.moveTo(104,370);x.lineTo(104,210);x.lineTo(236,210);x.stroke();
+      x.fillStyle="#e2e8f0";x.beginPath();x.ellipse(210,384,52,68,.2,0,7);x.fill();
+      x.strokeStyle="#d97706";x.lineWidth=10;x.stroke();
+      x.fillStyle="#93c5fd";x.beginPath();x.ellipse(196,236,36,52,.1,0,7);x.fill();
+      x.strokeStyle="#d97706";x.lineWidth=8;x.stroke();
+      x.fillStyle="#e5e5e5";x.beginPath();x.ellipse(390,464,96,44,-.2,0,7);x.fill();
+      x.fillStyle="#fef3c7";x.beginPath();x.ellipse(396,452,44,56,.3,0,7);x.fill();
+      x.strokeStyle="#d97706";x.lineWidth=8;x.stroke();
+    }
+  },
+  {
+    n:"Kaplumbağa Terbiyecisi",
+    short:"Kaplumbağa Terbiyecisi",
+    sub:"8. Tablo · 13×13",
+    c:13,
+    d:function(x){
+      bg(x,"#c89d66");
+      x.fillStyle="#1f618d";x.beginPath();x.arc(430,190,110,Math.PI,0);x.fill();
+      x.fillStyle="#f9e79f";x.fillRect(320,190,220,150);
+      x.fillStyle="#784212";x.fillRect(0,470,600,130);
+      x.fillStyle="#a93226";x.beginPath();x.moveTo(150,510);x.lineTo(190,230);x.lineTo(310,230);x.lineTo(350,510);x.fill();
+      x.fillStyle="#f5cba7";x.beginPath();x.arc(250,190,44,0,7);x.fill();
+      x.fillStyle="#ecf0f1";x.beginPath();x.arc(250,168,48,Math.PI,0);x.fill();
+      x.strokeStyle="#f4d03f";x.lineWidth=10;x.beginPath();x.moveTo(270,210);x.lineTo(370,270);x.stroke();
+      [[390,520],[490,536]].forEach(function(k){
+        x.fillStyle="#5d4037";x.beginPath();x.arc(k[0],k[1],36,Math.PI,0);x.fill();
+        x.fillStyle="#795548";x.beginPath();x.arc(k[0]-40,k[1]-8,12,0,7);x.fill();
+      });
+    }
+  },
+  {
+    n:"İnsanın Oğlu (Magritte)",
+    short:"İnsanın Oğlu",
+    sub:"9. Tablo · 13×13",
+    c:13,
+    d:function(x){
+      bg(x,"#85c1e9");
+      x.fillStyle="#2e86c1";x.fillRect(0,330,600,110);
+      x.fillStyle="#d5dbdb";x.fillRect(0,440,600,160);
+      x.fillStyle="#1c2833";x.beginPath();x.moveTo(170,600);x.lineTo(200,330);x.lineTo(400,330);x.lineTo(430,600);x.fill();
+      x.fillStyle="#ffffff";x.beginPath();x.moveTo(270,330);x.lineTo(300,430);x.lineTo(330,330);x.fill();
+      x.fillStyle="#c0392b";x.fillRect(292,344,16,84);
+      x.fillStyle="#f5cba7";x.beginPath();x.ellipse(300,244,60,76,0,0,7);x.fill();
+      x.fillStyle="#17202a";x.beginPath();x.arc(300,192,64,Math.PI,0);x.fill();
+      x.fillRect(210,186,180,18);
+      x.fillStyle="#58d68d";x.beginPath();x.arc(300,252,44,0,7);x.fill();
+      x.strokeStyle="#1e8449";x.lineWidth=8;x.beginPath();x.moveTo(300,208);x.lineTo(312,188);x.stroke();
+    }
+  },
+  {
+    n:"Nilüferler (Monet)",
+    short:"Nilüferler",
+    sub:"10. Tablo · 14×14",
+    c:14,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,0,600);
+      g.addColorStop(0,"#2b5876");g.addColorStop(0.5,"#4e89ae");g.addColorStop(1,"#1b4332");
+      bg(x,g);
+      x.strokeStyle="#74c69d";x.lineWidth=32;
+      x.beginPath();x.arc(300,420,330,Math.PI*1.18,Math.PI*1.82);x.stroke();
+      x.strokeStyle="#40916c";x.lineWidth=12;
+      x.beginPath();x.arc(300,448,330,Math.PI*1.18,Math.PI*1.82);x.stroke();
+      [[130,430,52],[450,420,56],[290,500,64],[190,536,44],[420,524,48]].forEach(function(p){
+        x.fillStyle="#2d6a4f";x.beginPath();x.ellipse(p[0],p[1],p[2],p[2]*0.45,0,0,7);x.fill();
+        x.fillStyle="#ffccd5";x.beginPath();x.arc(p[0],p[1]-8,16,0,7);x.fill();
+        x.fillStyle="#ff758f";x.beginPath();x.arc(p[0],p[1]-8,8,0,7);x.fill();
+      });
+    }
+  },
+  {
+    n:"Mondrian Kompozisyon",
+    short:"Mondrian",
+    sub:"11. Tablo · 14×14",
+    c:14,
+    d:function(x){
+      bg(x,"#f7f3e8");
+      x.fillStyle="#d92b2b";x.fillRect(0,0,350,350);
+      x.fillStyle="#1d5fd1";x.fillRect(0,370,160,230);
+      x.fillStyle="#f4c414";x.fillRect(470,470,130,130);
+      x.fillStyle="#181818";
+      x.fillRect(344,0,24,600);x.fillRect(0,350,600,24);
+      x.fillRect(150,370,24,230);x.fillRect(456,370,24,230);x.fillRect(456,460,144,22);
+    }
+  },
+  {
+    n:"Öpücük (Gustav Klimt)",
+    short:"Öpücük",
+    sub:"12. Tablo · 14×14",
+    c:14,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,600,600);
+      g.addColorStop(0,"#f6bd60");g.addColorStop(0.5,"#e5989b");g.addColorStop(1,"#b5838d");
+      bg(x,g);
+      x.fillStyle="#f2cc8f";x.beginPath();x.arc(300,340,185,Math.PI,0);x.fill();
+      x.strokeStyle="#d97706";x.lineWidth=10;
+      [[190,430],[250,470],[310,450],[370,480],[430,430]].forEach(function(pt){
+        x.beginPath();x.arc(pt[0],pt[1],18,0,7);x.stroke();
+      });
+      x.fillStyle="#f5cba7";x.beginPath();x.ellipse(275,245,42,54,-.2,0,7);x.fill();
+      x.fillStyle="#7f4f24";x.beginPath();x.arc(270,215,46,Math.PI*0.8,Math.PI*2.1);x.fill();
+      x.fillStyle="#f5cba7";x.beginPath();x.ellipse(335,235,40,52,.2,0,7);x.fill();
+      x.fillStyle="#d62828";x.beginPath();x.arc(335,202,42,Math.PI,0);x.fill();
+      x.fillStyle="#2a9d8f";x.beginPath();x.arc(325,185,12,0,7);x.arc(350,192,10,0,7);x.fill();
+    }
+  },
+  {
+    n:"Kız ile Güvercin (Picasso)",
+    short:"Kız ile Güvercin",
+    sub:"13. Tablo · 14×14",
+    c:14,
+    d:function(x){
+      bg(x,"#e9d8a6");
+      x.fillStyle="#94d2bd";x.fillRect(0,380,600,220);
+      x.fillStyle="#ee9b00";x.beginPath();x.moveTo(190,600);x.lineTo(220,340);x.lineTo(390,340);x.lineTo(420,600);x.fill();
+      x.fillStyle="#f4a261";x.beginPath();x.ellipse(305,235,68,85,0,0,7);x.fill();
+      x.fillStyle="#264653";x.beginPath();x.arc(305,190,74,Math.PI*0.95,Math.PI*2.05);x.fill();
+      x.fillStyle="#ffffff";x.beginPath();x.ellipse(215,435,56,36,-0.25,0,7);x.fill();
+      x.beginPath();x.moveTo(162,450);x.lineTo(112,475);x.lineTo(126,435);x.lineTo(114,412);x.fill();
+      x.fillStyle="#e76f51";x.beginPath();x.moveTo(270,425);x.lineTo(252,433);x.lineTo(270,441);x.fill();
+    }
+  },
+  {
+    n:"Amerikan Gotik (Grant Wood)",
+    short:"Amerikan Gotik",
+    sub:"14. Tablo · 15×15",
+    c:15,
+    d:function(x){
+      bg(x,"#a8dadc");
+      x.fillStyle="#f1faee";x.fillRect(150,150,300,450);
+      x.fillStyle="#457b9d";x.fillRect(195,215,65,115);x.fillRect(340,215,65,115);
+      x.strokeStyle="#1d3557";x.lineWidth=8;x.strokeRect(195,215,65,115);x.strokeRect(340,215,65,115);
+      x.fillStyle="#6d597a";x.beginPath();x.moveTo(220,600);x.lineTo(235,410);x.lineTo(295,410);x.lineTo(305,600);x.fill();
+      x.fillStyle="#f4a261";x.beginPath();x.ellipse(265,355,34,44,0,0,7);x.fill();
+      x.fillStyle="#b56576";x.beginPath();x.moveTo(315,600);x.lineTo(330,425);x.lineTo(395,425);x.lineTo(410,600);x.fill();
+      x.fillStyle="#f4a261";x.beginPath();x.ellipse(362,368,32,40,0,0,7);x.fill();
+      x.strokeStyle="#495057";x.lineWidth=8;x.beginPath();x.moveTo(295,600);x.lineTo(295,380);x.moveTo(275,380);x.lineTo(315,380);x.stroke();
+    }
+  },
+  {
+    n:"Dans (Matisse)",
+    short:"Dans",
+    sub:"15. Tablo · 15×15",
+    c:15,
+    d:function(x){
+      var g=x.createLinearGradient(0,0,0,600);
+      g.addColorStop(0,"#3a86ff");g.addColorStop(0.58,"#4ea8de");g.addColorStop(0.6,"#52b788");g.addColorStop(1,"#2d6a4f");
+      bg(x,g);
+      x.strokeStyle="#e63946";x.lineWidth=26;x.lineCap="round";
+      x.beginPath();x.ellipse(300,320,185,130,0,0,7);x.stroke();
+      [[175,200],[295,180],[415,205],[220,435],[385,430]].forEach(function(p){
+        x.fillStyle="#e63946";x.beginPath();x.arc(p[0],p[1],24,0,7);x.fill();
+      });
+    }
+  }
+];
+
+function mkMenu(){
+  var h="";
+  $("progText").textContent="Tablo "+Math.min(saveData.unlocked,L.length)+" / "+L.length;
+  $("menuCoins").textContent=saveData.coins;
+  $("recycledCount").textContent=saveData.recycled||0;
+  L.forEach(function(l,i){
+    var locked=(i+1)>saveData.unlocked;
+    var st=saveData.stars[i]||0;
+    var stHtml=st>0?("★".repeat(st)+"☆".repeat(3-st)):"☆☆☆";
+    h+="<div class='lc"+(locked?" locked":"")+"' data-i='"+i+"'>"+
+       (locked?"<div class='lock-badge'><svg viewBox='0 0 24 24' width='13' height='13' fill='none' stroke='currentColor' stroke-width='2.4'><rect x='3' y='11' width='18' height='11' rx='2'/><path d='M7 11V7a5 5 0 0 1 10 0v4'/></svg></div>":"")+
+       "<canvas width='140' height='140'></canvas>"+
+       "<b>"+l.n+"</b>"+
+       "<small>"+l.sub+"</small>"+
+       "<div class='stars-mini'>"+(locked?"Kilitli":stHtml)+"</div>"+
+       "</div>";
+  });
+  $("lv").innerHTML=h;
+  [].forEach.call($("lv").querySelectorAll("canvas"),function(c,i){
+    var t=cv();L[i].d(t.getContext("2d"));
+    c.getContext("2d").drawImage(t,0,0,140,140);
+  });
+}
+
+$("gridPills").addEventListener("click",function(e){
+  var b=e.target.closest(".gp");
+  if(!b)return;
+  customCols=+b.dataset.v;
+  $("gridHint").textContent=customCols+" × "+customCols+" Kapak";
+  [].forEach.call($("gridPills").querySelectorAll(".gp"),function(el){el.classList.remove("active")});
+  b.classList.add("active");
+  sndMarimba(587,0.08);
+});
+
+function part(){
+  var id=[],ps=[],n=cols*rows,i;
+  for(i=0;i<n;i++)id.push(-1);
+  for(i=0;i<n;i++){
+    if(id[i]>=0)continue;
+    var t=2+Math.floor(Math.random()*3),cells=[i],g=0;
+    id[i]=ps.length;
+    while(cells.length<t&&g++<25){
+      var c=cells[Math.floor(Math.random()*cells.length)],x=c%cols,y=(c/cols)|0,nb=[];
+      [[1,0],[-1,0],[0,1],[0,-1]].forEach(function(d){
+        var a=x+d[0],b=y+d[1];
+        if(a>=0&&b>=0&&a<cols&&b<rows&&id[b*cols+a]<0)nb.push(b*cols+a);
+      });
+      if(nb.length){
+        var m=nb[Math.floor(Math.random()*nb.length)];
+        id[m]=ps.length;cells.push(m);
+      }
+    }
+    ps.push(cells.map(function(c){return[c%cols,(c/cols)|0]}));
+  }
+  return ps.map(function(cs){
+    var mx=99,my=99,Mx=0,My=0;
+    cs.forEach(function(c){mx=Math.min(mx,c[0]);my=Math.min(my,c[1]);Mx=Math.max(Mx,c[0]);My=Math.max(My,c[1])});
+    return{c:cs,x:mx,y:my,w:Mx-mx+1,h:My-my+1};
+  });
+}
+
+function shuf(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+
+function capEl(c,sz,ox,oy){
+  var d=document.createElement("div");
+  d.className="cap";
+  var p=sz*.04;
+  d.style.cssText="width:"+(sz-p*2)+"px;height:"+(sz-p*2)+"px;left:"+((c[0]-ox)*sz+p)+"px;top:"+((c[1]-oy)*sz+p)+"px;background:url("+url+") "+(-c[0]*sz-p)+"px "+(-c[1]*sz-p)+"px/"+(cols*sz)+"px "+(rows*sz)+"px";
+  return d;
+}
+
+function pieceEl(p,sz){
+  var d=document.createElement("div");
+  d.style.cssText="position:relative;width:"+p.w*sz+"px;height:"+p.h*sz+"px";
+  p.c.forEach(function(c){d.appendChild(capEl(c,sz,p.x,p.y))});
+  return d;
+}
+
+function play(src,n,i){
+  lvl=i;
+  var m=document.createElement("canvas");
+  m.width=720;m.height=Math.round(720*src.height/src.width);
+  m.getContext("2d").drawImage(src,0,0,m.width,m.height);
+  url=m.toDataURL("image/jpeg",.94);
+  cols=n;rows=Math.max(8,Math.round(n*m.height/m.width));
+  $("menu").hidden=true;$("res").hidden=true;$("game").hidden=false;
+  start();
+}
+
+function calcBoardSize(){
+  var isWide = window.innerWidth >= 768 && (window.innerWidth > window.innerHeight || window.innerWidth >= 820);
+  var availW = isWide ? Math.min(window.innerWidth * 0.54, 540) : (Math.min(window.innerWidth, 520) - 56);
+  var availH = isWide ? (window.innerHeight - 135) : (window.innerHeight - 285);
+  s = Math.max(18, Math.floor(Math.min(availW / cols, availH / rows)));
+  B.style.width = cols * s + "px";
+  B.style.height = rows * s + "px";
+}
+
+function start(){
+  fin=false;streak=0;
+  calcBoardSize();
+  B.className="";
+  [].slice.call(B.querySelectorAll(".cap,.gl,.eco-toast")).forEach(function(e){e.remove()});
+  $("ghost").style.backgroundImage="url("+url+")";
+  $("pat").style.background="radial-gradient(circle,transparent 0 41%,rgba(148,163,184,.22) 42% 45%,transparent 46%) 0 0/"+s+"px "+s+"px";
+  B.style.backgroundImage="linear-gradient(rgba(148,163,184,.14) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,184,.14) 1px,transparent 1px)";
+  B.style.backgroundSize=s+"px "+s+"px";
+  pcs=part();total=cols*rows;placed=0;
+  q=shuf(pcs.slice());tray=[];hist=[];
+  t0=Date.now();
+  $("ln").textContent=lvl>=0?lvl+1:"★";
+  $("artStageName").textContent=lvl>=0?L[lvl].short:"Özel Tablo";
+  refill();upd();
+}
+
+window.addEventListener("resize", function(){
+  if($("game").hidden || fin) return;
+  calcBoardSize();
+  [].slice.call(B.querySelectorAll(".cap")).forEach(function(e){e.remove()});
+  hist.forEach(function(p){
+    var els=[];
+    p.c.forEach(function(c){
+      var e=capEl(c,s,0,0);
+      B.appendChild(e);els.push(e);
+    });
+    p.els=els;
+  });
+  $("pat").style.background="radial-gradient(circle,transparent 0 41%,rgba(148,163,184,.22) 42% 45%,transparent 46%) 0 0/"+s+"px "+s+"px";
+  B.style.backgroundSize=s+"px "+s+"px";
+  rt();
+});
+
+function refill(){while(tray.length<3&&q.length)tray.push(q.shift());rt()}
+
+function rt(){
+  var t=$("tray");t.innerHTML="";
+  var ts=Math.min(34,s+4);
+  tray.forEach(function(p,i){
+    var d=document.createElement("div");
+    d.className="slot";
+    d.appendChild(pieceEl(p,ts));
+    d.onpointerdown=function(e){down(e,i,d,ts)};
+    t.appendChild(d);
+  });
+}
+
+function upd(){
+  var pc=Math.round(100*placed/total);
+  $("pf").style.width=pc+"%";
+  $("pt").textContent=pc+"%";
+  $("lbr").style.setProperty("--p",pc+"%");
+  $("co").textContent=saveData.coins;
+}
+
+function clrGl(){gl.forEach(function(e){e.remove()});gl=[]}
+function showGl(p,ms){
+  clrGl();
+  p.c.forEach(function(c){
+    var d=document.createElement("div");
+    d.className="gl";
+    d.style.cssText="left:"+c[0]*s+"px;top:"+c[1]*s+"px;width:"+s+"px;height:"+s+"px";
+    B.appendChild(d);gl.push(d);
+  });
+  if(ms)setTimeout(clrGl,ms);
+}
+
+var ecoWords=["HARİKA UYUM","TAM İSABET","USTA DOKUNUŞ","SANAT ESERİ","MÜKEMMEL SERİ"];
+function showEcoStreak(st,bonus){
+  var el=document.createElement("div");
+  el.className="eco-toast";
+  var label=ecoWords[Math.min(st-2,ecoWords.length-1)];
+  el.textContent=label+" (+"+bonus+" Altın)";
+  B.appendChild(el);
+  setTimeout(function(){el.remove()},960);
+}
+
+function down(e,i,el,ts){
+  if(fin)return;
+  e.preventDefault();
+  var p=tray[i];
+  dr={p:p,i:i,el:el};
+  el.style.opacity=.22;
+  fl=pieceEl(p,s);fl.id="fl";fl.style.position="fixed";
+  document.body.appendChild(fl);
+  sndPickup();
+  mv(e);
+  document.addEventListener("pointermove",mv);
+  document.addEventListener("pointerup",up);
+  document.addEventListener("pointercancel",up);
+}
+
+function pos(e){
+  var p=dr.p;
+  var offsetY = (e.pointerType === "mouse") ? 0 : 48;
+  var l=e.clientX-p.w*s/2,t=e.clientY-p.h*s/2-offsetY;
+  return{l:l,t:t};
+}
+
+function mv(e){
+  if(!fl)return;
+  var o=pos(e);
+  fl.style.left=o.l+"px";fl.style.top=o.t+"px";
+  var r=B.getBoundingClientRect(),dx=(o.l-r.left)/s-dr.p.x,dy=(o.t-r.top)/s-dr.p.y;
+  if(Math.abs(dx)<1.6&&Math.abs(dy)<1.6){if(!gl.length)showGl(dr.p)}else clrGl();
+}
+
+function up(e){
+  if(!fl)return;
+  var o=pos(e),r=B.getBoundingClientRect(),dx=(o.l-r.left)/s-dr.p.x,dy=(o.t-r.top)/s-dr.p.y;
+  fl.remove();fl=null;clrGl();
+  document.removeEventListener("pointermove",mv);
+  document.removeEventListener("pointerup",up);
+  document.removeEventListener("pointercancel",up);
+  var d=dr;dr=null;
+  if(Math.abs(dx)<1.6&&Math.abs(dy)<1.6){
+    streak++;
+    var earned=1+(streak>=4?2:(streak>=2?1:0));
+    put(d.p,earned);
+    tray.splice(d.i,1);
+    saveData.coins+=earned;
+    saveData.recycled=(saveData.recycled||0)+d.p.c.length;
+    persist();
+    if(streak>=2)showEcoStreak(streak,earned);
+    refill();upd();
+    sndCapSnap(streak);
+    try{navigator.vibrate&&navigator.vibrate(14)}catch(x){}
+    chk();
+  }else{
+    streak=0;
+    d.el.style.opacity=1;
+    sndSoftReturn();
+  }
+}
+
+function put(p,earned){
+  spark(p);
+  var els=[];
+  p.c.forEach(function(c){
+    var e=capEl(c,s,0,0);
+    e.classList.add("pop");
+    B.appendChild(e);els.push(e);
+  });
+  p.els=els;p.earned=earned||0;
+  hist.push(p);
+  placed+=p.c.length;
+}
+
+function spark(p){
+  var c=p.c[0];
+  for(var i=0;i<12;i++){
+    var d=document.createElement("div"),a=i*Math.PI/6;
+    d.className="sp";
+    d.style.left=(c[0]*s+s/2)+"px";d.style.top=(c[1]*s+s/2)+"px";
+    d.style.setProperty("--x",Math.cos(a)*38+"px");
+    d.style.setProperty("--y",Math.sin(a)*38+"px");
+    B.appendChild(d);
+    setTimeout(function(e){e.remove()},700,d);
+  }
+}
+
+function launchConfetti(){
+  var colors=["#7c5cff","#10b981","#f59e0b","#38bdf8","#f43f5e","#a78bfa"];
+  for(var i=0;i<55;i++){
+    var c=document.createElement("div");
+    c.className="confetti";
+    c.style.left=(Math.random()*100)+"vw";
+    c.style.background=colors[i%colors.length];
+    c.style.animationDuration=(1.8+Math.random()*1.6)+"s";
+    c.style.animationDelay=(Math.random()*0.4)+"s";
+    document.body.appendChild(c);
+    setTimeout(function(el){el.remove()},3800,c);
+  }
+}
+
+function chk(){
+  if(placed<total)return;
+  fin=true;
+  [523.25,659.25,783.99,1046.5].forEach(function(f,idx){
+    setTimeout(function(){sndMarimba(f,0.45)},idx*115);
+  });
+  try{navigator.vibrate&&navigator.vibrate([25,40,55])}catch(x){}
+  B.classList.add("done");
+
+  var sec=Math.round((Date.now()-t0)/1000);
+  var starCount=sec<=cols*5?3:(sec<=cols*9?2:1);
+  var bonus=10+starCount*5;
+  saveData.coins+=bonus;
+
+  if(lvl>=0){
+    if(lvl+1>=saveData.unlocked && lvl+1<L.length){
+      saveData.unlocked=lvl+2;
+    }
+    saveData.stars[lvl]=Math.max(saveData.stars[lvl]||0,starCount);
+  }
+  persist();upd();
+
+  setTimeout(function(){
+    launchConfetti();
+    $("winImg").src=url;
+    $("winName").textContent=lvl>=0?L[lvl].n:"Özel Tablo";
+    $("winEco").textContent=total+" Kapak Sanata Dönüştü";
+    $("rdTime").textContent=Math.floor(sec/60)+":"+("0"+sec%60).slice(-2);
+    $("rdBonus").textContent="+"+bonus+" Altın";
+    var hasNext=(lvl>=0&&lvl<L.length-1);
+    $("nx").hidden=!hasNext;
+    $("res").hidden=false;
+    var items=$("stars").querySelectorAll(".st-item");
+    items.forEach(function(st,idx){
+      st.classList.remove("on");
+      if(idx<starCount){
+        setTimeout(function(){st.classList.add("on");sndMarimba(784+idx*130,0.3)},250+idx*240);
+      }
+    });
+  },1650);
+}
+
+var ac=null;
+function getAC(){
+  ac=ac||new(window.AudioContext||window.webkitAudioContext)();
+  if(ac.state==="suspended")ac.resume();
+  return ac;
+}
+function sndMarimba(freq,dur){
+  try{
+    var ctx=getAC(),now=ctx.currentTime;
+    var o1=ctx.createOscillator(),o2=ctx.createOscillator(),g=ctx.createGain();
+    o1.type="sine";o1.frequency.setValueAtTime(freq,now);
+    o2.type="sine";o2.frequency.setValueAtTime(freq*2,now);
+    var g2=ctx.createGain();g2.gain.value=0.18;
+    o1.connect(g);o2.connect(g2);g2.connect(g);g.connect(ctx.destination);
+    g.gain.setValueAtTime(0.001,now);
+    g.gain.linearRampToValueAtTime(0.18,now+0.012);
+    g.gain.exponentialRampToValueAtTime(0.0008,now+dur);
+    o1.start(now);o2.start(now);
+    o1.stop(now+dur);o2.stop(now+dur);
+  }catch(x){}
+}
+function sndCapSnap(st){
+  try{
+    var ctx=getAC(),now=ctx.currentTime;
+    var pop=ctx.createOscillator(),pg=ctx.createGain();
+    pop.type="sine";
+    pop.frequency.setValueAtTime(210,now);
+    pop.frequency.exponentialRampToValueAtTime(95,now+0.065);
+    pg.gain.setValueAtTime(0.22,now);
+    pg.gain.exponentialRampToValueAtTime(0.001,now+0.07);
+    pop.connect(pg);pg.connect(ctx.destination);
+    pop.start(now);pop.stop(now+0.07);
+
+    var notes=[523.25,587.33,659.25,783.99,880,1046.5];
+    var f=notes[Math.min(st-1,notes.length-1)];
+    sndMarimba(f,0.22);
+  }catch(x){}
+}
+function sndPickup(){
+  try{
+    var ctx=getAC(),now=ctx.currentTime;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(340,now);o.frequency.exponentialRampToValueAtTime(480,now+0.045);
+    g.gain.setValueAtTime(0.08,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.05);
+    o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+0.05);
+  }catch(x){}
+}
+function sndSoftReturn(){
+  try{
+    var ctx=getAC(),now=ctx.currentTime;
+    var o=ctx.createOscillator(),g=ctx.createGain();
+    o.type="sine";o.frequency.setValueAtTime(260,now);o.frequency.exponentialRampToValueAtTime(175,now+0.09);
+    g.gain.setValueAtTime(0.09,now);g.gain.exponentialRampToValueAtTime(0.001,now+0.095);
+    o.connect(g);g.connect(ctx.destination);o.start(now);o.stop(now+0.095);
+  }catch(x){}
+}
+
+$("bu").onclick=function(){
+  if(fin||!hist.length)return;
+  var p=hist.pop();
+  p.els.forEach(function(e){e.remove()});
+  placed-=p.c.length;
+  saveData.coins=Math.max(0,saveData.coins-(p.earned||0));
+  saveData.recycled=Math.max(0,(saveData.recycled||0)-p.c.length);
+  streak=0;
+  if(tray.length>=3){
+    var last=tray.pop();
+    q.unshift(last);
+  }
+  tray.push(p);
+  persist();rt();upd();sndSoftReturn();
+};
+
+$("bt").onclick=function(){
+  if(fin||!tray.length||saveData.coins<2)return;
+  saveData.coins-=2;streak=0;
+  q.push(tray.shift());
+  persist();refill();upd();sndMarimba(440,0.14);
+};
+
+$("bh").onclick=function(){
+  if(fin||!tray.length||saveData.coins<5)return;
+  saveData.coins-=5;
+  persist();upd();showGl(tray[0],2500);sndMarimba(659.25,0.2);
+};
+
+$("bm").onclick=function(){
+  if(fin||!tray.length||saveData.coins<12)return;
+  saveData.coins-=12;
+  var p=tray.shift();
+  put(p,0);
+  saveData.recycled=(saveData.recycled||0)+p.c.length;
+  persist();refill();upd();sndCapSnap(3);chk();
+};
+
+$("lv").addEventListener("click",function(e){
+  var c=e.target.closest(".lc[data-i]");
+  if(!c||c.classList.contains("locked"))return;
+  var i=+c.dataset.i,t=cv();
+  L[i].d(t.getContext("2d"));
+  play(t,L[i].c,i);
+});
+
+$("ph").addEventListener("change",function(e){
+  var f=e.target.files[0];if(!f)return;
+  var r=new FileReader();
+  r.onload=function(){
+    var im=new Image();
+    im.onload=function(){play(im,customCols,-1)};
+    im.src=r.result;
+  };
+  r.readAsDataURL(f);
+});
+
+function menu(){
+  $("game").hidden=true;$("res").hidden=true;$("menu").hidden=false;
+  mkMenu();
+}
+$("mn").onclick=menu;$("mn2").onclick=menu;
+
+$("nx").onclick=function(){
+  var i=lvl+1,t=cv();
+  L[i].d(t.getContext("2d"));
+  play(t,L[i].c,i);
+};
+
+mkMenu();
+
+(function(){
+  var modal = $("dlModal");
+  var openBtn = $("openDlBtn");
+  var closeBtn = $("closeDlModal");
+  var continueWebBtn = $("continueWebBtn");
+  var statusEl = $("dlStatus");
+  var playUrl = "https://play.google.com/store/search?q=ArtBlast&c=apps";
+
+  function isMobile(){
+    return /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+      (navigator.maxTouchPoints && navigator.maxTouchPoints > 1 && window.innerWidth < 820);
+  }
+
+  function openPlayStore(){
+    window.open(playUrl, "_blank", "noopener,noreferrer");
+  }
+
+  if(openBtn){
+    openBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(isMobile()){
+        openPlayStore();
+        statusEl.innerHTML = "Google Play Store açılıyor... Açılmadıysa yukarıdaki <b>Google Play Store'a Git</b> butonuna dokunabilirsin.";
+        modal.hidden = false;
+      }else{
+        statusEl.innerHTML = "PC için ek kurulum gerekmez; oyun doğrudan tarayıcıda çalışır. Mobil cihazda bu buton seni direkt <b>Google Play Store</b>'a götürür.";
+        modal.hidden = false;
+      }
+    });
+  }
+
+  if(closeBtn){
+    closeBtn.addEventListener("click", function(){
+      modal.hidden = true;
+    });
+  }
+
+  if(continueWebBtn){
+    continueWebBtn.addEventListener("click", function(){
+      modal.hidden = true;
+    });
+  }
+
+  if(modal){
+    modal.addEventListener("click", function(e){
+      if(e.target === modal) modal.hidden = true;
+    });
+  }
+})();
+
+
+(function(){
+  var splash = $("splash");
+  var enterBtn = $("enterAppBtn");
+  var splashPlayBtn = $("splashPlayBtn");
+  var dlModal = $("dlModal");
+  var dlStatus = $("dlStatus");
+  var playUrl = "https://play.google.com/store/search?q=ArtBlast&c=apps";
+
+  function closeSplash(){
+    if(!splash) return;
+    splash.classList.add("leaving");
+    setTimeout(function(){
+      splash.hidden = true;
+      splash.classList.remove("leaving");
+    }, 260);
+    if($("menu")) $("menu").hidden = false;
+    mkMenu();
+  }
+
+  if(enterBtn){
+    enterBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      try{sndMarimba(659.25,0.16)}catch(x){}
+      closeSplash();
+    });
+  }
+
+  if(splashPlayBtn){
+    splashPlayBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      try{sndMarimba(587.33,0.14)}catch(x){}
+      var win = null;
+      try{ win = window.open(playUrl, "_blank", "noopener,noreferrer"); }catch(x){}
+      if(dlStatus){
+        dlStatus.innerHTML = (win ? "Google Play Store yeni sekmede açıldı." : "Tarayıcı yeni sekme açmayı engellediyse") + " <a href='" + playUrl + "' target='_blank' rel='noopener noreferrer' style='color:#34d399;font-weight:700'>buraya tıklayarak</a> doğrudan Google Play'e gidebilirsin.";
+      }
+      if(dlModal) dlModal.hidden = false;
+    });
+  }
+
+  var openSplashBtn = $("openSplashBtn");
+  if(openSplashBtn){
+    openSplashBtn.addEventListener("click", function(e){
+      e.preventDefault();
+      e.stopPropagation();
+      if(!splash) return;
+      try{sndMarimba(523.25,0.14)}catch(x){}
+      splash.classList.remove("leaving");
+      splash.hidden = false;
+    });
+  }
+})();
+
+</script>
+</body>
+</html>
+
+<!--
+  ArtBlasT — Yapımcı: kaanorl_
+
+           / \      _-'
+         _/|  \-''- _ /
+    __-' { |          \
+        /             \
+        /       "o.  |o }
+        |            \ ;
+                      ',
+           \_         __\
+             ''-_    \.//
+               / '-____'
+              /
+            _'
+          _-'
+-->
