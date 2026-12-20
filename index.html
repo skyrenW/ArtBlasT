@@ -62,7 +62,7 @@ a.pill-item:hover,button.pill-item:hover{transform:translateY(-2px);border-color
   margin-bottom:20px;
   background:linear-gradient(135deg,rgba(16,185,129,0.12) 0%,rgba(124,92,255,0.12) 55%,rgba(245,158,11,0.1) 100%);
   border:1px solid rgba(52,211,153,0.32);
-  border-radius:20px;
+  border-radius:20px;        
   padding:14px 16px;
   box-shadow:0 10px 26px rgba(0,0,0,0.35),inset 0 1px 0 rgba(255,255,255,0.06);
 }
@@ -121,7 +121,7 @@ a.pill-item:hover,button.pill-item:hover{transform:translateY(-2px);border-color
 .menu-btn:hover{background:rgba(255,255,255,0.12)}.menu-btn:active{transform:translateY(1px)}
 #frame{border:1px solid var(--line-strong);border-radius:22px;background:linear-gradient(180deg,rgba(22,27,41,0.9) 0%,rgba(13,16,25,0.95) 100%);padding:10px;box-shadow:0 20px 44px rgba(0,0,0,0.55),inset 0 1px 0 rgba(255,255,255,0.08);display:flex;justify-content:center;position:relative;margin-bottom:8px}
 #board{position:relative;background-color:#0e121b;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,0.06)}
-#ghost{position:absolute;inset:0;background-size:100% 100%;opacity:.36;filter:contrast(1.06) saturate(1.08);transition:opacity 1.5s ease}
+#ghost{position:absolute;inset:0;background-size:cover;background-position:center;background-repeat:no-repeat;opacity:.62;filter:contrast(1.08) saturate(1.12);transition:opacity 1.5s ease}
 #pat{position:absolute;inset:0}
 .cap{position:absolute;border-radius:50%;box-shadow:0 3px 6px rgba(0,0,0,0.6),0 0 0 1.5px rgba(255,255,255,0.18),inset 0 2px 3px rgba(255,255,255,0.45),inset 0 -2.5px 4px rgba(0,0,0,0.45)}
 .cap:before{content:"";position:absolute;inset:0;border-radius:50%;background:repeating-conic-gradient(rgba(0,0,0,.38) 0deg 7deg,rgba(255,255,255,.28) 7deg 15deg);-webkit-mask:radial-gradient(circle,transparent 74%,#000 77%);mask:radial-gradient(circle,transparent 74%,#000 77%)}
@@ -462,7 +462,7 @@ const PAINTINGS=[
   {name:'Öpücük',artist:'Klimt',g:7,img:'./12.jpeg',pal:['#26382b','#8a6318','#d9a726','#f5d058','#c95b48']},
   {name:'Nilüferler',artist:'Monet',g:8,img:'./13.jpeg',pal:['#244c5a','#3e7d82','#6eb39c','#9bc4e8','#d9a7b8']},
   {name:'Atina Okulu',artist:'Raphael',g:8,img:'./14.jpeg',pal:['#5c4a3a','#9e7b5c','#d4b48c','#4a6b82','#c95b48']},
-  {name:'Son Akşam Yemeği',artist:'Da Vinci',g:8,img:'./15.jpeg',pal:['#2e2219','#6e472b','#b883b2a'.replace('b2a','3b2a'),'#2b5c8f','#d9b382']},
+  {name:'Son Akşam Yemeği',artist:'Da Vinci',g:8,img:'./15.jpeg',pal:['#2e2219','#6e472b','#b8832a','#2b5c8f','#d9b382']},
   {name:'Yatak Odası',artist:'Van Gogh',g:8,img:'./16.jpeg',pal:['#3a5a8c','#6b8ec2','#c98a4b','#d9534f','#e8d5a7']}
 ];
 const REWARDS=[
