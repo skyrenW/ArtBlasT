@@ -720,11 +720,13 @@ function initGameCommon(numLabel, titleLabel, artUrl){
   document.getElementById('lvName').textContent=titleLabel;
   document.getElementById('coins').textContent=state.coins;
 
-  const boardEl=document.getElementById('board');
-  boardEl.classList.remove('done');
-  const ghostEl=document.getElementById('ghost');
-  ghostEl.style.backgroundImage=`url("${artUrl}")`;
-  ghostEl.style.opacity='.36';
+  const ghost = document.getElementById('ghost');
+if (ghost && artUrl) {
+  ghost.style.backgroundImage = `url("${artUrl}")`;
+  ghost.style.backgroundSize = 'cover';
+  ghost.style.backgroundPosition = 'center';
+  ghost.style.backgroundRepeat = 'no-repeat';
+}
 
   layoutBoard();
   refillTray();
