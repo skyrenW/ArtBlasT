@@ -654,12 +654,11 @@ function renderMenu(){
     const card=document.createElement('button');
     card.type='button';
     card.className='lc'+(unlocked?'':' locked');
-    const c=document.createElement('canvas');
-    c.width=c.height=120;
-    const img=new Image();
-    img.src=renderPaintingDataURL(i,120);
-    img.onload=()=>c.getContext('2d').drawImage(img,0,0,120,120);
-
+   const c=document.createElement('canvas');
+c.width=c.height=120;
+const img=new Image();
+img.src=p.img || `./${i+1}.jpeg`;
+img.onload=()=>c.getContext('2d').drawImage(img,0,0,120,120);
     const st=state.stars[i];
     const starsStr='★'.repeat(st)+'☆'.repeat(3-st);
     card.innerHTML=`
