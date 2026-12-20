@@ -705,6 +705,13 @@ if (ghost && artUrl) {
   refillTray();
   renderBoard();
   updateHud();
+  const ghostEl = document.getElementById('ghost');
+const src = (typeof artUrl === 'string' && artUrl) ? artUrl : `./${(typeof curIdx === 'number' ? curIdx : 0) + 1}.jpeg`;
+if (ghostEl) {
+  ghostEl.style.setProperty('background-image', `url("${src}?v=34")`, 'important');
+  ghostEl.style.setProperty('background-size', 'cover', 'important');
+  ghostEl.style.setProperty('background-position', 'center', 'important');
+}
 }
 
 function layoutBoard(){
