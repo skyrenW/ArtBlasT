@@ -448,23 +448,23 @@ body.light .sp-emblem{background:linear-gradient(150deg,rgba(124,92,255,0.12),rg
 
 <script>
 const PAINTINGS=[
-  {name:'Yıldızlı Gece',artist:'Van Gogh',g:5,pal:['#0f1c42','#1e3c78','#3b72b5','#f2c94c','#f7df7d']},
-  {name:'İnci Küpeli Kız',artist:'Vermeer',g:5,pal:['#14161c','#244673','#bfa168','#e5cf9c','#d9534f']},
-  {name:'Mona Lisa',artist:'Da Vinci',g:5,pal:['#3b4a33','#5c6b4b','#8f7653','#c49d72','#241d16']},
-  {name:'Çığlık',artist:'Munch',g:6,pal:['#d95f2b','#e89838','#28385c','#587096','#f2c777']},
-  {name:'Kaplumbağa Terbiyecisi',artist:'Osman Hamdi Bey',g:6,pal:['#261c16','#5e3e28','#8f6845','#c29e6d','#3c5947']},
-  {name:'Büyük Dalga',artist:'Hokusai',g:6,pal:['#163159','#29629e','#74b3d9','#e8dec8','#d9c6a3']},
-  {name:'Gece Devriyesi',artist:'Rembrandt',g:6,pal:['#1a140e','#4a3520','#8c6239','#d49b35','#efe0b9']},
-  {name:'Venüs’ün Doğuşu',artist:'Botticelli',g:7,pal:['#4a89a8','#88c4d4','#e8c3a9','#d98a7c','#5b8c5a']},
-  {name:'Guernica',artist:'Picasso',g:7,pal:['#1c1c1e','#525257','#9c9ca3','#d8d8de','#f4f4f6']},
-  {name:'Ayçiçekleri',artist:'Van Gogh',g:7,pal:['#3d2814','#b86b14','#e39b1c','#f7c82d','#ffe36e']},
-  {name:'Belleğin Azmi',artist:'Dalí',g:7,pal:['#2c4c6e','#9e7b56','#d4a86a','#e8cfa0','#6e472b']},
-  {name:'Öpücük',artist:'Klimt',g:7,pal:['#26382b','#8a6318','#d9a726','#f5d058','#c95b48']},
-  {name:'Nilüferler',artist:'Monet',g:8,pal:['#244c5a','#3e7d82','#6eb39c','#9bc4e2','#d9a7b8']},
-  {name:'Atina Okulu',artist:'Raphael',g:8,pal:['#5c4a3a','#9e7b5c','#d4b48c','#4a6b82','#c95b48']},
-  {name:'Son Akşam Yemeği',artist:'Da Vinci',g:8,pal:['#2e2219','#6e472b','#b83b2a','#2b5c8f','#d9b382']}
+  {name:'Yıldızlı Gece',artist:'Van Gogh',g:5,img:'./1.jpeg',pal:['#0f1c42','#1e3c78','#3b72b5','#f2c94c','#f7df7d']},
+  {name:'İnci Küpeli Kız',artist:'Vermeer',g:5,img:'./2.jpeg',pal:['#14161c','#244673','#bfa168','#e5cf9c','#d9534f']},
+  {name:'Mona Lisa',artist:'Da Vinci',g:5,img:'./3.jpeg',pal:['#3b4a33','#5c6b4b','#8f7653','#c49d72','#241d16']},
+  {name:'Çığlık',artist:'Munch',g:6,img:'./4.jpeg',pal:['#d95f2b','#e89838','#28385c','#587096','#f2c777']},
+  {name:'Kaplumbağa Terbiyecisi',artist:'Osman Hamdi Bey',g:6,img:'./5.jpeg',pal:['#261c16','#5e3e28','#8f6845','#c29e6d','#3c5947']},
+  {name:'Büyük Dalga',artist:'Hokusai',g:6,img:'./6.jpeg',pal:['#163159','#29629e','#74b3d9','#e8dec8','#d9c6a3']},
+  {name:'Gece Devriyesi',artist:'Rembrandt',g:6,img:'./7.jpeg',pal:['#1a140e','#4a3520','#8c6239','#d49b35','#efe0b9']},
+  {name:"Venüs'ün Doğuşu",artist:'Botticelli',g:7,img:'./8.jpeg',pal:['#4a89a8','#88c4d4','#e8c3a9','#d98a7c','#5b8c5a']},
+  {name:'Guernica',artist:'Picasso',g:7,img:'./9.jpeg',pal:['#1c1c1e','#525257','#9c9ca3','#d8d8de','#f4f4f6']},
+  {name:'Ayçiçekleri',artist:'Van Gogh',g:7,img:'./10.jpeg',pal:['#3d2814','#b86b14','#e39b1c','#f7c82d','#ffe36e']},
+  {name:'Belleğin Azmi',artist:'Dalí',g:7,img:'./11.jpeg',pal:['#2c4c6e','#9e7b56','#d4a86a','#e8cfa0','#6e472b']},
+  {name:'Öpücük',artist:'Klimt',g:7,img:'./12.jpeg',pal:['#26382b','#8a6318','#d9a726','#f5d058','#c95b48']},
+  {name:'Nilüferler',artist:'Monet',g:8,img:'./13.jpeg',pal:['#244c5a','#3e7d82','#6eb39c','#9bc4e8','#d9a7b8']},
+  {name:'Atina Okulu',artist:'Raphael',g:8,img:'./14.jpeg',pal:['#5c4a3a','#9e7b5c','#d4b48c','#4a6b82','#c95b48']},
+  {name:'Son Akşam Yemeği',artist:'Da Vinci',g:8,img:'./15.jpeg',pal:['#2e2219','#6e472b','#b883b2a'.replace('b2a','3b2a'),'#2b5c8f','#d9b382']},
+  {name:'Yatak Odası',artist:'Van Gogh',g:8,img:'./16.jpeg',pal:['#3a5a8c','#6b8ec2','#c98a4b','#d9534f','#e8d5a7']}
 ];
-
 const REWARDS=[
   {id:'eco_card',req:3,title:'Doğaya Katkı Ödül Kartı',desc:'3 tabloyu tamamlayan öğrenciler çevre bilinci ve sorumluluk nişanına hak kazanır.'},
   {id:'cap_board',req:8,title:'Grupça Kapak Tablosuna Katılım',desc:'8 tabloyu tamamlayanlar okulda grupça kapaklardan yapılacak büyük tabloya katılır.'},
