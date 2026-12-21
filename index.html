@@ -2,233 +2,229 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>ArtBlast — Kapak Mozaik Puzzle</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>ArtBlast — Mozaik Puzzle</title>
 <style>
   :root {
-    --bg: #0b1020;
-    --card: rgba(22, 31, 58, 0.82);
-    --line: rgba(148, 163, 184, 0.18);
-    --line-strong: rgba(148, 163, 184, 0.34);
-    --text: #f1f5f9;
+    --bg: #080d18;
+    --panel: #10192c;
+    --panel-2: #16223b;
+    --text: #e2e8f0;
     --muted: #94a3b8;
-    --accent: #7c5cff;
-    --accent2: #34d399;
-    --gold: #fbbf24;
+    --line: rgba(255,255,255,0.12);
+    --line-strong: rgba(255,255,255,0.22);
+    --accent: #38bdf8;
+    --accent-soft: rgba(56,189,248,0.24);
+    --accent-glow: rgba(56,189,248,0.85);
   }
-  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; padding: 0; min-height: 100%;
-    background: radial-gradient(1200px 600px at 50% -10%, #1e2952 0%, var(--bg) 55%, #070a14 100%);
-    color: var(--text); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden;
+    margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+    font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
   }
-  [hidden] { display: none !important; }
-  .coin-ico { width: 15px; height: 15px; flex: 0 0 15px; display: inline-block; }
+  .hidden { display: none !important; }
+  .coin-ico { width: 18px; height: 18px; vertical-align: -3px; flex: 0 0 auto; }
 
-  #menu { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
-  .menu-header {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
-    margin-bottom: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px;
-  }
-  .brand { display: flex; align-items: center; gap: 12px; }
-  .brand-logo {
-    width: 42px; height: 42px; border-radius: 12px;
-    background: linear-gradient(135deg, #7c5cff, #34d399);
-    display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #fff;
-  }
-  .brand h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
-  .brand small { color: var(--muted); font-size: 12px; display: block; }
-  .menu-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .pill {
-    display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px;
-    font-weight: 700; font-size: 13px; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--line); color: var(--text); cursor: pointer;
+    display: inline-flex; gap: 6px; align-items: center; justify-content: center;
+    padding: 8px 14px; border-radius: 999px; background: var(--panel);
+    border: 1px solid var(--line); color: var(--text); font-weight: 600; cursor: pointer;
   }
-  .pill.gold { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
+  .pill.gold { border-color: rgba(251,191,36,0.45); color: #fde68a; }
 
-  .rewards-panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 18px; }
-  .rw-head { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
-  .rw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-  .rw-card { background: rgba(11, 16, 32, 0.65); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
-  .rw-card.earned { border-color: rgba(52, 211, 153, 0.55); }
-  .rw-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
-  .rw-badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.15); color: var(--muted); }
-  .rw-card.earned .rw-badge { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
-  .rw-desc { font-size: 11.5px; color: var(--muted); }
-  .rw-bar { height: 6px; border-radius: 999px; background: rgba(255,255,255,0.08); overflow: hidden; }
-  .rw-bar i { display: block; height: 100%; background: linear-gradient(90deg, #7c5cff, #34d399); }
+  #menu { max-width: 1080px; margin: 0 auto; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
+  .hero {
+    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(129,140,248,0.12));
+    border: 1px solid var(--line); border-radius: 20px; padding: 18px;
+    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+  }
+  .brand { display: flex; gap: 12px; align-items: center; }
+  .brand-logo {
+    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
+    font-weight: 900; font-size: 20px; background: linear-gradient(135deg, var(--accent), #818cf8); color: #06101f;
+  }
+  .menu-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
 
-  .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
+  .values-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
+  .val-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
+  .val-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
+  .val-card span { font-size: 12px; color: var(--muted); }
+
+  .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(195px, 1fr)); gap: 14px; }
   .lv-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
-    cursor: pointer; transition: transform .16s ease, border-color .16s ease; position: relative;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 16px;
+    overflow: hidden; cursor: pointer; transition: transform .12s ease, border-color .12s ease;
   }
-  .lv-card:hover:not(.locked) { transform: translateY(-3px); border-color: rgba(124, 92, 255, 0.65); }
-  .lv-card.locked { opacity: 0.62; cursor: not-allowed; }
-  .lv-thumb { width: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; position: relative; }
-  .lv-card.locked .lv-thumb { filter: grayscale(0.75) brightness(0.6); }
-  .lv-num, .lv-grid-tag, .lv-stars, .lv-lock {
-    position: absolute; background: rgba(11, 16, 32, 0.85); border: 1px solid rgba(255,255,255,0.18);
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700;
+  .lv-card:hover:not(.locked) { transform: translateY(-2px); border-color: var(--accent); }
+  .lv-card.locked { opacity: .55; cursor: not-allowed; }
+  .lv-thumb { aspect-ratio: 1 / 1; background-size: cover; background-position: center; background-color: #0b1222; position: relative; }
+  .lv-num, .lv-grid-tag, .lv-lock, .lv-done {
+    position: absolute; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 700;
+    background: rgba(8,13,24,0.8); backdrop-filter: blur(4px);
   }
-  .lv-num { top: 8px; left: 8px; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; }
-  .lv-grid-tag { top: 8px; right: 8px; font-size: 10px; padding: 3px 7px; border-radius: 999px; color: #cbd5e1; }
-  .lv-stars { bottom: 8px; right: 8px; font-size: 11px; padding: 2px 7px; border-radius: 999px; color: #fde68a; }
-  .lv-lock { inset: 0; display: grid; place-items: center; background: rgba(7, 10, 20, 0.55); font-size: 12px; color: #e2e8f0; border: none; }
+  .lv-num { top: 8px; left: 8px; }
+  .lv-grid-tag { top: 8px; right: 8px; }
+  .lv-lock { inset: 0; display: grid; place-items: center; border-radius: 0; font-size: 14px; }
+  .lv-done { bottom: 8px; right: 8px; color: #34d399; }
   .lv-body { padding: 10px 12px; }
-  .lv-title { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .lv-artist { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
+  .lv-title { font-weight: 700; font-size: 14px; }
+  .lv-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  #game { max-width: 720px; margin: 0 auto; padding: 12px 12px 28px; display: flex; flex-direction: column; gap: 12px; min-height: 100vh; }
-  .hud-bar { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; padding: 8px 10px; }
-  .icon-btn { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text); display: grid; place-items: center; cursor: pointer; }
-  .stage-chip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 5px; border-radius: 12px; background: rgba(15, 23, 42, 0.72); border: 1px solid var(--line); min-width: 0; }
-  .stage-ring { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; background: conic-gradient(#7c5cff var(--p, 0%), rgba(255,255,255,0.12) 0); display: grid; place-items: center; }
-  .stage-ring b { width: 24px; height: 24px; border-radius: 50%; background: #0f172a; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-size: 12px; }
-  .stage-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
-  .stage-meta small { font-size: 9.5px; font-weight: 800; color: var(--muted); }
-  .stage-meta span { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 125px; }
-  .prog-wrap { flex: 1; min-width: 75px; display: flex; flex-direction: column; gap: 4px; }
-  .prog-head { display: flex; justify-content: space-between; font-size: 11px; font-weight: 700; }
-  .prog-head b { font-family: 'Space Grotesk', sans-serif; color: #34d399; }
-  .pb { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
-  .pb i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #7c5cff, #34d399); transition: width .25s ease; }
-  .coin-pill, .reward-chip {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 11px;
-    font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12.5px; color: #fde68a; flex: 0 0 auto;
+  #game { max-width: 760px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+  .hud {
+    display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    background: var(--panel); padding: 10px 14px; border-radius: 16px; border: 1px solid var(--line);
   }
-  .coin-pill { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); }
-  .reward-chip { background: linear-gradient(135deg, rgba(245, 158, 11, 0.2), rgba(124, 92, 255, 0.2)); border: 1px solid rgba(251, 191, 36, 0.45); cursor: pointer; }
+  .progress-wrap { flex: 1 1 180px; min-width: 140px; }
+  .progress-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 6px; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .18s ease; }
 
-  .board-wrap { display: flex; justify-content: center; align-items: center; width: 100%; }
-  #frame {
-    padding: 9px; border-radius: 22px; background: linear-gradient(145deg, #3b3326, #1b1815 55%, #2e271c);
-    border: 2px solid rgba(226, 196, 128, 0.42); box-shadow: inset 0 1px 1px rgba(255, 245, 214, 0.28), 0 20px 45px rgba(0, 0, 0, 0.6);
+  .board-wrap { display: grid; place-items: center; }
+  #board {
+    position: relative; width: min(92vw, 520px); aspect-ratio: 1 / 1;
+    background: #0b1120; border-radius: 16px; overflow: hidden;
+    border: 2px solid var(--line-strong); touch-action: none;
   }
-  #board { position: relative; background-color: #0b1120; border-radius: 13px; overflow: hidden; touch-action: none; }
-  #ghost { position: absolute; inset: 0; background-size: 100% 100%; background-position: center; opacity: 0.48; pointer-events: none; }
-  #board.done #ghost { opacity: 1; }
+  #ghost { position: absolute; inset: 0; background-size: 100% 100%; opacity: .22; pointer-events: none; }
+  #board.done #ghost { opacity: 1; transition: opacity .35s ease; }
   #gridOverlay { position: absolute; inset: 0; display: grid; pointer-events: none; }
- .g-cell {
-    position: relative;
-    border: 1px solid rgba(255, 255, 255, 0.14);
-    border-radius: 50%;
-    margin: 2px;
-    transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+
+  .g-cell {
+    position: relative; border-radius: 50%; margin: 2px;
+    border: 1px solid rgba(255,255,255,0.13);
   }
-.g-cell.hi:not(.hi-probe):not(.hi-target) {
-    z-index: 3;
-    background: rgba(125, 211, 252, 0.25);
-    border: 2px solid rgba(224, 242, 254, 0.9);
-    box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
+  .g-cell.hi-probe {
+    z-index: 2; background: rgba(255,255,255,0.16);
+    border: 1.5px dashed rgba(255,255,255,0.75);
   }
-  .g-cell.hi.hi-probe {
-    z-index: 2;
-    background: rgba(255, 255, 255, 0.14);
-    border: 1.5px dashed rgba(255, 255, 255, 0.55);
-    box-shadow: none;
+  .g-cell.hi-target {
+    z-index: 4; background: var(--accent-soft);
+    border: 2px solid #ffffff;
+    box-shadow: 0 0 16px var(--accent-glow), inset 0 0 8px rgba(255,255,255,0.65);
   }
-  .g-cell.hi.hi-target {
-    z-index: 4;
-    background: var(--accent-soft, rgba(56, 189, 248, 0.34));
-    border: 2.5px solid #ffffff;
-    box-shadow: 0 0 18px var(--accent-glow, rgba(56, 189, 248, 0.95)), inset 0 0 8px rgba(255, 255, 255, 0.7);
-  }
+
   .cap {
-    position: absolute;
-    border-radius: 50%;
-    background-repeat: no-repeat;
-    border: 1.5px solid rgba(255, 255, 255, 0.34);
-    box-shadow: inset 0 1px 2px rgba(255, 255, 255, 0.35), 0 1px 3px rgba(0, 0, 0, 0.35);
-    overflow: hidden;
+    position: absolute; border-radius: 50%; background-repeat: no-repeat; overflow: hidden;
+    border: 1.5px solid rgba(255,255,255,0.34);
+    box-shadow: inset 0 1px 2px rgba(255,255,255,0.35), 0 2px 5px rgba(0,0,0,0.38);
   }
   .cap::after {
-    content: ""; position: absolute; inset: 0; border-radius: 50%;
-    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.48) 0%, transparent 62%);
-    pointer-events: none;
+    content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: radial-gradient(circle at 30% 24%, rgba(255,255,255,0.42) 0%, transparent 62%);
   }
 
- #tray { display: flex; align-items: center; justify-content: space-around; gap: 10px; min-height: 112px; ... user-select: none; -webkit-user-select: none; }
-  .piece-slot { flex: 1; display: grid; place-items: center; min-height: 86px; cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+  #tray {
+    display: flex; align-items: center; justify-content: space-around; gap: 10px;
+    min-height: 112px; background: var(--panel); border-radius: 16px;
+    border: 1px solid var(--line); padding: 12px; flex-wrap: wrap;
+    user-select: none; -webkit-user-select: none;
+  }
+  .piece-slot {
+    flex: 1; display: grid; place-items: center; min-height: 86px;
+    cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+  }
   .piece-slot.used { opacity: 0; pointer-events: none; }
   .piece-grid { position: relative; }
-  #dragLayer { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; transform: translate(-9999px, -9999px); }
+
+  #dragLayer {
+    position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999;
+    transform: translate3d(-9999px, -9999px, 0); will-change: transform;
+  }
 
   .tb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tb button { height: 48px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 700; cursor: pointer; }
-  .tb button.hint-btn { border-color: rgba(251, 191, 36, 0.45); background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+  .tb button {
+    height: 48px; border-radius: 14px; border: 1px solid var(--line-strong);
+    background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer;
+  }
+  .tb button.hint-btn { border-color: rgba(251,191,36,0.45); background: rgba(245,158,11,0.14); color: #fde68a; }
 
-  .modal { position: fixed; inset: 0; z-index: 10000; background: rgba(6, 9, 20, 0.82); display: grid; place-items: center; padding: 16px; }
-  .modal-card { width: 100%; max-width: 400px; background: linear-gradient(180deg, #17203d, #0f162b); border: 1px solid var(--line-strong); border-radius: 22px; padding: 20px; text-align: center; }
-  .win-img { width: 100%; max-width: 240px; max-height: 240px; object-fit: contain; border-radius: 14px; margin: 8px auto 12px; display: block; }
-  .btn-primary { width: 100%; height: 46px; border: none; border-radius: 13px; background: linear-gradient(135deg, #7c5cff, #34d399); color: #fff; font-weight: 700; cursor: pointer; margin-top: 8px; }
-  .btn-ghost { width: 100%; height: 42px; border: 1px solid var(--line-strong); border-radius: 13px; background: transparent; color: var(--text); font-weight: 600; cursor: pointer; margin-top: 8px; }
+  .modal {
+    position: fixed; inset: 0; z-index: 10000; background: rgba(6,9,20,0.82);
+    display: grid; place-items: center; padding: 16px;
+  }
+  .modal-card {
+    width: 100%; max-width: 440px; background: linear-gradient(180deg, #17203d, #0f162b);
+    border: 1px solid var(--line-strong); border-radius: 20px; padding: 20px;
+    display: flex; flex-direction: column; gap: 12px;
+  }
+  .modal-card h2 { margin: 0; font-size: 19px; }
+  .modal-card p { margin: 0; font-size: 14px; color: var(--muted); line-height: 1.5; }
+  .reward-row {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line);
+  }
+  .btn-primary {
+    width: 100%; height: 46px; border: none; border-radius: 13px; font-weight: 700; cursor: pointer;
+    background: linear-gradient(135deg, var(--accent), #60a5fa); color: #06101f;
+  }
+  .btn-ghost {
+    width: 100%; height: 42px; border-radius: 13px; font-weight: 700; cursor: pointer;
+    background: transparent; border: 1px solid var(--line-strong); color: var(--text);
+  }
+  .claim-btn {
+    padding: 6px 12px; border-radius: 10px; border: none; font-weight: 700; cursor: pointer;
+    background: #fbbf24; color: #111827;
+  }
+  .claim-btn:disabled { opacity: .45; cursor: not-allowed; }
 </style>
 </head>
 <body>
 
-<svg id="coinSvgDef" width="0" height="0" style="position:absolute" aria-hidden="true">
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none">
   <symbol id="ico-coin" viewBox="0 0 24 24">
-    <circle cx="12" cy="12" r="10" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
-    <circle cx="12" cy="12" r="6.5" fill="none" stroke="#fef3c7" stroke-width="1.6"/>
+    <circle cx="12" cy="12" r="10" fill="#f59e0b" stroke="#fef08a" stroke-width="2"/>
+    <circle cx="12" cy="12" r="6.5" fill="none" stroke="#fde047" stroke-width="1.5" opacity=".7"/>
   </symbol>
 </svg>
 
 <div id="menu">
-  <div class="menu-header">
+  <div class="hero">
     <div class="brand">
       <div class="brand-logo">A</div>
       <div>
-        <h1>ArtBlast</h1>
-        <small>Gerçekçi Kapak Mozaik Puzzle</small>
+        <h1 style="margin:0;font-size:22px">ArtBlast</h1>
+        <small style="color:var(--muted)">Çocuklar İçin Sanat &amp; Mozaik Bulmacası</small>
       </div>
     </div>
-    <div class="menu-stats">
-      <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="menuCoins">190</span></div>
-      <button type="button" class="pill" id="btnShowRewards">Ödüller <span id="rwCountPill">0/3</span></button>
+    <div class="menu-actions">
+      <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="menuCoins">150</span></div>
+      <button type="button" class="pill" id="btnOpenTutorial">Nasıl Oynanır?</button>
+      <button type="button" class="pill" id="btnOpenRewards">Ödüller <span id="rwCountPill">0/3</span></button>
     </div>
   </div>
-  <div class="rewards-panel">
-    <div class="rw-head">
-      <span>Değerler Eğitimi Ödül Sistemi</span>
-      <span id="rwSummaryText" style="color:var(--muted)">0 / 16 tablo tamamlandı</span>
-    </div>
-    <div class="rw-grid" id="rwGrid"></div>
+
+  <div class="values-strip">
+    <div class="val-card"><strong>Görsel Dikkat</strong><span>Tablo renklerini ve desenlerini eşleştir.</span></div>
+    <div class="val-card"><strong>Sıralı İlerleme</strong><span>Her tabloyu tamamlayarak bir sonraki kilidi aç.</span></div>
+    <div class="val-card"><strong>Stresiz Oyun</strong><span>Geniş mıknatıs alanı ve geri alma desteği.</span></div>
   </div>
+
   <div class="levels-grid" id="levelsGrid"></div>
 </div>
 
-<div id="game" hidden>
-  <div class="hud-bar">
-    <button type="button" class="icon-btn" id="btnMenu" title="Menü">☰</button>
-    <div class="stage-chip">
-      <div class="stage-ring" id="stageRing"><b id="lvNum">1</b></div>
-      <div class="stage-meta">
-        <small id="lvGridMeta">TABLO · 10×10</small>
-        <span id="lvName">Yıldızlı Gece</span>
-      </div>
+<div id="game" class="hidden">
+  <div class="hud">
+    <button type="button" class="pill" id="btnMenu">≡ Menü</button>
+    <div>
+      <div style="font-size:11px;color:var(--muted)" id="hudMeta">TABLO · 10×10</div>
+      <div style="font-weight:700" id="hudTitle">Tablo</div>
     </div>
-    <div class="prog-wrap">
-      <div class="prog-head"><span>Mozaik</span><b id="pct">0%</b></div>
-      <div class="pb"><i id="pb"></i></div>
+    <div class="progress-wrap">
+      <div style="display:flex;justify-content:space-between;font-size:12px"><span>Mozaik</span><span id="hudPct">0%</span></div>
+      <div class="progress-bar"><div class="progress-fill" id="hudFill"></div></div>
     </div>
-    <div class="coin-pill"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="coins">190</span></div>
-    <button type="button" class="reward-chip" id="hudRewardBtn" title="Ödüller">
-      <span class="txt">ÖDÜL</span> <span id="hudRwCount">0/3</span>
-    </button>
+    <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="hudCoins">150</span></div>
   </div>
+
   <div class="board-wrap">
-    <div id="frame">
-      <div id="board">
-        <div id="ghost"></div>
-        <div id="gridOverlay"></div>
-        <div id="pat"></div>
-      </div>
+    <div id="board">
+      <div id="ghost"></div>
+      <div id="gridOverlay"></div>
     </div>
   </div>
+
   <div id="tray"></div>
+
   <div class="tb">
     <button type="button" id="btnUndo">Geri Al</button>
     <button type="button" id="btnReset">Sıfırla</button>
@@ -238,80 +234,93 @@
 
 <div id="dragLayer"></div>
 
-<div id="winModal" class="modal" hidden>
+<div id="tutorialModal" class="modal hidden">
   <div class="modal-card">
-    <div style="font-size:12px;font-weight:800;color:#6ee7b7">TABLO TAMAMLANDI</div>
-    <h2 id="winTitle">Yıldızlı Gece</h2>
-    <img id="winImg" class="win-img" alt="Tamamlanan tablo">
-    <div id="winRewardNote" style="font-size:13px;color:#fde68a;margin-bottom:8px;font-weight:600"></div>
-    <button type="button" class="btn-primary" id="btnNext">Sonraki Tablo →</button>
-    <button type="button" class="btn-ghost" id="btnBackMenu">Menüye Dön</button>
+    <h2>Nasıl Oynanır?</h2>
+    <p>1. Alttaki mozaik parçalarını tutup tablo üzerine sürükle.<br>
+       2. Kesikli çizgi sığan yeri, parlak ışık hedef bölgeyi gösterir.<br>
+       3. Her tabloyu bitirince sıradaki tablonun kilidi açılır.</p>
+    <button type="button" class="btn-primary" id="btnCloseTutorial">Anladım</button>
+  </div>
+</div>
+
+<div id="rewardsModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Ödüller</h2>
+    <div id="rewardsList"></div>
+    <button type="button" class="btn-ghost" id="btnCloseRewards">Kapat</button>
+  </div>
+</div>
+
+<div id="winModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Tablo Tamamlandı!</h2>
+    <p id="winDesc">Harika iş çıkardın.</p>
+    <button type="button" class="btn-primary" id="btnNextLevel">Sonraki Tablo</button>
+    <button type="button" class="btn-ghost" id="btnWinMenu">Menüye Dön</button>
   </div>
 </div>
 
 <script>
-const VER = 'v=45';
-const PAINTINGS = [
-  { name: 'Yıldızlı Gece', artist: 'Van Gogh', img: './1.jpeg', grid: 10 },
-  { name: 'Mona Lisa', artist: 'Da Vinci', img: './2.jpeg', grid: 8 },
-  { name: 'Çığlık', artist: 'Munch', img: './3.jpeg', grid: 8 },
-  { name: 'İnci Küpeli Kız', artist: 'Vermeer', img: './4.jpeg', grid: 8 },
-  { name: 'Büyük Dalga', artist: 'Hokusai', img: './5.jpeg', grid: 10 },
-  { name: 'Ayçiçekleri', artist: 'Van Gogh', img: './6.jpeg', grid: 8 },
-  { name: 'Belleğin Azmi', artist: 'Dalí', img: './7.jpeg', grid: 6 },
-  { name: 'Öpücük', artist: 'Klimt', img: './8.jpeg', grid: 8 },
-  { name: 'Kaplumbağa Terbiyecisi', artist: 'Osman Hamdi Bey', img: './9.jpeg', grid: 6 },
-  { name: 'Nilüferler', artist: 'Monet', img: './10.jpeg', grid: 10 },
-  { name: 'Gece Kuşları', artist: 'Hopper', img: './11.jpeg', grid: 6 },
-  { name: 'Guernica', artist: 'Picasso', img: './12.jpeg', grid: 10 },
-  { name: 'Venüsün Doğuşu', artist: 'Botticelli', img: './13.jpeg', grid: 8 },
-  { name: 'Atina Okulu', artist: 'Raphael', img: './14.jpeg', grid: 10 },
-  { name: 'Gece Devriyesi', artist: 'Rembrandt', img: './15.jpeg', grid: 10 },
-  { name: 'Amerikan Gotiği', artist: 'Grant Wood', img: './16.jpeg', grid: 6 }
-];
-const REWARDS = [
-  { title: 'Bronz Sanatsever', desc: '3 tabloyu tamamla', req: 3 },
-  { title: 'Gümüş Küratör', desc: '8 tabloyu tamamla', req: 8 },
-  { title: 'Altın Usta', desc: '16 tablonun tamamını bitir', req: 16 }
-];
-const DEFAULT_STATE = { coins: 190, completed: Array(PAINTINGS.length).fill(false), freeUnlock: false };
+const VER = 'v=49';
+const STORAGE_KEY = 'artblast_v49';
+const SNAP_TOLERANCE = 5;
 
-let state = loadState(), curIdx = 0, G = 8, board = [], tray = [], historyStack = [], cellPx = 42, completedNow = false, drag = null, imgRatio = 1;
+const PAINTINGS = window.ARTBLAST_PAINTINGS || [
+  { name: 'Yıldızlı Gece', artist: 'Van Gogh', grid: 10, accent: '#fbbf24', soft: 'rgba(251,191,36,0.24)', glow: 'rgba(251,191,36,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg' },
+  { name: 'Mona Lisa', artist: 'Leonardo da Vinci', grid: 10, accent: '#34d399', soft: 'rgba(52,211,153,0.24)', glow: 'rgba(52,211,153,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg' },
+  { name: 'İnci Küpeli Kız', artist: 'Vermeer', grid: 10, accent: '#38bdf8', soft: 'rgba(56,189,248,0.24)', glow: 'rgba(56,189,248,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/800px-1665_Girl_with_a_Pearl_Earring.jpg' },
+  { name: 'Büyük Dalga', artist: 'Hokusai', grid: 11, accent: '#60a5fa', soft: 'rgba(96,165,250,0.24)', glow: 'rgba(96,165,250,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/800px-The_Great_Wave_off_Kanagawa.jpg' },
+  { name: 'Çığlık', artist: 'Edvard Munch', grid: 11, accent: '#fb923c', soft: 'rgba(251,146,60,0.24)', glow: 'rgba(251,146,60,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/c5/Edvard_Munch%2C_1893%2C_The_Scream%2C_version_of_makeup%2C_NG.M.00939.jpg/800px-Edvard_Munch%2C_1893%2C_The_Scream%2C_version_of_makeup%2C_NG.M.00939.jpg' },
+  { name: 'Ayçiçekleri', artist: 'Van Gogh', grid: 11, accent: '#facc15', soft: 'rgba(250,204,21,0.24)', glow: 'rgba(250,204,21,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/46/Vincent_Willem_van_Gogh_127.jpg/800px-Vincent_Willem_van_Gogh_127.jpg' },
+  { name: 'Atina Okulu', artist: 'Raphael', grid: 12, accent: '#c084fc', soft: 'rgba(192,132,252,0.24)', glow: 'rgba(192,132,252,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg/800px-%22The_School_of_Athens%22_by_Raffaello_Sanzio_da_Urbino.jpg' },
+  { name: 'Gece Devriyesi', artist: 'Rembrandt', grid: 12, accent: '#f59e0b', soft: 'rgba(245,158,11,0.24)', glow: 'rgba(245,158,11,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/The_Night_Watch_-_HD.jpg/800px-The_Night_Watch_-_HD.jpg' },
+  { name: 'Venüs’ün Doğuşu', artist: 'Botticelli', grid: 12, accent: '#f472b6', soft: 'rgba(244,114,182,0.24)', glow: 'rgba(244,114,182,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0b/Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg/800px-Sandro_Botticelli_-_La_nascita_di_Venere_-_Google_Art_Project_-_edited.jpg' },
+  { name: 'Kafede Gece', artist: 'Van Gogh', grid: 12, accent: '#4ade80', soft: 'rgba(74,222,128,0.24)', glow: 'rgba(74,222,128,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/5/5e/Vincent_Willem_van_Gogh_076.jpg/800px-Vincent_Willem_van_Gogh_076.jpg' },
+  { name: 'Amerikan Gotiği', artist: 'Grant Wood', grid: 13, accent: '#a3e635', soft: 'rgba(163,230,53,0.24)', glow: 'rgba(163,230,53,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/c/cc/Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg/800px-Grant_Wood_-_American_Gothic_-_Google_Art_Project.jpg' },
+  { name: 'Öpücük', artist: 'Gustav Klimt', grid: 13, accent: '#fbbf24', soft: 'rgba(251,191,36,0.24)', glow: 'rgba(251,191,36,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/The_Kiss_-_Gustav_Klimt_-_Google_Art_Project.jpg/800px-The_Kiss_-_Gustav_Klimt_-_Google_Art_Project.jpg' },
+  { name: 'Nilüferler', artist: 'Claude Monet', grid: 13, accent: '#2dd4bf', soft: 'rgba(45,212,191,0.24)', glow: 'rgba(45,212,191,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/a/aa/Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg/800px-Claude_Monet_-_Water_Lilies_-_1906%2C_Ryerson.jpg' },
+  { name: 'Belleğin Azmi', artist: 'Salvador Dalí', grid: 14, accent: '#38bdf8', soft: 'rgba(56,189,248,0.24)', glow: 'rgba(56,189,248,0.85)', url: 'https://upload.wikimedia.org/wikipedia/en/d/dd/The_Persistence_of_Memory.jpg' },
+  { name: 'Guernica', artist: 'Pablo Picasso', grid: 14, accent: '#cbd5e1', soft: 'rgba(203,213,225,0.24)', glow: 'rgba(203,213,225,0.85)', url: 'https://upload.wikimedia.org/wikipedia/en/7/74/PicassoGuernica.jpg' },
+  { name: 'Kızıl Oda', artist: 'Henri Matisse', grid: 14, accent: '#f87171', soft: 'rgba(248,113,113,0.24)', glow: 'rgba(248,113,113,0.85)', url: 'https://upload.wikimedia.org/wikipedia/commons/thumb/0/0d/Henri_Matisse_-_The_Dessert%3A_Harmony_in_Red_%28The_Red_Room%29_-_Google_Art_Project.jpg/800px-Henri_Matisse_-_The_Dessert%3A_Harmony_in_Red_%28The_Red_Room%29_-_Google_Art_Project.jpg' }
+];
+
+const REWARDS = [
+  { id: 'r1', title: 'İlk Fırça Rozeti', need: 1, bonus: 30 },
+  { id: 'r2', title: 'Mozaik Ustası', need: 5, bonus: 60 },
+  { id: 'r3', title: 'Büyük Galeri Küratörü', need: 10, bonus: 120 }
+];
+
+const state = loadState();
+let curIdx = 0, G = 10, cellPx = 48, board = [], historyStack = [], tray = [], wonShown = false;
+let drag = null, activePointerId = null, rafId = 0, lastPointer = null;
 
 function loadState() {
   try {
-    const s = JSON.parse(localStorage.getItem('artblast_v44')) || JSON.parse(localStorage.getItem('artblast_v43'));
-    if (s && Array.isArray(s.completed) && typeof s.coins === 'number') {
-      while (s.completed.length < PAINTINGS.length) s.completed.push(false);
-      return { coins: s.coins, completed: s.completed, freeUnlock: Boolean(s.freeUnlock) };
+    const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      return { coins: raw.coins ?? 150, completed: raw.completed || {}, claimed: raw.claimed || {} };
     }
-  } catch (e) {}
-  return JSON.parse(JSON.stringify(DEFAULT_STATE));
+  } catch {}
+  return { coins: 150, completed: {}, claimed: {} };
 }
-function saveState() { try { localStorage.setItem('artblast_v44', JSON.stringify(state)); } catch (e) {} }
-function isUnlocked(idx) { return state.freeUnlock || idx === 0 || Boolean(state.completed[idx - 1]); }
-function getDoneCount() { return state.completed.filter(Boolean).length; }
-function getEarnedCount() { const d = getDoneCount(); return REWARDS.filter(r => d >= r.req).length; }
-function artUrlFor(idx) { const p = PAINTINGS[idx]; return `${(p && p.img) ? p.img : `./${idx + 1}.jpeg`}?${VER}`; }
+function saveState() { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {} }
+function isUnlocked(idx) { return idx === 0 || Boolean(state.completed[idx - 1]); }
+function artUrlFor(idx) { const u = PAINTINGS[idx]?.url || ''; return u ? (u.includes('?') ? `${u}&${VER}` : `${u}?${VER}`) : ''; }
 
-function renderRewards() {
-  const done = getDoneCount(), earned = getEarnedCount();
-  document.getElementById('rwCountPill').textContent = `${earned}/${REWARDS.length}`;
-  document.getElementById('hudRwCount').textContent = `${earned}/${REWARDS.length}`;
-  document.getElementById('rwSummaryText').textContent = `${done} / ${PAINTINGS.length} tablo tamamlandı`;
-  const grid = document.getElementById('rwGrid'); grid.innerHTML = '';
-  REWARDS.forEach(r => {
-    const ok = done >= r.req, pct = Math.min(100, Math.round((done / r.req) * 100));
-    const card = document.createElement('div');
-    card.className = 'rw-card' + (ok ? ' earned' : '');
-    card.innerHTML = `<div class="rw-top"><strong>${r.title}</strong><span class="rw-badge">${ok ? 'KAZANILDI' : `${done}/${r.req}`}</span></div><div class="rw-desc">${r.desc}</div><div class="rw-bar"><i style="width:${pct}%"></i></div>`;
-    grid.appendChild(card);
-  });
+function applyTheme(p) {
+  const r = document.documentElement.style;
+  r.setProperty('--accent', p.accent || '#38bdf8');
+  r.setProperty('--accent-soft', p.soft || 'rgba(56,189,248,0.24)');
+  r.setProperty('--accent-glow', p.glow || 'rgba(56,189,248,0.85)');
 }
 
 function renderMenu() {
   document.getElementById('menuCoins').textContent = state.coins;
-   const el = document.getElementById('levelsGrid'); el.innerHTML = '';
+  const claimedCount = REWARDS.filter(r => state.claimed[r.id]).length;
+  document.getElementById('rwCountPill').textContent = `${claimedCount}/${REWARDS.length}`;
+  const grid = document.getElementById('levelsGrid');
+  grid.innerHTML = '';
   PAINTINGS.forEach((p, idx) => {
     const unlocked = isUnlocked(idx);
     const card = document.createElement('div');
@@ -320,137 +329,369 @@ function renderMenu() {
       <div class="lv-thumb" style="background-image:url('${artUrlFor(idx)}')">
         <div class="lv-num">${idx + 1}</div>
         <div class="lv-grid-tag">${p.grid}×${p.grid}</div>
-        ${state.completed[idx] ? '<div class="lv-stars">Tamam</div>' : ''}
+        ${state.completed[idx] ? '<div class="lv-done">Tamam</div>' : ''}
         ${unlocked ? '' : '<div class="lv-lock">Kilitli</div>'}
       </div>
       <div class="lv-body"><div class="lv-title">${p.name}</div><div class="lv-artist">${p.artist}</div></div>`;
     card.addEventListener('click', () => { if (unlocked) startLevel(idx); });
-    el.appendChild(card);
+    grid.appendChild(card);
   });
-}
-
-function styleCapSlice(el, r, c, size, url) {
-  el.className = 'cap'; el.style.width = size + 'px'; el.style.height = size + 'px';
-  el.style.backgroundImage = `url("${url}")`; el.style.backgroundSize = `${G * 100}% ${G * 100}%`;
-  el.style.backgroundPosition = `${G > 1 ? (c / (G - 1)) * 100 : 0}% ${G > 1 ? (r / (G - 1)) * 100 : 0}%`;
 }
 
 function startLevel(idx) {
-  curIdx = idx; const p = PAINTINGS[idx]; G = p.grid || 8;
+  curIdx = idx;
+  wonShown = false;
+  const p = PAINTINGS[idx];
+  G = p.grid;
+  applyTheme(p);
   board = Array.from({ length: G }, () => Array(G).fill(false));
-  historyStack = []; completedNow = false; imgRatio = 1;
-  document.getElementById('menu').hidden = true; document.getElementById('winModal').hidden = true; document.getElementById('game').hidden = false;
+  historyStack = [];
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('winModal').classList.add('hidden');
+  document.getElementById('game').classList.remove('hidden');
   document.getElementById('board').classList.remove('done');
-  const url = artUrlFor(idx);
-  document.getElementById('lvNum').textContent = idx + 1;
-  document.getElementById('lvGridMeta').textContent = `TABLO · ${G}×${G}`;
-  document.getElementById('lvName').textContent = p.name;
-  document.getElementById('ghost').style.backgroundImage = `url("${url}")`;
-  const probe = new Image();
-  probe.onload = () => {
-    if (probe.naturalWidth && probe.naturalHeight) {
-      imgRatio = Math.max(0.75, Math.min(1.4, probe.naturalWidth / probe.naturalHeight));
-      layoutBoard(); renderBoard(); renderTray();
-    }
-  };
-  probe.src = url;
-  layoutBoard(); refillTray(); renderBoard(); updateHud();
+  document.getElementById('hudMeta').textContent = `TABLO · ${G}×${G}`;
+  document.getElementById('hudTitle').textContent = p.name;
+  document.getElementById('ghost').style.backgroundImage = `url('${artUrlFor(idx)}')`;
+  buildOverlay();
+  refillTray();
+  renderBoard();
+  updateHud();
 }
 
-function layoutBoard() {
-  const maxW = Math.min(window.innerWidth - 48, 480), maxH = Math.max(280, window.innerHeight - 310);
-  let targetW = maxW, targetH = Math.round(targetW / imgRatio);
-  if (targetH > maxH) { targetH = maxH; targetW = Math.round(targetH * imgRatio); }
-  cellPx = Math.max(28, Math.floor(Math.min(targetW, targetH) / G));
-  const realPx = cellPx * G;
-  const bEl = document.getElementById('board'); bEl.style.width = realPx + 'px'; bEl.style.height = realPx + 'px';
+function buildOverlay() {
   const ov = document.getElementById('gridOverlay');
-  ov.style.gridTemplateColumns = `repeat(${G}, 1fr)`; ov.style.gridTemplateRows = `repeat(${G}, 1fr)`;
-  ov.innerHTML = Array.from({ length: G * G }, () => '<div class="g-cell"></div>').join('');
+  const rect = document.getElementById('board').getBoundingClientRect();
+  cellPx = rect.width / G;
+  ov.style.gridTemplateColumns = `repeat(${G}, 1fr)`;
+  ov.style.gridTemplateRows = `repeat(${G}, 1fr)`;
+  ov.innerHTML = '';
+  for (let i = 0; i < G * G; i++) {
+    const d = document.createElement('div');
+    d.className = 'g-cell';
+    ov.appendChild(d);
+  }
 }
 
-const SHAPES = [[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1]],[[0,0],[1,0]],[[0,0]]];
-function getEmptyCells() { const list = []; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (!board[r][c]) list.push([r, c]); return list; }
-function makeFittingPiece() {
-  const empty = getEmptyCells(); if (!empty.length) return null;
-  for (let i = 0; i < 25; i++) {
-    const [sr, sc] = empty[Math.floor(Math.random() * empty.length)];
-    for (const sh of [...SHAPES].sort(() => Math.random() - 0.5)) {
-      const cells = sh.map(([dr, dc]) => [sr + dr, sc + dc]);
-      if (cells.every(([r, c]) => r >= 0 && r < G && c >= 0 && c < G && !board[r][c])) {
-        const minR = Math.min(...cells.map(x => x[0])), minC = Math.min(...cells.map(x => x[1]));
-        return { targetR: minR, targetC: minC, cells: cells.map(([r, c]) => ({ r, c, dr: r - minR, dc: c - minC })), used: false };
+function renderBoard() {
+  const boardEl = document.getElementById('board');
+  boardEl.querySelectorAll('.cap').forEach(n => n.remove());
+  const url = artUrlFor(curIdx);
+  for (let r = 0; r < G; r++) {
+    for (let c = 0; c < G; c++) {
+      if (!board[r][c]) continue;
+      const cap = document.createElement('div');
+      cap.className = 'cap';
+      cap.style.width = `${cellPx - 3}px`;
+      cap.style.height = `${cellPx - 3}px`;
+      cap.style.left = `${c * cellPx + 1.5}px`;
+      cap.style.top = `${r * cellPx + 1.5}px`;
+      cap.style.backgroundImage = `url('${url}')`;
+      cap.style.backgroundSize = `${G * cellPx}px ${G * cellPx}px`;
+      cap.style.backgroundPosition = `${-c * cellPx}px ${-r * cellPx}px`;
+      boardEl.appendChild(cap);
+    }
+  }
+}
+
+function refillTray() {
+  const empty = [];
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (!board[r][c]) empty.push([r, c]);
+  tray = [];
+  for (let t = 0; t < 3 && empty.length; t++) {
+    const [r0, c0] = empty[Math.floor(Math.random() * empty.length)];
+    const dirs = [[0,0],[0,1],[1,0]].slice(0, 1 + Math.floor(Math.random() * 3));
+    const cells = dirs
+      .map(([dr, dc]) => ({ r: r0 + dr, c: c0 + dc, dr, dc }))
+      .filter(x => x.r < G && x.c < G && !board[x.r][x.c]);
+    if (!cells.length) continue;
+    tray.push({ targetR: r0, targetC: c0, cells, used: false });
+  }
+  renderTray();
+}
+
+function renderTray() {
+  const trayEl = document.getElementById('tray');
+  trayEl.innerHTML = '';
+  const s = Math.max(22, Math.min(34, cellPx * 0.65));
+  const url = artUrlFor(curIdx);
+  tray.forEach((piece, idx) => {
+    const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
+    const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
+    const slot = document.createElement('div');
+    slot.className = 'piece-slot' + (piece.used ? ' used' : '');
+    const wrap = document.createElement('div');
+    wrap.className = 'piece-grid';
+    wrap.style.width = `${maxC * s}px`;
+    wrap.style.height = `${maxR * s}px`;
+    piece.cells.forEach(cell => {
+      const cap = document.createElement('div');
+      cap.className = 'cap';
+      cap.style.width = `${s - 2}px`;
+      cap.style.height = `${s - 2}px`;
+      cap.style.left = `${cell.dc * s + 1}px`;
+      cap.style.top = `${cell.dr * s + 1}px`;
+      cap.style.backgroundImage = `url('${url}')`;
+      cap.style.backgroundSize = `${G * s}px ${G * s}px`;
+      cap.style.backgroundPosition = `${-cell.c * s}px ${-cell.r * s}px`;
+      wrap.appendChild(cap);
+    });
+    slot.appendChild(wrap);
+    slot.addEventListener('pointerdown', e => startDrag(e, idx));
+    trayEl.appendChild(slot);
+  });
+}
+
+function clearHighlights() {
+  document.querySelectorAll('#gridOverlay .g-cell.hi-probe, #gridOverlay .g-cell.hi-target')
+    .forEach(el => el.classList.remove('hi-probe', 'hi-target'));
+}
+
+function getDropOrigin(clientX, clientY, piece) {
+  const rect = document.getElementById('board').getBoundingClientRect();
+  const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
+  const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
+  return {
+    r: Math.round((clientY - rect.top - (maxR * cellPx) / 2) / cellPx),
+    c: Math.round((clientX - rect.left - (maxC * cellPx) / 2) / cellPx)
+  };
+}
+
+function canPlaceAt(r, c, piece) {
+  return piece.cells.every(cell => {
+    const rr = r + cell.dr, cc = c + cell.dc;
+    return rr >= 0 && rr < G && cc >= 0 && cc < G && !board[rr][cc];
+  });
+}
+
+function isNearTarget(r, c, piece) {
+  return Math.abs(r - piece.targetR) + Math.abs(c - piece.targetC) <= SNAP_TOLERANCE;
+}
+
+function releaseDragListeners() {
+  window.removeEventListener('pointermove', onPointerMove);
+  window.removeEventListener('pointerup', endDrag);
+  window.removeEventListener('pointercancel', endDrag);
+  window.removeEventListener('lostpointercapture', endDrag);
+  if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+}
+
+function startDrag(e, idx) {
+  const piece = tray[idx];
+  if (!piece || piece.used) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+
+  releaseDragListeners();
+  drag = null;
+  activePointerId = e.pointerId;
+
+  const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
+  const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
+  const layer = document.getElementById('dragLayer');
+  layer.innerHTML = '';
+  layer.style.width = `${maxC * cellPx}px`;
+  layer.style.height = `${maxR * cellPx}px`;
+
+  const url = artUrlFor(curIdx);
+  piece.cells.forEach(cell => {
+    const cap = document.createElement('div');
+    cap.className = 'cap';
+    cap.style.width = `${cellPx - 2}px`;
+    cap.style.height = `${cellPx - 2}px`;
+    cap.style.left = `${cell.dc * cellPx + 1}px`;
+    cap.style.top = `${cell.dr * cellPx + 1}px`;
+    cap.style.backgroundImage = `url('${url}')`;
+    cap.style.backgroundSize = `${G * cellPx}px ${G * cellPx}px`;
+    cap.style.backgroundPosition = `${-cell.c * cellPx}px ${-cell.r * cellPx}px`;
+    layer.appendChild(cap);
+  });
+
+  drag = { idx, piece, w: maxC * cellPx, h: maxR * cellPx };
+  lastPointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
+
+  window.addEventListener('pointermove', onPointerMove, { passive: false });
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+  window.addEventListener('lostpointercapture', endDrag);
+  stepDrag();
+}
+
+function onPointerMove(e) {
+  if (!drag || e.pointerId !== activePointerId) return;
+  if (e.cancelable) e.preventDefault();
+  lastPointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
+  if (!rafId) rafId = requestAnimationFrame(stepDrag);
+}
+
+function stepDrag() {
+  rafId = 0;
+  if (!drag || !lastPointer) return;
+  const liftY = lastPointer.touch ? 42 : 0;
+  const x = lastPointer.x - drag.w / 2;
+  const y = lastPointer.y - drag.h / 2 - liftY;
+  document.getElementById('dragLayer').style.transform = `translate3d(${x}px, ${y}px, 0)`;
+
+  clearHighlights();
+  const { r, c } = getDropOrigin(lastPointer.x, lastPointer.y - liftY, drag.piece);
+  const ov = document.getElementById('gridOverlay').children;
+  const p = drag.piece;
+
+  if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
+    p.cells.forEach(cell => {
+      const el = ov[(p.targetR + cell.dr) * G + (p.targetC + cell.dc)];
+      if (el) el.classList.add('hi-target');
+    });
+    return;
+  }
+  if (canPlaceAt(r, c, p)) {
+    p.cells.forEach(cell => {
+      const el = ov[(r + cell.dr) * G + (c + cell.dc)];
+      if (el) el.classList.add('hi-probe');
+    });
+  }
+}
+
+function endDrag(e) {
+  if (!drag) { releaseDragListeners(); return; }
+  if (e && typeof e.pointerId === 'number' && activePointerId !== null && e.pointerId !== activePointerId && e.type !== 'pointercancel') return;
+
+  const currentDrag = drag;
+  const hasCoords = e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0);
+  const clientX = hasCoords ? e.clientX : (lastPointer ? lastPointer.x : -9999);
+  const clientY = hasCoords ? e.clientY : (lastPointer ? lastPointer.y : -9999);
+  const isTouch = (e && e.pointerType === 'touch') || (lastPointer && lastPointer.touch);
+
+  releaseDragListeners();
+  drag = null;
+  activePointerId = null;
+  lastPointer = null;
+
+  clearHighlights();
+  const layer = document.getElementById('dragLayer');
+  layer.style.transform = 'translate3d(-9999px, -9999px, 0)';
+  layer.innerHTML = '';
+
+  if (clientX < 0 || clientY < 0 || (e && e.type === 'pointercancel')) return;
+
+  const liftY = isTouch ? 42 : 0;
+  const { r, c } = getDropOrigin(clientX, clientY - liftY, currentDrag.piece);
+  const p = currentDrag.piece;
+
+  let placed = false;
+  if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
+    historyStack.push(board.map(row => row.slice()));
+    p.cells.forEach(cell => { board[p.targetR + cell.dr][p.targetC + cell.dc] = true; });
+    placed = true;
+  } else if (canPlaceAt(r, c, p)) {
+    historyStack.push(board.map(row => row.slice()));
+    p.cells.forEach(cell => { board[r + cell.dr][c + cell.dc] = true; });
+    placed = true;
+  }
+
+  if (placed) {
+    p.used = true;
+    state.coins += 5;
+    saveState();
+    renderBoard();
+    renderTray();
+    updateHud();
+    if (tray.every(x => x.used)) setTimeout(refillTray, 120);
+  }
+}
+
+function updateHud() {
+  const total = G * G;
+  const filled = board.flat().filter(Boolean).length;
+  const pct = Math.round((filled / total) * 100);
+  document.getElementById('hudPct').textContent = `${pct}%`;
+  document.getElementById('hudFill').style.width = `${pct}%`;
+  document.getElementById('hudCoins').textContent = state.coins;
+  if (filled === total) {
+    state.completed[curIdx] = true;
+    saveState();
+    document.getElementById('board').classList.add('done');
+    if (!wonShown) {
+      wonShown = true;
+      document.getElementById('winDesc').textContent = `${PAINTINGS[curIdx].name} tablosunu tamamladın!`;
+      document.getElementById('winModal').classList.remove('hidden');
+    }
+  }
+}
+
+function renderRewards() {
+  const doneCount = Object.values(state.completed).filter(Boolean).length;
+  const list = document.getElementById('rewardsList');
+  list.innerHTML = '';
+  REWARDS.forEach(rw => {
+    const canClaim = doneCount >= rw.need && !state.claimed[rw.id];
+    const row = document.createElement('div');
+    row.className = 'reward-row';
+    row.innerHTML = `<div><strong>${rw.title}</strong><div style="font-size:12px;color:var(--muted)">${doneCount}/${rw.need} tablo · +${rw.bonus} jeton</div></div>`;
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'claim-btn';
+    btn.textContent = state.claimed[rw.id] ? 'Alındı' : 'Al';
+    btn.disabled = !canClaim;
+    btn.addEventListener('click', () => {
+      state.claimed[rw.id] = true;
+      state.coins += rw.bonus;
+      saveState();
+      renderMenu();
+      renderRewards();
+    });
+    row.appendChild(btn);
+    list.appendChild(row);
+  });
+}
+
+document.getElementById('btnOpenTutorial').addEventListener('click', () => document.getElementById('tutorialModal').classList.remove('hidden'));
+document.getElementById('btnCloseTutorial').addEventListener('click', () => document.getElementById('tutorialModal').classList.add('hidden'));
+document.getElementById('btnOpenRewards').addEventListener('click', () => { renderRewards(); document.getElementById('rewardsModal').classList.remove('hidden'); });
+document.getElementById('btnCloseRewards').addEventListener('click', () => document.getElementById('rewardsModal').classList.add('hidden'));
+document.getElementById('btnWinMenu').addEventListener('click', () => { document.getElementById('winModal').classList.add('hidden'); document.getElementById('btnMenu').click(); });
+document.getElementById('btnNextLevel').addEventListener('click', () => {
+  document.getElementById('winModal').classList.add('hidden');
+  startLevel(Math.min(PAINTINGS.length - 1, curIdx + 1));
+});
+document.getElementById('btnMenu').addEventListener('click', () => {
+  releaseDragListeners();
+  drag = null;
+  document.getElementById('game').classList.add('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+  renderMenu();
+});
+document.getElementById('btnUndo').addEventListener('click', () => {
+  if (!historyStack.length) return;
+  board = historyStack.pop();
+  wonShown = false;
+  document.getElementById('board').classList.remove('done');
+  renderBoard();
+  updateHud();
+});
+document.getElementById('btnReset').addEventListener('click', () => startLevel(curIdx));
+document.getElementById('btnHint').addEventListener('click', () => {
+  if (state.coins < 25) return;
+  for (let r = 0; r < G; r++) {
+    for (let c = 0; c < G; c++) {
+      if (!board[r][c]) {
+        historyStack.push(board.map(row => row.slice()));
+        board[r][c] = true;
+        state.coins -= 25;
+        saveState();
+        renderBoard();
+        updateHud();
+        return;
       }
     }
   }
-  const [r, c] = empty[0];
-  return { targetR: r, targetC: c, cells: [{ r, c, dr: 0, dc: 0 }], used: false };
-}
-function refillTray() { tray = []; for (let i = 0; i < 3; i++) { const p = makeFittingPiece(); if (!p) break; tray.push(p); } renderTray(); }
-function renderTray() {
-  const tr = document.getElementById('tray'); tr.innerHTML = '';
-  const url = artUrlFor(curIdx), mini = Math.max(22, Math.min(28, Math.floor(cellPx * 0.65)));
-  tray.forEach((piece, idx) => {
-    const slot = document.createElement('div'); slot.className = 'piece-slot' + (piece.used ? ' used' : '');
-    const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1, maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
-    const grid = document.createElement('div'); grid.className = 'piece-grid'; grid.style.width = (maxC * mini) + 'px'; grid.style.height = (maxR * mini) + 'px';
-    piece.cells.forEach(cell => {
-      const cap = document.createElement('div'); styleCapSlice(cap, cell.r, cell.c, mini - 2, url);
-      cap.style.left = (cell.dc * mini + 1) + 'px'; cap.style.top = (cell.dr * mini + 1) + 'px'; grid.appendChild(cap);
-    });
-    slot.appendChild(grid); if (!piece.used) slot.addEventListener('pointerdown', e => startDrag(e, idx)); tr.appendChild(slot);
-  });
-}
-function renderBoard() {
-  const pat = document.getElementById('pat'); pat.innerHTML = '';
-  const url = artUrlFor(curIdx), size = cellPx - 2;
-  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (board[r][c]) {
-    const cap = document.createElement('div'); styleCapSlice(cap, r, c, size, url);
-    cap.style.left = (c * cellPx + 1) + 'px'; cap.style.top = (r * cellPx + 1) + 'px'; pat.appendChild(cap);
-  }
-}
-function updateHud() {
-  let filled = 0; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (board[r][c]) filled++;
-  const pct = Math.round((filled / (G * G)) * 100);
-  document.getElementById('pct').textContent = pct + '%'; document.getElementById('pb').style.width = pct + '%';
-  document.getElementById('stageRing').style.setProperty('--p', pct + '%'); document.getElementById('coins').textContent = state.coins;
-  renderRewards();
-  if (filled === G * G && !completedNow) {
-    completedNow = true; document.getElementById('board').classList.add('done');
-    const prevEarned = getEarnedCount(), firstTime = !state.completed[curIdx];
-    state.completed[curIdx] = true; state.coins += firstTime ? 40 : 15; saveState(); renderRewards();
-    setTimeout(() => {
-      document.getElementById('winTitle').textContent = PAINTINGS[curIdx].name;
-      document.getElementById('winImg').src = artUrlFor(curIdx);
-      let note = firstTime ? '+40 Altın kazandın!' : 'Tekrar tamamlandı: +15 Altın';
-      if (getEarnedCount() > prevEarned) note += ' • Yeni Ödül Açıldı!';
-      document.getElementById('winRewardNote').textContent = note; document.getElementById('winModal').hidden = false;
-    }, 500);
-  }
-}
-function clearHighlights() { document.querySelectorAll('#gridOverlay .g-cell').forEach(el => el.classList.remove('hi', 'hi-probe', 'hi-target')); }
-function getDropOrigin(clientX, clientY, piece) {
-  const rect = document.getElementById('board').getBoundingClientRect();
-  const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1, maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
-  return { r: Math.round((clientY - rect.top - (maxR * cellPx) / 2) / cellPx), c: Math.round((clientX - rect.left - (maxC * cellPx) / 2) / cellPx) };
-}
-
-
-document.getElementById('btnMenu').addEventListener('click', () => { document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
-document.getElementById('btnBackMenu').addEventListener('click', () => { document.getElementById('winModal').hidden = true; document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
-document.getElementById('btnNext').addEventListener('click', () => startLevel((curIdx + 1) % PAINTINGS.length));
-document.getElementById('btnUndo').addEventListener('click', () => { if (!historyStack.length) return; board = historyStack.pop(); completedNow = false; document.getElementById('board').classList.remove('done'); renderBoard(); refillTray(); updateHud(); });
-document.getElementById('btnReset').addEventListener('click', () => startLevel(curIdx));
-document.getElementById('btnHint').addEventListener('click', () => {
-  if (state.coins < 25) return; const piece = tray.find(p => !p.used); if (!piece) return;
-  state.coins -= 25; saveState(); historyStack.push(board.map(row => row.slice()));
-  piece.cells.forEach(cell => { board[cell.r][cell.c] = true; });
-  piece.used = true; renderBoard(); renderTray(); updateHud();
-  if (tray.every(p => p.used) && !completedNow) setTimeout(refillTray, 180);
 });
-document.getElementById('hudRewardBtn').addEventListener('click', () => { document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
-document.getElementById('btnShowRewards').addEventListener('click', () => document.querySelector('.rewards-panel').scrollIntoView({ behavior: 'smooth' }));
-window.addEventListener('resize', () => { if (!document.getElementById('game').hidden) { layoutBoard(); renderBoard(); renderTray(); } });
+window.addEventListener('resize', () => {
+  if (!document.getElementById('game').classList.contains('hidden')) {
+    buildOverlay();
+    renderBoard();
+  }
+});
+
 renderMenu();
 </script>
 </body>
