@@ -810,12 +810,14 @@ syncHudCoinsAndNick();
 <div id="adminModal" class="modal hidden">
   <div class="modal-card">
     <h2>Admin Paneli</h2>
-    <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px">
-      <input id="adminEmail" type="email" placeholder="Admin e-posta" style="height:40px;border-radius:10px;padding:0 12px">
-      <input id="adminPass" type="password" placeholder="Şifre" style="height:40px;border-radius:10px;padding:0 12px">
-      <button type="button" class="btn-primary" id="btnAdminLogin">Giriş Yap</button>
+    <<div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px">
+    <div style="display:flex;justify-content:space-between;align-items:center;height:40px;border-radius:10px;padding:0 12px;background:rgba(255,255,255,0.06);">
+      <span style="opacity:.8;">Admin Name</span>
+      <strong id="adminDisplayName" style="user-select:none;">kaanorl_</strong>
     </div>
-
+    <input id="adminPass" type="password" placeholder="Şifre" autocomplete="current-password" style="height:40px;border-radius:10px;padding:0 12px">
+    <button type="button" class="btn-primary" id="btnAdminLogin">Giriş Yap</button>
+  </div>
     <div id="adminPanelBox" class="hidden" style="display:flex;flex-direction:column;gap:10px">
       <input id="cfgBanner" type="text" placeholder="Canlı duyuru metni" style="height:38px;border-radius:10px;padding:0 10px">
       <div style="display:flex;gap:8px">
