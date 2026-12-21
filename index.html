@@ -6,45 +6,77 @@
 <title>ArtBlast — Mozaik Puzzle</title>
 <style>
   :root {
-    --bg: #080d18;
-    --panel: #10192c;
-    --panel-2: #16223b;
-    --text: #e2e8f0;
+    --bg: #070c17;
+    --panel: #10192d;
+    --panel-2: #17233d;
+    --text: #e6eef8;
     --muted: #94a3b8;
     --line: rgba(255,255,255,0.12);
-    --line-strong: rgba(255,255,255,0.22);
-    --accent: #38bdf8;
-    --accent-soft: rgba(56,189,248,0.24);
-    --accent-glow: rgba(56,189,248,0.85);
+    --line-strong: rgba(255,255,255,0.24);
+    --accent: #fbbf24;
+    --accent-soft: rgba(251,191,36,0.24);
+    --accent-glow: rgba(251,191,36,0.85);
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
   html, body {
-    margin: 0; min-height: 100%; background: var(--bg); color: var(--text);
+    margin: 0; min-height: 100%; color: var(--text);
     font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    background:
+      radial-gradient(circle at 18% 10%, rgba(56,189,248,0.16), transparent 42%),
+      radial-gradient(circle at 85% 15%, rgba(251,191,36,0.14), transparent 45%),
+      var(--bg);
   }
   .hidden { display: none !important; }
   .coin-ico { width: 18px; height: 18px; vertical-align: -3px; flex: 0 0 auto; }
 
+  /* Başlangıç Kapağı (Splash) */
+  #splash {
+    min-height: 100vh; display: grid; place-items: center; padding: 20px;
+  }
+  .splash-card {
+    width: 100%; max-width: 780px; border-radius: 28px; padding: 28px;
+    background: linear-gradient(160deg, rgba(23,35,61,0.95), rgba(11,18,34,0.96));
+    border: 1px solid var(--line-strong);
+    box-shadow: 0 24px 70px rgba(0,0,0,0.55);
+    display: flex; flex-direction: column; gap: 20px;
+  }
+  .splash-top { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+  .splash-brand { display: flex; gap: 14px; align-items: center; }
+  .splash-badge {
+    width: 60px; height: 60px; border-radius: 18px; display: grid; place-items: center;
+    font-size: 28px; font-weight: 900; color: #0b1120;
+    background: linear-gradient(135deg, #fbbf24, #38bdf8, #a78bfa);
+    box-shadow: 0 10px 28px rgba(251,191,36,0.28);
+  }
+  .splash-title { margin: 0; font-size: clamp(28px, 5vw, 40px); letter-spacing: -0.02em; }
+  .splash-sub { margin: 4px 0 0; color: var(--muted); font-size: 14px; }
+  .splash-preview {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+  }
+  .preview-tile {
+    aspect-ratio: 16 / 9; border-radius: 16px; background-size: cover; background-position: center;
+    border: 1px solid var(--line-strong); position: relative; overflow: hidden;
+  }
+  .preview-tile::after {
+    content: attr(data-label); position: absolute; left: 10px; bottom: 8px;
+    padding: 3px 9px; border-radius: 999px; font-size: 11px; font-weight: 700;
+    background: rgba(7,12,23,0.78); color: #f8fafc;
+  }
+  .splash-cta { display: flex; flex-wrap: wrap; gap: 12px; }
+
   .pill {
-    display: inline-flex; gap: 6px; align-items: center; justify-content: center;
-    padding: 8px 14px; border-radius: 999px; background: var(--panel);
-    border: 1px solid var(--line); color: var(--text); font-weight: 600; cursor: pointer;
+    display: inline-flex; gap: 7px; align-items: center; justify-content: center;
+    padding: 9px 15px; border-radius: 999px; background: var(--panel);
+    border: 1px solid var(--line); color: var(--text); font-weight: 700; cursor: pointer;
   }
   .pill.gold { border-color: rgba(251,191,36,0.45); color: #fde68a; }
 
+  /* Galeri / Menü */
   #menu { max-width: 1080px; margin: 0 auto; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
   .hero {
-    background: linear-gradient(135deg, rgba(56,189,248,0.14), rgba(129,140,248,0.12));
-    border: 1px solid var(--line); border-radius: 20px; padding: 18px;
-    display: flex; flex-wrap: wrap; gap: 14px; align-items: center; justify-content: space-between;
+    background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px;
+    display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between;
   }
-  .brand { display: flex; gap: 12px; align-items: center; }
-  .brand-logo {
-    width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center;
-    font-weight: 900; font-size: 20px; background: linear-gradient(135deg, var(--accent), #818cf8); color: #06101f;
-  }
-  .menu-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
-
   .values-strip { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
   .val-card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 14px; }
   .val-card strong { display: block; font-size: 13px; margin-bottom: 3px; }
@@ -60,7 +92,7 @@
   .lv-thumb { aspect-ratio: 1 / 1; background-size: cover; background-position: center; background-color: #0b1222; position: relative; }
   .lv-num, .lv-grid-tag, .lv-lock, .lv-done {
     position: absolute; padding: 3px 8px; border-radius: 8px; font-size: 12px; font-weight: 700;
-    background: rgba(8,13,24,0.8); backdrop-filter: blur(4px);
+    background: rgba(8,13,24,0.82); backdrop-filter: blur(4px);
   }
   .lv-num { top: 8px; left: 8px; }
   .lv-grid-tag { top: 8px; right: 8px; }
@@ -70,6 +102,7 @@
   .lv-title { font-weight: 700; font-size: 14px; }
   .lv-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
+  /* Oyun Ekranı */
   #game { max-width: 760px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
   .hud {
     display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
@@ -77,15 +110,15 @@
   }
   .progress-wrap { flex: 1 1 180px; min-width: 140px; }
   .progress-bar { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.1); overflow: hidden; margin-top: 6px; }
-  .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .18s ease; }
+  .progress-fill { height: 100%; width: 0%; background: var(--accent); transition: width .16s ease; }
 
   .board-wrap { display: grid; place-items: center; }
   #board {
     position: relative; width: min(92vw, 520px); aspect-ratio: 1 / 1;
-    background: #0b1120; border-radius: 16px; overflow: hidden;
+    background: #0b1120; border-radius: 18px; overflow: hidden;
     border: 2px solid var(--line-strong); touch-action: none;
   }
-  #ghost { position: absolute; inset: 0; background-size: 100% 100%; opacity: .22; pointer-events: none; }
+  #ghost { position: absolute; inset: 0; background-size: 100% 100%; opacity: .24; pointer-events: none; }
   #board.done #ghost { opacity: 1; transition: opacity .35s ease; }
   #gridOverlay { position: absolute; inset: 0; display: grid; pointer-events: none; }
 
@@ -94,8 +127,8 @@
     border: 1px solid rgba(255,255,255,0.13);
   }
   .g-cell.hi-probe {
-    z-index: 2; background: rgba(255,255,255,0.16);
-    border: 1.5px dashed rgba(255,255,255,0.75);
+    z-index: 2; background: rgba(255,255,255,0.18);
+    border: 1.5px dashed rgba(255,255,255,0.8);
   }
   .g-cell.hi-target {
     z-index: 4; background: var(--accent-soft);
@@ -122,9 +155,11 @@
   .piece-slot {
     flex: 1; display: grid; place-items: center; min-height: 86px;
     cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none;
+    border-radius: 14px; border: 1px solid transparent;
   }
+  .piece-slot.selected { border-color: var(--accent); background: rgba(251,191,36,0.12); }
   .piece-slot.used { opacity: 0; pointer-events: none; }
-  .piece-grid { position: relative; }
+  .piece-grid { position: relative; pointer-events: none; }
 
   #dragLayer {
     position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999;
@@ -135,6 +170,7 @@
   .tb button {
     height: 48px; border-radius: 14px; border: 1px solid var(--line-strong);
     background: var(--panel); color: var(--text); font-weight: 700; cursor: pointer;
+    display: inline-flex; gap: 6px; align-items: center; justify-content: center;
   }
   .tb button.hint-btn { border-color: rgba(251,191,36,0.45); background: rgba(245,158,11,0.14); color: #fde68a; }
 
@@ -154,11 +190,11 @@
     padding: 10px 12px; border-radius: 12px; background: var(--panel-2); border: 1px solid var(--line);
   }
   .btn-primary {
-    width: 100%; height: 46px; border: none; border-radius: 13px; font-weight: 700; cursor: pointer;
-    background: linear-gradient(135deg, var(--accent), #60a5fa); color: #06101f;
+    padding: 12px 18px; border: none; border-radius: 14px; font-weight: 800; cursor: pointer;
+    background: linear-gradient(135deg, #fbbf24, #38bdf8); color: #06101f;
   }
   .btn-ghost {
-    width: 100%; height: 42px; border-radius: 13px; font-weight: 700; cursor: pointer;
+    padding: 12px 18px; border-radius: 14px; font-weight: 700; cursor: pointer;
     background: transparent; border: 1px solid var(--line-strong); color: var(--text);
   }
   .claim-btn {
@@ -177,32 +213,61 @@
   </symbol>
 </svg>
 
-<div id="menu">
+<!-- Başlangıç Ekranı -->
+<section id="splash">
+  <div class="splash-card">
+    <div class="splash-top">
+      <div class="splash-brand">
+        <div class="splash-badge">🎨</div>
+        <div>
+          <h1 class="splash-title">ArtBlast</h1>
+          <p class="splash-sub">Dünyaca ünlü tabloları mozaik taşlarla birleştir, rozet ve jeton kazan.</p>
+        </div>
+      </div>
+      <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="splashCoins">150</span></div>
+    </div>
+
+    <div class="splash-preview">
+      <div class="preview-tile" data-label="Yıldızlı Gece" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/800px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg')"></div>
+      <div class="preview-tile" data-label="Mona Lisa" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/800px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg')"></div>
+      <div class="preview-tile" data-label="Büyük Dalga" style="background-image:url('https://upload.wikimedia.org/wikipedia/commons/thumb/0/0a/The_Great_Wave_off_Kanagawa.jpg/800px-The_Great_Wave_off_Kanagawa.jpg')"></div>
+    </div>
+
+    <div class="splash-cta">
+      <button type="button" class="btn-primary" id="btnStartApp">▶ Oyuna Başla</button>
+      <button type="button" class="btn-ghost" id="btnSplashTutorial">📘 Nasıl Oynanır?</button>
+    </div>
+  </div>
+</section>
+
+<!-- Galeri / Menü -->
+<section id="menu" class="hidden">
   <div class="hero">
-    <div class="brand">
-      <div class="brand-logo">A</div>
+    <div style="display:flex;gap:10px;align-items:center">
+      <button type="button" class="pill" id="btnBackSplash">🏠 Kapak</button>
       <div>
-        <h1 style="margin:0;font-size:22px">ArtBlast</h1>
-        <small style="color:var(--muted)">Çocuklar İçin Sanat &amp; Mozaik Bulmacası</small>
+        <div style="font-weight:800;font-size:18px">Tablo Galerisi</div>
+        <small style="color:var(--muted)">Sıralı ilerleme · Çocuk dostu mıknatıs</small>
       </div>
     </div>
-    <div class="menu-actions">
+    <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">
       <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="menuCoins">150</span></div>
-      <button type="button" class="pill" id="btnOpenTutorial">Nasıl Oynanır?</button>
-      <button type="button" class="pill" id="btnOpenRewards">Ödüller <span id="rwCountPill">0/3</span></button>
+      <button type="button" class="pill" id="btnOpenTutorial">📘 Rehber</button>
+      <button type="button" class="pill" id="btnOpenRewards">🏆 Ödüller <span id="rwCountPill">0/3</span></button>
     </div>
   </div>
 
   <div class="values-strip">
-    <div class="val-card"><strong>Görsel Dikkat</strong><span>Tablo renklerini ve desenlerini eşleştir.</span></div>
-    <div class="val-card"><strong>Sıralı İlerleme</strong><span>Her tabloyu tamamlayarak bir sonraki kilidi aç.</span></div>
-    <div class="val-card"><strong>Stresiz Oyun</strong><span>Geniş mıknatıs alanı ve geri alma desteği.</span></div>
+    <div class="val-card"><strong>👁️ Görsel Dikkat</strong><span>Tablo renklerini ve desenlerini eşleştir.</span></div>
+    <div class="val-card"><strong>🔓 Sıralı İlerleme</strong><span>Her tabloyu bitirince bir sonraki açılır.</span></div>
+    <div class="val-card"><strong>✨ Kolay Kontrol</strong><span>Sürükle veya seçip tabloya dokun.</span></div>
   </div>
 
   <div class="levels-grid" id="levelsGrid"></div>
-</div>
+</section>
 
-<div id="game" class="hidden">
+<!-- Oyun Ekranı -->
+<section id="game" class="hidden">
   <div class="hud">
     <button type="button" class="pill" id="btnMenu">≡ Menü</button>
     <div>
@@ -226,18 +291,18 @@
   <div id="tray"></div>
 
   <div class="tb">
-    <button type="button" id="btnUndo">Geri Al</button>
-    <button type="button" id="btnReset">Sıfırla</button>
-    <button type="button" class="hint-btn" id="btnHint">İpucu (-25)</button>
+    <button type="button" id="btnUndo">↩ Geri Al</button>
+    <button type="button" id="btnReset">↻ Sıfırla</button>
+    <button type="button" class="hint-btn" id="btnHint">💡 İpucu (-25)</button>
   </div>
-</div>
+</section>
 
 <div id="dragLayer"></div>
 
 <div id="tutorialModal" class="modal hidden">
   <div class="modal-card">
-    <h2>Nasıl Oynanır?</h2>
-    <p>1. Alttaki mozaik parçalarını tutup tablo üzerine sürükle.<br>
+    <h2>📘 Nasıl Oynanır?</h2>
+    <p>1. Alttaki mozaik parçasını tutup tabloya sürükle (veya parçaya dokunup hedefte tıkla).<br>
        2. Kesikli çizgi sığan yeri, parlak ışık hedef bölgeyi gösterir.<br>
        3. Her tabloyu bitirince sıradaki tablonun kilidi açılır.</p>
     <button type="button" class="btn-primary" id="btnCloseTutorial">Anladım</button>
@@ -246,7 +311,7 @@
 
 <div id="rewardsModal" class="modal hidden">
   <div class="modal-card">
-    <h2>Ödüller</h2>
+    <h2>🏆 Ödüller</h2>
     <div id="rewardsList"></div>
     <button type="button" class="btn-ghost" id="btnCloseRewards">Kapat</button>
   </div>
@@ -254,16 +319,16 @@
 
 <div id="winModal" class="modal hidden">
   <div class="modal-card">
-    <h2>Tablo Tamamlandı!</h2>
+    <h2>🎉 Tablo Tamamlandı!</h2>
     <p id="winDesc">Harika iş çıkardın.</p>
-    <button type="button" class="btn-primary" id="btnNextLevel">Sonraki Tablo</button>
-    <button type="button" class="btn-ghost" id="btnWinMenu">Menüye Dön</button>
+    <button type="button" class="btn-primary" id="btnNextLevel">➡ Sonraki Tablo</button>
+    <button type="button" class="btn-ghost" id="btnWinMenu">🏠 Menüye Dön</button>
   </div>
 </div>
 
 <script>
-const VER = 'v=49';
-const STORAGE_KEY = 'artblast_v49';
+const VER = 'v=50';
+const STORAGE_KEY = 'artblast_v50';
 const SNAP_TOLERANCE = 5;
 
 const PAINTINGS = window.ARTBLAST_PAINTINGS || [
@@ -292,7 +357,7 @@ const REWARDS = [
 ];
 
 const state = loadState();
-let curIdx = 0, G = 10, cellPx = 48, board = [], historyStack = [], tray = [], wonShown = false;
+let curIdx = 0, G = 10, cellPx = 48, board = [], historyStack = [], tray = [], wonShown = false, selectedIdx = -1;
 let drag = null, activePointerId = null, rafId = 0, lastPointer = null;
 
 function loadState() {
@@ -310,13 +375,20 @@ function artUrlFor(idx) { const u = PAINTINGS[idx]?.url || ''; return u ? (u.inc
 
 function applyTheme(p) {
   const r = document.documentElement.style;
-  r.setProperty('--accent', p.accent || '#38bdf8');
-  r.setProperty('--accent-soft', p.soft || 'rgba(56,189,248,0.24)');
-  r.setProperty('--accent-glow', p.glow || 'rgba(56,189,248,0.85)');
+  r.setProperty('--accent', p.accent || '#fbbf24');
+  r.setProperty('--accent-soft', p.soft || 'rgba(251,191,36,0.24)');
+  r.setProperty('--accent-glow', p.glow || 'rgba(251,191,36,0.85)');
+}
+
+function syncCoins() {
+  ['splashCoins', 'menuCoins', 'hudCoins'].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.textContent = state.coins;
+  });
 }
 
 function renderMenu() {
-  document.getElementById('menuCoins').textContent = state.coins;
+  syncCoins();
   const claimedCount = REWARDS.filter(r => state.claimed[r.id]).length;
   document.getElementById('rwCountPill').textContent = `${claimedCount}/${REWARDS.length}`;
   const grid = document.getElementById('levelsGrid');
@@ -329,8 +401,8 @@ function renderMenu() {
       <div class="lv-thumb" style="background-image:url('${artUrlFor(idx)}')">
         <div class="lv-num">${idx + 1}</div>
         <div class="lv-grid-tag">${p.grid}×${p.grid}</div>
-        ${state.completed[idx] ? '<div class="lv-done">Tamam</div>' : ''}
-        ${unlocked ? '' : '<div class="lv-lock">Kilitli</div>'}
+        ${state.completed[idx] ? '<div class="lv-done">✓ Tamam</div>' : ''}
+        ${unlocked ? '' : '<div class="lv-lock">🔒 Kilitli</div>'}
       </div>
       <div class="lv-body"><div class="lv-title">${p.name}</div><div class="lv-artist">${p.artist}</div></div>`;
     card.addEventListener('click', () => { if (unlocked) startLevel(idx); });
@@ -339,13 +411,16 @@ function renderMenu() {
 }
 
 function startLevel(idx) {
+  cancelDragNow();
   curIdx = idx;
   wonShown = false;
+  selectedIdx = -1;
   const p = PAINTINGS[idx];
   G = p.grid;
   applyTheme(p);
   board = Array.from({ length: G }, () => Array(G).fill(false));
   historyStack = [];
+  document.getElementById('splash').classList.add('hidden');
   document.getElementById('menu').classList.add('hidden');
   document.getElementById('winModal').classList.add('hidden');
   document.getElementById('game').classList.remove('hidden');
@@ -362,7 +437,7 @@ function startLevel(idx) {
 function buildOverlay() {
   const ov = document.getElementById('gridOverlay');
   const rect = document.getElementById('board').getBoundingClientRect();
-  cellPx = rect.width / G;
+  cellPx = (rect.width || 360) / G;
   ov.style.gridTemplateColumns = `repeat(${G}, 1fr)`;
   ov.style.gridTemplateRows = `repeat(${G}, 1fr)`;
   ov.innerHTML = '';
@@ -407,6 +482,7 @@ function refillTray() {
     if (!cells.length) continue;
     tray.push({ targetR: r0, targetC: c0, cells, used: false });
   }
+  selectedIdx = -1;
   renderTray();
 }
 
@@ -419,7 +495,7 @@ function renderTray() {
     const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
     const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
     const slot = document.createElement('div');
-    slot.className = 'piece-slot' + (piece.used ? ' used' : '');
+    slot.className = 'piece-slot' + (piece.used ? ' used' : '') + (selectedIdx === idx ? ' selected' : '');
     const wrap = document.createElement('div');
     wrap.className = 'piece-grid';
     wrap.style.width = `${maxC * s}px`;
@@ -471,9 +547,23 @@ function isNearTarget(r, c, piece) {
 function releaseDragListeners() {
   window.removeEventListener('pointermove', onPointerMove);
   window.removeEventListener('pointerup', endDrag);
-  window.removeEventListener('pointercancel', endDrag);
-  window.removeEventListener('lostpointercapture', endDrag);
+  window.removeEventListener('pointercancel', cancelDragNow);
+  window.removeEventListener('blur', cancelDragNow);
+  document.removeEventListener('visibilitychange', onVisChange);
   if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
+}
+
+function onVisChange() { if (document.hidden) cancelDragNow(); }
+
+function cancelDragNow() {
+  releaseDragListeners();
+  drag = null;
+  activePointerId = null;
+  lastPointer = null;
+  clearHighlights();
+  const layer = document.getElementById('dragLayer');
+  layer.style.transform = 'translate3d(-9999px, -9999px, 0)';
+  layer.innerHTML = '';
 }
 
 function startDrag(e, idx) {
@@ -481,10 +571,11 @@ function startDrag(e, idx) {
   if (!piece || piece.used) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
 
-  releaseDragListeners();
-  drag = null;
-  activePointerId = e.pointerId;
+  cancelDragNow();
+  selectedIdx = idx;
+  renderTray();
 
+  activePointerId = e.pointerId;
   const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
   const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
   const layer = document.getElementById('dragLayer');
@@ -506,19 +597,21 @@ function startDrag(e, idx) {
     layer.appendChild(cap);
   });
 
-  drag = { idx, piece, w: maxC * cellPx, h: maxR * cellPx };
+  drag = { idx, piece, w: maxC * cellPx, h: maxR * cellPx, startX: e.clientX, startY: e.clientY, moved: false };
   lastPointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
 
   window.addEventListener('pointermove', onPointerMove, { passive: false });
   window.addEventListener('pointerup', endDrag);
-  window.addEventListener('pointercancel', endDrag);
-  window.addEventListener('lostpointercapture', endDrag);
+  window.addEventListener('pointercancel', cancelDragNow);
+  window.addEventListener('blur', cancelDragNow);
+  document.addEventListener('visibilitychange', onVisChange);
   stepDrag();
 }
 
 function onPointerMove(e) {
   if (!drag || e.pointerId !== activePointerId) return;
   if (e.cancelable) e.preventDefault();
+  if (Math.hypot(e.clientX - drag.startX, e.clientY - drag.startY) > 6) drag.moved = true;
   lastPointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
   if (!rafId) rafId = requestAnimationFrame(stepDrag);
 }
@@ -551,53 +644,55 @@ function stepDrag() {
   }
 }
 
+function placePiece(piece, r, c) {
+  historyStack.push(board.map(row => row.slice()));
+  piece.cells.forEach(cell => { board[r + cell.dr][c + cell.dc] = true; });
+  piece.used = true;
+  selectedIdx = -1;
+  state.coins += 5;
+  saveState();
+  renderBoard();
+  renderTray();
+  updateHud();
+  if (tray.every(x => x.used)) setTimeout(refillTray, 120);
+}
+
 function endDrag(e) {
-  if (!drag) { releaseDragListeners(); return; }
-  if (e && typeof e.pointerId === 'number' && activePointerId !== null && e.pointerId !== activePointerId && e.type !== 'pointercancel') return;
+  if (!drag) { cancelDragNow(); return; }
+  if (e && typeof e.pointerId === 'number' && activePointerId !== null && e.pointerId !== activePointerId) return;
 
   const currentDrag = drag;
-  const hasCoords = e && typeof e.clientX === 'number' && (e.clientX !== 0 || e.clientY !== 0);
-  const clientX = hasCoords ? e.clientX : (lastPointer ? lastPointer.x : -9999);
-  const clientY = hasCoords ? e.clientY : (lastPointer ? lastPointer.y : -9999);
+  const clientX = (e && typeof e.clientX === 'number') ? e.clientX : (lastPointer ? lastPointer.x : -9999);
+  const clientY = (e && typeof e.clientY === 'number') ? e.clientY : (lastPointer ? lastPointer.y : -9999);
   const isTouch = (e && e.pointerType === 'touch') || (lastPointer && lastPointer.touch);
+  const wasMoved = currentDrag.moved;
 
-  releaseDragListeners();
-  drag = null;
-  activePointerId = null;
-  lastPointer = null;
-
-  clearHighlights();
-  const layer = document.getElementById('dragLayer');
-  layer.style.transform = 'translate3d(-9999px, -9999px, 0)';
-  layer.innerHTML = '';
-
-  if (clientX < 0 || clientY < 0 || (e && e.type === 'pointercancel')) return;
+  cancelDragNow();
+  if (!wasMoved || clientX < 0 || clientY < 0) return;
 
   const liftY = isTouch ? 42 : 0;
   const { r, c } = getDropOrigin(clientX, clientY - liftY, currentDrag.piece);
   const p = currentDrag.piece;
 
-  let placed = false;
   if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
-    historyStack.push(board.map(row => row.slice()));
-    p.cells.forEach(cell => { board[p.targetR + cell.dr][p.targetC + cell.dc] = true; });
-    placed = true;
+    placePiece(p, p.targetR, p.targetC);
   } else if (canPlaceAt(r, c, p)) {
-    historyStack.push(board.map(row => row.slice()));
-    p.cells.forEach(cell => { board[r + cell.dr][c + cell.dc] = true; });
-    placed = true;
-  }
-
-  if (placed) {
-    p.used = true;
-    state.coins += 5;
-    saveState();
-    renderBoard();
-    renderTray();
-    updateHud();
-    if (tray.every(x => x.used)) setTimeout(refillTray, 120);
+    placePiece(p, r, c);
   }
 }
+
+/* Tıklayıp tabloya bırakma fallback'i */
+document.getElementById('board').addEventListener('pointerdown', e => {
+  if (selectedIdx < 0) return;
+  const piece = tray[selectedIdx];
+  if (!piece || piece.used) return;
+  const { r, c } = getDropOrigin(e.clientX, e.clientY, piece);
+  if (isNearTarget(r, c, piece) && canPlaceAt(piece.targetR, piece.targetC, piece)) {
+    placePiece(piece, piece.targetR, piece.targetC);
+  } else if (canPlaceAt(r, c, piece)) {
+    placePiece(piece, r, c);
+  }
+});
 
 function updateHud() {
   const total = G * G;
@@ -605,7 +700,7 @@ function updateHud() {
   const pct = Math.round((filled / total) * 100);
   document.getElementById('hudPct').textContent = `${pct}%`;
   document.getElementById('hudFill').style.width = `${pct}%`;
-  document.getElementById('hudCoins').textContent = state.coins;
+  syncCoins();
   if (filled === total) {
     state.completed[curIdx] = true;
     saveState();
@@ -644,6 +739,17 @@ function renderRewards() {
   });
 }
 
+document.getElementById('btnStartApp').addEventListener('click', () => {
+  document.getElementById('splash').classList.add('hidden');
+  document.getElementById('menu').classList.remove('hidden');
+  renderMenu();
+});
+document.getElementById('btnBackSplash').addEventListener('click', () => {
+  document.getElementById('menu').classList.add('hidden');
+  document.getElementById('splash').classList.remove('hidden');
+  syncCoins();
+});
+document.getElementById('btnSplashTutorial').addEventListener('click', () => document.getElementById('tutorialModal').classList.remove('hidden'));
 document.getElementById('btnOpenTutorial').addEventListener('click', () => document.getElementById('tutorialModal').classList.remove('hidden'));
 document.getElementById('btnCloseTutorial').addEventListener('click', () => document.getElementById('tutorialModal').classList.add('hidden'));
 document.getElementById('btnOpenRewards').addEventListener('click', () => { renderRewards(); document.getElementById('rewardsModal').classList.remove('hidden'); });
@@ -654,8 +760,7 @@ document.getElementById('btnNextLevel').addEventListener('click', () => {
   startLevel(Math.min(PAINTINGS.length - 1, curIdx + 1));
 });
 document.getElementById('btnMenu').addEventListener('click', () => {
-  releaseDragListeners();
-  drag = null;
+  cancelDragNow();
   document.getElementById('game').classList.add('hidden');
   document.getElementById('menu').classList.remove('hidden');
   renderMenu();
@@ -692,7 +797,7 @@ window.addEventListener('resize', () => {
   }
 });
 
-renderMenu();
+syncCoins();
 </script>
 </body>
 </html>
