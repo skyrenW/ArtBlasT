@@ -10,8 +10,7 @@
 <style>
   :root {
     --bg: #0b1020;
-    --bg2: #121a33;
-    --card: rgba(22, 31, 58, 0.78);
+    --card: rgba(22, 31, 58, 0.82);
     --line: rgba(148, 163, 184, 0.18);
     --line-strong: rgba(148, 163, 184, 0.34);
     --text: #f1f5f9;
@@ -19,55 +18,42 @@
     --accent: #7c5cff;
     --accent2: #34d399;
     --gold: #fbbf24;
-    --danger: #f43f5e;
   }
   * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; user-select: none; }
   html, body {
     margin: 0; padding: 0; min-height: 100%;
     background: radial-gradient(1200px 600px at 50% -10%, #1e2952 0%, var(--bg) 55%, #070a14 100%);
-    color: var(--text);
-    font-family: 'Inter', system-ui, -apple-system, sans-serif;
-    overflow-x: hidden;
+    color: var(--text); font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden;
   }
   [hidden] { display: none !important; }
+  .coin-ico { width: 15px; height: 15px; flex: 0 0 15px; display: inline-block; }
 
   #menu { max-width: 1080px; margin: 0 auto; padding: 20px 16px 48px; }
   .menu-header {
-    display: flex; align-items: center; justify-content: space-between; gap: 12px;
-    flex-wrap: wrap; margin-bottom: 18px;
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: 14px 18px; backdrop-filter: blur(12px);
+    display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+    margin-bottom: 18px; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 18px;
   }
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-logo {
     width: 42px; height: 42px; border-radius: 12px;
     background: linear-gradient(135deg, #7c5cff, #34d399);
-    display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif;
-    font-weight: 700; font-size: 20px; color: #fff;
+    display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 20px; color: #fff;
   }
   .brand h1 { margin: 0; font-family: 'Space Grotesk', sans-serif; font-size: 22px; }
   .brand small { color: var(--muted); font-size: 12px; display: block; }
   .menu-stats { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
   .pill {
-    display: inline-flex; align-items: center; gap: 8px;
-    padding: 8px 13px; border-radius: 999px; font-weight: 700; font-size: 13px;
-    background: rgba(15, 23, 42, 0.7); border: 1px solid var(--line);
+    display: inline-flex; align-items: center; gap: 7px; padding: 8px 13px; border-radius: 999px;
+    font-weight: 700; font-size: 13px; background: rgba(15, 23, 42, 0.75); border: 1px solid var(--line); color: var(--text); cursor: pointer;
   }
-  .pill.gold { border-color: rgba(251, 191, 36, 0.4); color: #fde68a; background: rgba(245, 158, 11, 0.12); }
-  .pill.reward-btn { cursor: pointer; }
+  .pill.gold { border-color: rgba(251, 191, 36, 0.45); color: #fde68a; background: rgba(245, 158, 11, 0.14); }
 
-  .rewards-panel {
-    background: var(--card); border: 1px solid var(--line);
-    border-radius: 18px; padding: 14px 16px; margin-bottom: 18px;
-  }
-  .rw-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
+  .rewards-panel { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 14px 16px; margin-bottom: 18px; }
+  .rw-head { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; font-weight: 700; }
   .rw-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; }
-  .rw-card {
-    background: rgba(11, 16, 32, 0.65); border: 1px solid var(--line);
-    border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px;
-  }
+  .rw-card { background: rgba(11, 16, 32, 0.65); border: 1px solid var(--line); border-radius: 14px; padding: 11px 12px; display: flex; flex-direction: column; gap: 6px; }
   .rw-card.earned { border-color: rgba(52, 211, 153, 0.55); }
-  .rw-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; font-size: 13px; }
+  .rw-top { display: flex; justify-content: space-between; gap: 8px; font-size: 13px; }
   .rw-badge { font-size: 10px; font-weight: 800; padding: 3px 7px; border-radius: 999px; background: rgba(148, 163, 184, 0.15); color: var(--muted); }
   .rw-card.earned .rw-badge { background: rgba(52, 211, 153, 0.2); color: #6ee7b7; }
   .rw-desc { font-size: 11.5px; color: var(--muted); }
@@ -76,46 +62,31 @@
 
   .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(175px, 1fr)); gap: 14px; }
   .lv-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 16px;
-    overflow: hidden; cursor: pointer; transition: transform .18s ease, border-color .18s ease;
+    background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden;
+    cursor: pointer; transition: transform .16s ease, border-color .16s ease; position: relative;
   }
-  .lv-card:hover { transform: translateY(-3px); border-color: rgba(124, 92, 255, 0.65); }
+  .lv-card:hover:not(.locked) { transform: translateY(-3px); border-color: rgba(124, 92, 255, 0.65); }
+  .lv-card.locked { opacity: 0.62; cursor: not-allowed; }
   .lv-thumb { width: 100%; aspect-ratio: 1 / 1; background-size: cover; background-position: center; position: relative; }
-  .lv-num, .lv-grid-tag, .lv-stars {
-    position: absolute; background: rgba(11, 16, 32, 0.82); border: 1px solid rgba(255,255,255,0.18);
+  .lv-card.locked .lv-thumb { filter: grayscale(0.75) brightness(0.6); }
+  .lv-num, .lv-grid-tag, .lv-stars, .lv-lock {
+    position: absolute; background: rgba(11, 16, 32, 0.85); border: 1px solid rgba(255,255,255,0.18);
     font-family: 'Space Grotesk', sans-serif; font-weight: 700;
   }
   .lv-num { top: 8px; left: 8px; width: 26px; height: 26px; border-radius: 8px; display: grid; place-items: center; font-size: 12px; }
   .lv-grid-tag { top: 8px; right: 8px; font-size: 10px; padding: 3px 7px; border-radius: 999px; color: #cbd5e1; }
-  .lv-stars { bottom: 8px; right: 8px; font-size: 12px; padding: 2px 7px; border-radius: 999px; color: #fde68a; }
+  .lv-stars { bottom: 8px; right: 8px; font-size: 11px; padding: 2px 7px; border-radius: 999px; color: #fde68a; }
+  .lv-lock { inset: 0; display: grid; place-items: center; background: rgba(7, 10, 20, 0.55); font-size: 12px; color: #e2e8f0; border: none; }
   .lv-body { padding: 10px 12px; }
   .lv-title { font-weight: 700; font-size: 13.5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .lv-artist { font-size: 11.5px; color: var(--muted); margin-top: 2px; }
 
   #game { max-width: 720px; margin: 0 auto; padding: 12px 12px 28px; display: flex; flex-direction: column; gap: 12px; min-height: 100vh; }
-  .hud-bar {
-    display: flex; align-items: center; gap: 10px;
-    background: var(--card); border: 1px solid var(--line-strong);
-    border-radius: 16px; padding: 8px 10px;
-  }
-  .icon-btn {
-    width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px;
-    background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text);
-    display: grid; place-items: center; cursor: pointer;
-  }
-  .stage-chip {
-    display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 5px; border-radius: 12px;
-    background: rgba(15, 23, 42, 0.72); border: 1px solid var(--line); min-width: 0;
-  }
-  .stage-ring {
-    width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%;
-    background: conic-gradient(#7c5cff var(--p, 0%), rgba(255,255,255,0.12) 0);
-    display: grid; place-items: center;
-  }
-  .stage-ring b {
-    width: 24px; height: 24px; border-radius: 50%; background: #0f172a;
-    display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-size: 12px;
-  }
+  .hud-bar { display: flex; align-items: center; gap: 10px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 16px; padding: 8px 10px; }
+  .icon-btn { width: 38px; height: 38px; flex: 0 0 38px; border-radius: 11px; background: rgba(255,255,255,0.06); border: 1px solid var(--line); color: var(--text); display: grid; place-items: center; cursor: pointer; }
+  .stage-chip { display: flex; align-items: center; gap: 8px; padding: 4px 10px 4px 5px; border-radius: 12px; background: rgba(15, 23, 42, 0.72); border: 1px solid var(--line); min-width: 0; }
+  .stage-ring { width: 30px; height: 30px; flex: 0 0 30px; border-radius: 50%; background: conic-gradient(#7c5cff var(--p, 0%), rgba(255,255,255,0.12) 0); display: grid; place-items: center; }
+  .stage-ring b { width: 24px; height: 24px; border-radius: 50%; background: #0f172a; display: grid; place-items: center; font-family: 'Space Grotesk', sans-serif; font-size: 12px; }
   .stage-meta { display: flex; flex-direction: column; min-width: 0; line-height: 1.15; }
   .stage-meta small { font-size: 9.5px; font-weight: 800; color: var(--muted); }
   .stage-meta span { font-family: 'Space Grotesk', sans-serif; font-size: 13px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 125px; }
@@ -125,7 +96,7 @@
   .pb { height: 7px; border-radius: 999px; background: rgba(255,255,255,0.09); overflow: hidden; }
   .pb i { display: block; height: 100%; width: 0%; background: linear-gradient(90deg, #7c5cff, #34d399); transition: width .25s ease; }
   .coin-pill, .reward-chip {
-    display: inline-flex; align-items: center; gap: 5px; padding: 6px 10px; border-radius: 11px;
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border-radius: 11px;
     font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12.5px; color: #fde68a; flex: 0 0 auto;
   }
   .coin-pill { background: rgba(245, 158, 11, 0.14); border: 1px solid rgba(251, 191, 36, 0.35); }
@@ -133,81 +104,53 @@
 
   .board-wrap { display: flex; justify-content: center; align-items: center; width: 100%; }
   #frame {
-    padding: 9px; border-radius: 22px;
-    background: linear-gradient(145deg, #3b3326, #1b1815 55%, #2e271c);
-    border: 2px solid rgba(226, 196, 128, 0.42);
-    box-shadow: inset 0 1px 1px rgba(255, 245, 214, 0.28), 0 20px 45px rgba(0, 0, 0, 0.6);
+    padding: 9px; border-radius: 22px; background: linear-gradient(145deg, #3b3326, #1b1815 55%, #2e271c);
+    border: 2px solid rgba(226, 196, 128, 0.42); box-shadow: inset 0 1px 1px rgba(255, 245, 214, 0.28), 0 20px 45px rgba(0, 0, 0, 0.6);
   }
   #board { position: relative; background-color: #0b1120; border-radius: 13px; overflow: hidden; touch-action: none; }
-  #ghost {
-    position: absolute; inset: 0; background-size: 100% 100%; background-position: center;
-    opacity: 0.48; transition: opacity .6s ease; pointer-events: none;
-  }
+  #ghost { position: absolute; inset: 0; background-size: 100% 100%; background-position: center; opacity: 0.48; pointer-events: none; }
   #board.done #ghost { opacity: 1; }
   #gridOverlay { position: absolute; inset: 0; display: grid; pointer-events: none; }
   .g-cell { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; margin: 2px; }
-  .g-cell.hi {
-    background: rgba(251, 191, 36, 0.28); border: 2px solid #fde68a;
-    box-shadow: 0 0 14px rgba(251, 191, 36, 0.85), inset 0 0 8px rgba(255, 255, 255, 0.45);
-  }
+  .g-cell.hi { background: rgba(251, 191, 36, 0.32); border: 2px solid #fde68a; box-shadow: 0 0 14px rgba(251, 191, 36, 0.9); }
   #pat { position: absolute; inset: 0; pointer-events: none; }
 
   .cap {
-    position: absolute; border-radius: 50%; background-repeat: no-repeat;
-    filter: brightness(1.16) contrast(1.08);
-    border: 2px solid #e6cb8a;
-    box-shadow:
-      inset 0 2px 4px rgba(255, 255, 255, 0.62),
-      inset 0 -3px 6px rgba(0, 0, 0, 0.55),
-      0 0 0 1.5px #2a2114,
-      0 4px 9px rgba(0, 0, 0, 0.68);
+    position: absolute; border-radius: 50%; background-repeat: no-repeat; filter: brightness(1.16) contrast(1.08);
+    border: 2px solid #e6cb8a; box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.62), inset 0 -3px 6px rgba(0, 0, 0, 0.55), 0 4px 9px rgba(0, 0, 0, 0.68);
     overflow: hidden;
-  }
-  .cap::before {
-    content: ""; position: absolute; inset: -2px; border-radius: 50%;
-    background: repeating-conic-gradient(from 0deg, rgba(255, 237, 186, 0.82) 0deg 5deg, rgba(52, 38, 16, 0.88) 5deg 10deg);
-    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.2px));
-            mask: radial-gradient(farthest-side, transparent calc(100% - 3.5px), #000 calc(100% - 2.2px));
-    pointer-events: none;
   }
   .cap::after {
     content: ""; position: absolute; inset: 0; border-radius: 50%;
-    background:
-      radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.48) 0%, rgba(255, 255, 255, 0.08) 38%, transparent 62%),
-      linear-gradient(155deg, rgba(255, 241, 198, 0.24) 0%, transparent 45%, rgba(18, 14, 10, 0.28) 100%);
+    background: radial-gradient(circle at 32% 24%, rgba(255, 255, 255, 0.48) 0%, transparent 62%);
     pointer-events: none;
   }
-  .cap.pop { animation: pop .24s cubic-bezier(.34,1.56,.64,1); }
-  @keyframes pop { from { transform: scale(1.28); opacity: .65; } to { transform: scale(1); opacity: 1; } }
 
-  #tray {
-    display: flex; align-items: center; justify-content: space-around; gap: 10px;
-    min-height: 112px; padding: 12px 10px;
-    background: var(--card); border: 1px solid var(--line-strong); border-radius: 18px; touch-action: none;
-  }
+  #tray { display: flex; align-items: center; justify-content: space-around; gap: 10px; min-height: 112px; padding: 12px 10px; background: var(--card); border: 1px solid var(--line-strong); border-radius: 18px; touch-action: none; }
   .piece-slot { flex: 1; display: grid; place-items: center; min-height: 86px; cursor: grab; touch-action: none; }
   .piece-slot.used { opacity: 0; pointer-events: none; }
   .piece-grid { position: relative; }
   #dragLayer { position: fixed; left: 0; top: 0; pointer-events: none; z-index: 9999; transform: translate(-9999px, -9999px); }
 
   .tb { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
-  .tb button {
-    height: 48px; border-radius: 14px; border: 1px solid var(--line-strong);
-    background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 700; cursor: pointer;
-  }
+  .tb button { height: 48px; border-radius: 14px; border: 1px solid var(--line-strong); background: var(--card); color: var(--text); font-family: 'Space Grotesk', sans-serif; font-weight: 700; cursor: pointer; }
   .tb button.hint-btn { border-color: rgba(251, 191, 36, 0.45); background: rgba(245, 158, 11, 0.14); color: #fde68a; }
 
   .modal { position: fixed; inset: 0; z-index: 10000; background: rgba(6, 9, 20, 0.82); display: grid; place-items: center; padding: 16px; }
-  .modal-card {
-    width: 100%; max-width: 400px; background: linear-gradient(180deg, #17203d, #0f162b);
-    border: 1px solid var(--line-strong); border-radius: 22px; padding: 20px; text-align: center;
-  }
+  .modal-card { width: 100%; max-width: 400px; background: linear-gradient(180deg, #17203d, #0f162b); border: 1px solid var(--line-strong); border-radius: 22px; padding: 20px; text-align: center; }
   .win-img { width: 100%; max-width: 240px; max-height: 240px; object-fit: contain; border-radius: 14px; margin: 8px auto 12px; display: block; }
   .btn-primary { width: 100%; height: 46px; border: none; border-radius: 13px; background: linear-gradient(135deg, #7c5cff, #34d399); color: #fff; font-weight: 700; cursor: pointer; margin-top: 8px; }
   .btn-ghost { width: 100%; height: 42px; border: 1px solid var(--line-strong); border-radius: 13px; background: transparent; color: var(--text); font-weight: 600; cursor: pointer; margin-top: 8px; }
 </style>
 </head>
 <body>
+
+<svg id="coinSvgDef" width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ico-coin" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" fill="#fbbf24" stroke="#b45309" stroke-width="2"/>
+    <circle cx="12" cy="12" r="6.5" fill="none" stroke="#fef3c7" stroke-width="1.6"/>
+  </symbol>
+</svg>
 
 <div id="menu">
   <div class="menu-header">
@@ -219,8 +162,9 @@
       </div>
     </div>
     <div class="menu-stats">
-      <div class="pill gold">🪙 <span id="menuCoins">190</span></div>
-      <div class="pill reward-btn" id="btnShowRewards">🏆 <span id="rwCountPill">0/3 Ödül</span></div>
+      <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="menuCoins">190</span></div>
+      <button type="button" class="pill" id="btnToggleUnlock">Kilit: Sıralı</button>
+      <button type="button" class="pill" id="btnShowRewards">Ödüller <span id="rwCountPill">0/3</span></button>
     </div>
   </div>
   <div class="rewards-panel">
@@ -247,9 +191,9 @@
       <div class="prog-head"><span>Mozaik</span><b id="pct">0%</b></div>
       <div class="pb"><i id="pb"></i></div>
     </div>
-    <div class="coin-pill">🪙 <span id="coins">190</span></div>
+    <div class="coin-pill"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="coins">190</span></div>
     <button type="button" class="reward-chip" id="hudRewardBtn" title="Ödüller">
-      🏆 <span class="txt">ÖDÜL</span> <span id="hudRwCount">0/3</span>
+      <span class="txt">ÖDÜL</span> <span id="hudRwCount">0/3</span>
     </button>
   </div>
   <div class="board-wrap">
@@ -263,9 +207,9 @@
   </div>
   <div id="tray"></div>
   <div class="tb">
-    <button type="button" id="btnUndo">↩ Geri Al</button>
-    <button type="button" id="btnReset">↻ Sıfırla</button>
-    <button type="button" class="hint-btn" id="btnHint">💡 İpucu (-25)</button>
+    <button type="button" id="btnUndo">Geri Al</button>
+    <button type="button" id="btnReset">Sıfırla</button>
+    <button type="button" class="hint-btn" id="btnHint">İpucu (-25)</button>
   </div>
 </div>
 
@@ -283,7 +227,7 @@
 </div>
 
 <script>
-const VER = 'v=43';
+const VER = 'v=44';
 const PAINTINGS = [
   { name: 'Yıldızlı Gece', artist: 'Van Gogh', img: './1.jpeg', grid: 10 },
   { name: 'Mona Lisa', artist: 'Da Vinci', img: './2.jpeg', grid: 8 },
@@ -307,32 +251,32 @@ const REWARDS = [
   { title: 'Gümüş Küratör', desc: '8 tabloyu tamamla', req: 8 },
   { title: 'Altın Usta', desc: '16 tablonun tamamını bitir', req: 16 }
 ];
-const DEFAULT_STATE = { coins: 190, completed: Array(PAINTINGS.length).fill(false) };
+const DEFAULT_STATE = { coins: 190, completed: Array(PAINTINGS.length).fill(false), freeUnlock: false };
 
 let state = loadState(), curIdx = 0, G = 8, board = [], tray = [], historyStack = [], cellPx = 42, completedNow = false, drag = null, imgRatio = 1;
 
 function loadState() {
   try {
-    const s = JSON.parse(localStorage.getItem('artblast_v43')) || JSON.parse(localStorage.getItem('artblast_v42')) || JSON.parse(localStorage.getItem('artblast_v41'));
+    const s = JSON.parse(localStorage.getItem('artblast_v44')) || JSON.parse(localStorage.getItem('artblast_v43'));
     if (s && Array.isArray(s.completed) && typeof s.coins === 'number') {
       while (s.completed.length < PAINTINGS.length) s.completed.push(false);
-      return s;
+      return { coins: s.coins, completed: s.completed, freeUnlock: Boolean(s.freeUnlock) };
     }
   } catch (e) {}
   return JSON.parse(JSON.stringify(DEFAULT_STATE));
 }
-function saveState() { try { localStorage.setItem('artblast_v43', JSON.stringify(state)); } catch (e) {} }
+function saveState() { try { localStorage.setItem('artblast_v44', JSON.stringify(state)); } catch (e) {} }
+function isUnlocked(idx) { return state.freeUnlock || idx === 0 || Boolean(state.completed[idx - 1]); }
 function getDoneCount() { return state.completed.filter(Boolean).length; }
 function getEarnedCount() { const d = getDoneCount(); return REWARDS.filter(r => d >= r.req).length; }
 function artUrlFor(idx) { const p = PAINTINGS[idx]; return `${(p && p.img) ? p.img : `./${idx + 1}.jpeg`}?${VER}`; }
 
 function renderRewards() {
   const done = getDoneCount(), earned = getEarnedCount();
-  document.getElementById('rwCountPill').textContent = `${earned}/${REWARDS.length} Ödül`;
+  document.getElementById('rwCountPill').textContent = `${earned}/${REWARDS.length}`;
   document.getElementById('hudRwCount').textContent = `${earned}/${REWARDS.length}`;
   document.getElementById('rwSummaryText').textContent = `${done} / ${PAINTINGS.length} tablo tamamlandı`;
-  const grid = document.getElementById('rwGrid');
-  grid.innerHTML = '';
+  const grid = document.getElementById('rwGrid'); grid.innerHTML = '';
   REWARDS.forEach(r => {
     const ok = done >= r.req, pct = Math.min(100, Math.round((done / r.req) * 100));
     const card = document.createElement('div');
@@ -344,36 +288,37 @@ function renderRewards() {
 
 function renderMenu() {
   document.getElementById('menuCoins').textContent = state.coins;
+  document.getElementById('btnToggleUnlock').textContent = state.freeUnlock ? 'Kilit: Açık' : 'Kilit: Sıralı';
   renderRewards();
-  const el = document.getElementById('levelsGrid');
-  el.innerHTML = '';
+  const el = document.getElementById('levelsGrid'); el.innerHTML = '';
   PAINTINGS.forEach((p, idx) => {
+    const unlocked = isUnlocked(idx);
     const card = document.createElement('div');
-    card.className = 'lv-card';
-    card.innerHTML = `<div class="lv-thumb" style="background-image:url('${artUrlFor(idx)}')"><div class="lv-num">${idx + 1}</div><div class="lv-grid-tag">${p.grid}×${p.grid}</div>${state.completed[idx] ? '<div class="lv-stars">★ Tamam</div>' : ''}</div><div class="lv-body"><div class="lv-title">${p.name}</div><div class="lv-artist">${p.artist}</div></div>`;
-    card.addEventListener('click', () => startLevel(idx));
+    card.className = 'lv-card' + (unlocked ? '' : ' locked');
+    card.innerHTML = `
+      <div class="lv-thumb" style="background-image:url('${artUrlFor(idx)}')">
+        <div class="lv-num">${idx + 1}</div>
+        <div class="lv-grid-tag">${p.grid}×${p.grid}</div>
+        ${state.completed[idx] ? '<div class="lv-stars">Tamam</div>' : ''}
+        ${unlocked ? '' : '<div class="lv-lock">Kilitli</div>'}
+      </div>
+      <div class="lv-body"><div class="lv-title">${p.name}</div><div class="lv-artist">${p.artist}</div></div>`;
+    card.addEventListener('click', () => { if (unlocked) startLevel(idx); });
     el.appendChild(card);
   });
 }
 
 function styleCapSlice(el, r, c, size, url) {
-  el.className = 'cap';
-  el.style.width = size + 'px';
-  el.style.height = size + 'px';
-  el.style.backgroundImage = `url("${url}")`;
-  el.style.backgroundSize = `${G * 100}% ${G * 100}%`;
+  el.className = 'cap'; el.style.width = size + 'px'; el.style.height = size + 'px';
+  el.style.backgroundImage = `url("${url}")`; el.style.backgroundSize = `${G * 100}% ${G * 100}%`;
   el.style.backgroundPosition = `${G > 1 ? (c / (G - 1)) * 100 : 0}% ${G > 1 ? (r / (G - 1)) * 100 : 0}%`;
 }
 
 function startLevel(idx) {
-  curIdx = idx;
-  const p = PAINTINGS[idx];
-  G = p.grid || 8;
+  curIdx = idx; const p = PAINTINGS[idx]; G = p.grid || 8;
   board = Array.from({ length: G }, () => Array(G).fill(false));
   historyStack = []; completedNow = false; imgRatio = 1;
-  document.getElementById('menu').hidden = true;
-  document.getElementById('winModal').hidden = true;
-  document.getElementById('game').hidden = false;
+  document.getElementById('menu').hidden = true; document.getElementById('winModal').hidden = true; document.getElementById('game').hidden = false;
   document.getElementById('board').classList.remove('done');
   const url = artUrlFor(idx);
   document.getElementById('lvNum').textContent = idx + 1;
@@ -392,14 +337,12 @@ function startLevel(idx) {
 }
 
 function layoutBoard() {
-  const maxW = Math.min(window.innerWidth - 48, 480);
-  const maxH = Math.max(280, window.innerHeight - 310);
+  const maxW = Math.min(window.innerWidth - 48, 480), maxH = Math.max(280, window.innerHeight - 310);
   let targetW = maxW, targetH = Math.round(targetW / imgRatio);
   if (targetH > maxH) { targetH = maxH; targetW = Math.round(targetH * imgRatio); }
   cellPx = Math.max(28, Math.floor(Math.min(targetW, targetH) / G));
   const realPx = cellPx * G;
-  const bEl = document.getElementById('board');
-  bEl.style.width = realPx + 'px'; bEl.style.height = realPx + 'px';
+  const bEl = document.getElementById('board'); bEl.style.width = realPx + 'px'; bEl.style.height = realPx + 'px';
   const ov = document.getElementById('gridOverlay');
   ov.style.gridTemplateColumns = `repeat(${G}, 1fr)`; ov.style.gridTemplateRows = `repeat(${G}, 1fr)`;
   ov.innerHTML = Array.from({ length: G * G }, () => '<div class="g-cell"></div>').join('');
@@ -408,8 +351,7 @@ function layoutBoard() {
 const SHAPES = [[[0,0],[1,0],[1,1]],[[0,0],[0,1],[1,0],[1,1]],[[0,0],[0,1],[0,2]],[[0,0],[1,0],[2,0]],[[0,0],[0,1]],[[0,0],[1,0]],[[0,0]]];
 function getEmptyCells() { const list = []; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (!board[r][c]) list.push([r, c]); return list; }
 function makeFittingPiece() {
-  const empty = getEmptyCells();
-  if (!empty.length) return null;
+  const empty = getEmptyCells(); if (!empty.length) return null;
   for (let i = 0; i < 25; i++) {
     const [sr, sc] = empty[Math.floor(Math.random() * empty.length)];
     for (const sh of [...SHAPES].sort(() => Math.random() - 0.5)) {
@@ -423,47 +365,34 @@ function makeFittingPiece() {
   const [r, c] = empty[0];
   return { targetR: r, targetC: c, cells: [{ r, c, dr: 0, dc: 0 }], used: false };
 }
-function refillTray() {
-  tray = [];
-  for (let i = 0; i < 3; i++) { const p = makeFittingPiece(); if (!p) break; tray.push(p); }
-  renderTray();
-}
+function refillTray() { tray = []; for (let i = 0; i < 3; i++) { const p = makeFittingPiece(); if (!p) break; tray.push(p); } renderTray(); }
 function renderTray() {
   const tr = document.getElementById('tray'); tr.innerHTML = '';
   const url = artUrlFor(curIdx), mini = Math.max(22, Math.min(28, Math.floor(cellPx * 0.65)));
   tray.forEach((piece, idx) => {
     const slot = document.createElement('div'); slot.className = 'piece-slot' + (piece.used ? ' used' : '');
     const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1, maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
-    const grid = document.createElement('div'); grid.className = 'piece-grid';
-    grid.style.width = (maxC * mini) + 'px'; grid.style.height = (maxR * mini) + 'px';
+    const grid = document.createElement('div'); grid.className = 'piece-grid'; grid.style.width = (maxC * mini) + 'px'; grid.style.height = (maxR * mini) + 'px';
     piece.cells.forEach(cell => {
-      const cap = document.createElement('div');
-      styleCapSlice(cap, cell.r, cell.c, mini - 2, url);
-      cap.style.left = (cell.dc * mini + 1) + 'px'; cap.style.top = (cell.dr * mini + 1) + 'px';
-      grid.appendChild(cap);
+      const cap = document.createElement('div'); styleCapSlice(cap, cell.r, cell.c, mini - 2, url);
+      cap.style.left = (cell.dc * mini + 1) + 'px'; cap.style.top = (cell.dr * mini + 1) + 'px'; grid.appendChild(cap);
     });
-    slot.appendChild(grid);
-    if (!piece.used) slot.addEventListener('pointerdown', e => startDrag(e, idx));
-    tr.appendChild(slot);
+    slot.appendChild(grid); if (!piece.used) slot.addEventListener('pointerdown', e => startDrag(e, idx)); tr.appendChild(slot);
   });
 }
-function renderBoard(popCells = []) {
+function renderBoard() {
   const pat = document.getElementById('pat'); pat.innerHTML = '';
-  const url = artUrlFor(curIdx), size = cellPx - 2, popSet = new Set(popCells.map(([r, c]) => `${r},${c}`));
+  const url = artUrlFor(curIdx), size = cellPx - 2;
   for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (board[r][c]) {
     const cap = document.createElement('div'); styleCapSlice(cap, r, c, size, url);
-    if (popSet.has(`${r},${c}`)) cap.classList.add('pop');
-    cap.style.left = (c * cellPx + 1) + 'px'; cap.style.top = (r * cellPx + 1) + 'px';
-    pat.appendChild(cap);
+    cap.style.left = (c * cellPx + 1) + 'px'; cap.style.top = (r * cellPx + 1) + 'px'; pat.appendChild(cap);
   }
 }
 function updateHud() {
   let filled = 0; for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (board[r][c]) filled++;
   const pct = Math.round((filled / (G * G)) * 100);
-  document.getElementById('pct').textContent = pct + '%';
-  document.getElementById('pb').style.width = pct + '%';
-  document.getElementById('stageRing').style.setProperty('--p', pct + '%');
-  document.getElementById('coins').textContent = state.coins;
+  document.getElementById('pct').textContent = pct + '%'; document.getElementById('pb').style.width = pct + '%';
+  document.getElementById('stageRing').style.setProperty('--p', pct + '%'); document.getElementById('coins').textContent = state.coins;
   renderRewards();
   if (filled === G * G && !completedNow) {
     completedNow = true; document.getElementById('board').classList.add('done');
@@ -473,10 +402,9 @@ function updateHud() {
       document.getElementById('winTitle').textContent = PAINTINGS[curIdx].name;
       document.getElementById('winImg').src = artUrlFor(curIdx);
       let note = firstTime ? '+40 Altın kazandın!' : 'Tekrar tamamlandı: +15 Altın';
-      if (getEarnedCount() > prevEarned) note += ' • Yeni Ödül Açıldı! 🏆';
-      document.getElementById('winRewardNote').textContent = note;
-      document.getElementById('winModal').hidden = false;
-    }, 650);
+      if (getEarnedCount() > prevEarned) note += ' • Yeni Ödül Açıldı!';
+      document.getElementById('winRewardNote').textContent = note; document.getElementById('winModal').hidden = false;
+    }, 500);
   }
 }
 function clearHighlights() { document.querySelectorAll('.g-cell.hi').forEach(el => el.classList.remove('hi')); }
@@ -517,25 +445,24 @@ function endDrag(e) {
   clearHighlights(); document.getElementById('dragLayer').style.transform = 'translate(-9999px, -9999px)';
   if (d <= 1) {
     historyStack.push(board.map(row => row.slice()));
-    const placed = [];
-    drag.piece.cells.forEach(cell => { board[cell.r][cell.c] = true; placed.push([cell.r, cell.c]); });
-    drag.piece.used = true; renderBoard(placed); renderTray(); updateHud();
+    drag.piece.cells.forEach(cell => { board[cell.r][cell.c] = true; });
+    drag.piece.used = true; renderBoard(); renderTray(); updateHud();
     if (tray.every(p => p.used) && !completedNow) setTimeout(refillTray, 180);
   }
   drag = null;
 }
 
+document.getElementById('btnToggleUnlock').addEventListener('click', () => { state.freeUnlock = !state.freeUnlock; saveState(); renderMenu(); });
 document.getElementById('btnMenu').addEventListener('click', () => { document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
 document.getElementById('btnBackMenu').addEventListener('click', () => { document.getElementById('winModal').hidden = true; document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
 document.getElementById('btnNext').addEventListener('click', () => startLevel((curIdx + 1) % PAINTINGS.length));
 document.getElementById('btnUndo').addEventListener('click', () => { if (!historyStack.length) return; board = historyStack.pop(); completedNow = false; document.getElementById('board').classList.remove('done'); renderBoard(); refillTray(); updateHud(); });
 document.getElementById('btnReset').addEventListener('click', () => startLevel(curIdx));
 document.getElementById('btnHint').addEventListener('click', () => {
-  if (state.coins < 25) return;
-  const piece = tray.find(p => !p.used); if (!piece) return;
+  if (state.coins < 25) return; const piece = tray.find(p => !p.used); if (!piece) return;
   state.coins -= 25; saveState(); historyStack.push(board.map(row => row.slice()));
-  const placed = []; piece.cells.forEach(cell => { board[cell.r][cell.c] = true; placed.push([cell.r, cell.c]); });
-  piece.used = true; renderBoard(placed); renderTray(); updateHud();
+  piece.cells.forEach(cell => { board[cell.r][cell.c] = true; });
+  piece.used = true; renderBoard(); renderTray(); updateHud();
   if (tray.every(p => p.used) && !completedNow) setTimeout(refillTray, 180);
 });
 document.getElementById('hudRewardBtn').addEventListener('click', () => { document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
