@@ -380,24 +380,23 @@ const SNAP_TOLERANCE = 5;
 
 /* 1.jpeg–16.jpeg sırasına göre düzeltilmiş eser listesi */
 const PAINTINGS = [
-  { name: 'Yıldızlı Gece', artist: 'Vincent van Gogh', grid: 10, accent: '#f5b942', soft: 'rgba(245,185,66,0.22)', glow: 'rgba(245,185,66,0.75)' },
-  { name: 'İnci Küpeli Kız', artist: 'Johannes Vermeer', grid: 10, accent: '#38bdf8', soft: 'rgba(56,189,248,0.22)', glow: 'rgba(56,189,248,0.75)' },
-  { name: 'Mona Lisa', artist: 'Leonardo da Vinci', grid: 10, accent: '#34d399', soft: 'rgba(52,211,153,0.22)', glow: 'rgba(52,211,153,0.75)' },
-  { name: 'Çığlık', artist: 'Edvard Munch', grid: 11, accent: '#fb923c', soft: 'rgba(251,146,60,0.22)', glow: 'rgba(251,146,60,0.75)' },
-  { name: 'Kızıl Oda', artist: 'Henri Matisse', grid: 11, accent: '#f87171', soft: 'rgba(248,113,113,0.22)', glow: 'rgba(248,113,113,0.75)' },
-  { name: 'Ayçiçekleri', artist: 'Vincent van Gogh', grid: 11, accent: '#facc15', soft: 'rgba(250,204,21,0.22)', glow: 'rgba(250,204,21,0.75)' },
-  { name: 'Gece Devriyesi', artist: 'Rembrandt van Rijn', grid: 12, accent: '#f59e0b', soft: 'rgba(245,158,11,0.22)', glow: 'rgba(245,158,11,0.75)' },
-  { name: 'Büyük Dalga', artist: 'Katsushika Hokusai', grid: 12, accent: '#60a5fa', soft: 'rgba(96,165,250,0.22)', glow: 'rgba(96,165,250,0.75)' },
-  { name: 'Frida Kahlo Portresi', artist: 'Frida Kahlo', grid: 12, accent: '#f472b6', soft: 'rgba(244,114,182,0.22)', glow: 'rgba(244,114,182,0.75)' },
-  { name: 'Kafede Gece', artist: 'Vincent van Gogh', grid: 12, accent: '#4ade80', soft: 'rgba(74,222,128,0.22)', glow: 'rgba(74,222,128,0.75)' },
-  { name: 'Atina Okulu', artist: 'Raphael', grid: 13, accent: '#c084fc', soft: 'rgba(192,132,252,0.22)', glow: 'rgba(192,132,252,0.75)' },
-  { name: 'Kompozisyon II', artist: 'Piet Mondrian', grid: 13, accent: '#ef4444', soft: 'rgba(239,68,68,0.22)', glow: 'rgba(239,68,68,0.75)' },
-  { name: 'Nilüferler', artist: 'Claude Monet', grid: 13, accent: '#2dd4bf', soft: 'rgba(45,212,191,0.22)', glow: 'rgba(45,212,191,0.75)' },
-  { name: 'Belleğin Azmi', artist: 'Salvador Dalí', grid: 14, accent: '#38bdf8', soft: 'rgba(56,189,248,0.22)', glow: 'rgba(56,189,248,0.75)' },
-  { name: 'Portre Etüdü', artist: 'Modern Koleksiyon', grid: 14, accent: '#cbd5e1', soft: 'rgba(203,213,225,0.22)', glow: 'rgba(203,213,225,0.75)' },
-  { name: 'Guernica', artist: 'Pablo Picasso', grid: 14, accent: '#e2e8f0', soft: 'rgba(226,232,240,0.22)', glow: 'rgba(226,232,240,0.75)' }
+  { id: 1,  title: 'Çığlık',               artist: 'Edvard Munch',        src: './1.jpeg'  },
+  { id: 2,  title: 'Kızıl Oda',            artist: 'Henri Matisse',       src: './2.jpeg'  },
+  { id: 3,  title: 'Büyük Dalga',          artist: 'Katsushika Hokusai',  src: './3.jpeg'  },
+  { id: 4,  title: 'İnsanın Oğlu',         artist: 'René Magritte',       src: './4.jpeg'  },
+  { id: 5,  title: 'Belleğin Azmi',        artist: 'Salvador Dalí',       src: './5.jpeg'  },
+  { id: 6,  title: 'Frida Kahlo Portresi', artist: 'Frida Kahlo',         src: './6.jpeg'  },
+  { id: 7,  title: 'Ayçiçekleri',          artist: 'Vincent van Gogh',    src: './7.jpeg'  },
+  { id: 8,  title: 'Atina Okulu',          artist: 'Raphael',             src: './8.jpeg'  },
+  { id: 9,  title: 'Kompozisyon II',       artist: 'Piet Mondrian',       src: './9.jpeg'  },
+  { id: 10, title: 'Kaplumbağa Terbiyecisi', artist: 'Osman Hamdi Bey',  src: './10.jpeg' },
+  { id: 11, title: 'Gece Devriyesi',       artist: 'Rembrandt van Rijn',  src: './11.jpeg' },
+  { id: 12, title: 'İnci Küpeli Kız',      artist: 'Johannes Vermeer',    src: './12.jpeg' },
+  { id: 13, title: 'Yıldızlı Gece',        artist: 'Vincent van Gogh',    src: './13.jpeg' },
+  { id: 14, title: 'Mona Lisa',            artist: 'Leonardo da Vinci',   src: './14.jpeg' },
+  { id: 15, title: 'Guernica',             artist: 'Pablo Picasso',       src: './15.jpeg' },
+  { id: 16, title: 'Doğum',                artist: 'Sandro Botticelli',   src: './16.jpeg' }
 ];
-
 const REWARDS = [
   { id: 'r1', title: 'İlk Fırça Rozeti', need: 1, bonus: 30 },
   { id: 'r2', title: 'Mozaik Ustası', need: 5, bonus: 60 },
