@@ -741,7 +741,13 @@ function renderBoard(){
         cap.style.height=capSize+'px';
         cap.style.left=(c*cellPx+gap/2)+'px';
         cap.style.top=(r*cellPx+gap/2)+'px';
-        cap.style.background=board[r][c];
+        const artSrc = (typeof currentArtUrl === 'string' && currentArtUrl)
+  ? currentArtUrl
+  : (PAINTINGS[curIdx]?.img || `./${curIdx + 1}.jpeg`) + '?v=36';
+cap.style.backgroundImage = `url("${artSrc}")`;
+cap.style.backgroundSize = `${G * 100}% ${G * 100}%`;
+cap.style.backgroundPosition = `${G > 1 ? (c / (G - 1)) * 100 : 0}% ${G > 1 ? (r / (G - 1)) * 100 : 0}%`;
+cap.style.backgroundRepeat = 'no-repeat';
         pat.appendChild(cap);
       }
     }
