@@ -118,18 +118,20 @@
     margin: 2px;
     transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
   }
-.g-cell.hi {
+.g-cell.hi:not(.hi-probe):not(.hi-target) {
     z-index: 3;
     background: rgba(125, 211, 252, 0.25);
     border: 2px solid rgba(224, 242, 254, 0.9);
     box-shadow: 0 0 12px rgba(56, 189, 248, 0.75);
   }
   .g-cell.hi.hi-probe {
-    background: rgba(255, 255, 255, 0.18);
-    border: 1.5px dashed rgba(255, 255, 255, 0.65);
+    z-index: 2;
+    background: rgba(255, 255, 255, 0.14);
+    border: 1.5px dashed rgba(255, 255, 255, 0.55);
     box-shadow: none;
   }
   .g-cell.hi.hi-target {
+    z-index: 4;
     background: var(--accent-soft, rgba(56, 189, 248, 0.34));
     border: 2.5px solid #ffffff;
     box-shadow: 0 0 18px var(--accent-glow, rgba(56, 189, 248, 0.95)), inset 0 0 8px rgba(255, 255, 255, 0.7);
