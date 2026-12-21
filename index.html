@@ -404,8 +404,16 @@ const REWARDS = [
 ];
 
 function artUrlFor(idx) {
-  return `./${idx + 1}.jpeg?${VER}`;
+  const item = PAINTINGS[idx];
+  const raw = (item && item.src) ? item.src : `./${idx + 1}.jpeg`;
+  const clean = raw.replace(/^\.\//, '');
+  const sep = clean.includes('?') ? '&' : '?';
+  return `./${clean}${sep}v=${encodeURIComponent(typeof VER !== 'undefined' ? VER : '59')}`;
 }
+```[cite: 35]
+
+### Karttaki `undefined×undefined` İçin
+`PAINTINGS` nesnelerine `cols` ve `rows` eklemek istersen (örneğin `cols: 10, rows: 10` veya `G` ile aynı grid) her satırın sonuna ekleyebilirsin; ama **puzzle'ın açılmamasının asıl sebebini** görmek için galeride bir karta tıkladığında **Console**'da (veya **Elements** yanındaki **Console** sekmesinde) çıkan ilk hatayı buraya yapıştır — `renderGallery` / `startPuzzle` tarafını da tek seferde düzelteyim[cite: 29, 34, 35].
 
 const state = loadState();
 let curIdx = 0, G = 10, cellPx = 48, board = [], historyStack = [], tray = [], wonShown = false, selectedIdx = -1;
@@ -857,7 +865,7 @@ async function pullLiveConfig() {
   if (!data) return;
   liveHintCost = Number(data.hint_cost) || 25;
   const hintBtn = document.getElementById('btnHint');
-  if (hintBtn) hintBtn.lastChild.textContent = ` İpucu (-${liveHintCost})`;
+  if (hintBtn) hintBtn.lastChild.textContent = ` 💡 İpucu (-${liveHintCost})`;
   const banner = document.getElementById('liveBanner');
   if (data.banner_text) { banner.textContent = data.banner_text; banner.classList.remove('hidden'); }
   else banner.classList.add('hidden');
