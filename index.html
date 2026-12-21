@@ -404,11 +404,12 @@ const REWARDS = [
 ];
 
 function artUrlFor(idx) {
-  const item = PAINTINGS[idx];
+  const item = (typeof PAINTINGS !== 'undefined' && PAINTINGS[idx]) ? PAINTINGS[idx] : null;
   const raw = (item && item.src) ? item.src : `./${idx + 1}.jpeg`;
-  const clean = raw.replace(/^\.\//, '');
+  const clean = String(raw).replace(/^\.\//, '');
+  const ver = (typeof VER !== 'undefined' && VER) ? VER : '59';
   const sep = clean.includes('?') ? '&' : '?';
-  return `./${clean}${sep}v=${encodeURIComponent(typeof VER !== 'undefined' ? VER : '59')}`;
+  return `./${clean}${sep}v=${encodeURIComponent(ver)}`;
 }
 ```[cite: 35]
 
