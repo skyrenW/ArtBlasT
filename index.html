@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>ArtBlast — Mozaik Galeri</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="manifest" href="./manifest.webmanifest">
+<meta name="theme-color" content="#070b14">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -796,6 +798,175 @@ window.addEventListener('resize', () => { if (!document.getElementById('game').c
 
 renderSplashPreview();
 syncHudCoinsAndNick();
+</script>
+  <div id="liveBanner" class="hidden" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9990;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.95);border:1px solid rgba(245,185,66,.5);color:#f8dc95;font-size:12.5px"></div>
+
+<div id="maintenanceScreen" class="modal hidden">
+  <div class="modal-card">
+    <h2>Bakım Modu</h2>
+    <p id="maintenanceText">Galeri kısa süreliğine güncelleniyor.</p>
+  </div>
+</div>
+
+<div id="adminModal" class="modal hidden">
+  <div class="modal-card">
+    <h2>Admin Paneli</h2>
+    <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px">
+      <input id="adminEmail" type="email" placeholder="Admin e-posta" style="height:40px;border-radius:10px;padding:0 12px">
+      <input id="adminPass" type="password" placeholder="Şifre" style="height:40px;border-radius:10px;padding:0 12px">
+      <button type="button" class="btn-primary" id="btnAdminLogin">Giriş Yap</button>
+    </div>
+
+    <div id="adminPanelBox" class="hidden" style="display:flex;flex-direction:column;gap:10px">
+      <input id="cfgBanner" type="text" placeholder="Canlı duyuru metni" style="height:38px;border-radius:10px;padding:0 10px">
+      <div style="display:flex;gap:8px">
+        <input id="cfgHintCost" type="number" placeholder="İpucu jetonu" style="flex:1;height:38px;border-radius:10px;padding:0 10px">
+        <label style="display:flex;align-items:center;gap:6px;font-size:13px">
+          <input id="cfgMaintenance" type="checkbox"> Bakım
+        </label>
+        <button type="button" class="claim-btn" id="btnSaveConfig">Kaydet</button>
+      </div>
+
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <input id="admNick" type="text" placeholder="Hedef rumuz" style="flex:1;min-width:130px;height:38px;border-radius:10px;padding:0 10px">
+        <input id="admScore" type="number" value="0" style="width:90px;height:38px;border-radius:10px;padding:0 10px">
+        <button type="button" class="claim-btn" id="btnAdmScore">Puan Yaz</button>
+        <button type="button" class="btn-ghost" id="btnAdmBan">Banla</button>
+      </div>
+
+      <div id="admPlayers"></div>
+      <button type="button" class="btn-ghost" id="btnAdminLogout">Çıkış Yap</button>
+    </div>
+    <button type="button" class="btn-ghost" id="btnCloseAdmin">Kapat</button>
+  </div>
+</div>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SB_URL = 'https://cshumbnnxytfymwlyfcu.supabase.co';
+const SB_KEY = 'BURAYA_KOPYALADIGIN_SB_PUBLISHABLE_KEY';
+const sb = window.supabase.createClient(SB_URL, SB_KEY);
+let liveHintCost = 25;
+
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('./sw.js'));
+}
+
+async function pullLiveConfig() {
+  const { data } = await sb.from('live_config').select('*').eq('id', 1).single();
+  if (!data) return;
+  liveHintCost = Number(data.hint_cost) || 25;
+  const hintBtn = document.getElementById('btnHint');
+  if (hintBtn) hintBtn.lastChild.textContent = ` İpucu (-${liveHintCost})`;
+  const banner = document.getElementById('liveBanner');
+  if (data.banner_text) { banner.textContent = data.banner_text; banner.classList.remove('hidden'); }
+  else banner.classList.add('hidden');
+  document.getElementById('maintenanceScreen').classList.toggle('hidden', !data.maintenance);
+  document.getElementById('cfgBanner').value = data.banner_text || '';
+  document.getElementById('cfgHintCost').value = liveHintCost;
+  document.getElementById('cfgMaintenance').checked = Boolean(data.maintenance);
+}
+
+const _origSaveState = typeof saveState === 'function' ? saveState : () => {};
+saveState = function() {
+  _origSaveState();
+  const nick = (state.nickname || '').trim();
+  if (!nick || nick === 'Misafir') return;
+  const doneCount = Object.values(state.completed).filter(Boolean).length;
+  sb.from('leaderboard').upsert({
+    nickname: nick, score: state.score, coins: state.coins,
+    completed_count: doneCount, updated_at: new Date().toISOString()
+  }, { onConflict: 'nickname' });
+};
+
+const _origRenderLeaderboard = typeof renderLeaderboard === 'function' ? renderLeaderboard : () => {};
+renderLeaderboard = async function() {
+  _origRenderLeaderboard();
+  const { data } = await sb.from('leaderboard').select('*').eq('is_banned', false).order('score', { ascending: false }).limit(20);
+  if (!data) return;
+  const wrap = document.getElementById('leaderboardList');
+  if (!wrap) return;
+  wrap.innerHTML = '';
+  data.forEach((row, i) => {
+    const el = document.createElement('div');
+    el.className = 'row-card';
+    el.innerHTML = `<div><strong class="num">#${i + 1} ${row.nickname}</strong><div class="num" style="font-size:12px;color:var(--muted)">${row.completed_count}/${PAINTINGS.length} eser · ${row.coins} jeton</div></div><div class="num" style="font-weight:800;color:#f8dc95">${row.score} puan</div>`;
+    wrap.appendChild(el);
+  });
+};
+
+async function refreshAdminPlayers() {
+  const { data } = await sb.from('leaderboard').select('*').order('score', { ascending: false }).limit(30);
+  const wrap = document.getElementById('admPlayers');
+  wrap.innerHTML = '';
+  (data || []).forEach(r => {
+    const el = document.createElement('div');
+    el.className = 'row-card';
+    el.innerHTML = `<div><strong>${r.nickname}</strong> <small style="color:var(--muted)">(${r.score}p${r.is_banned ? ' · BANLI' : ''})</small></div><div style="display:flex;gap:6px"><button type="button" class="claim-btn" data-zero="${r.nickname}">0 Yap</button><button type="button" class="btn-ghost" data-toggleban="${r.nickname}" data-val="${!r.is_banned}">${r.is_banned ? 'Aç' : 'Banla'}</button></div>`;
+    wrap.appendChild(el);
+  });
+  wrap.querySelectorAll('[data-zero]').forEach(b => b.onclick = async () => {
+    await sb.from('leaderboard').update({ score: 0 }).eq('nickname', b.dataset.zero);
+    refreshAdminPlayers();
+  });
+  wrap.querySelectorAll('[data-toggleban]').forEach(b => b.onclick = async () => {
+    await sb.from('leaderboard').update({ is_banned: b.dataset.val === 'true' }).eq('nickname', b.dataset.toggleban);
+    refreshAdminPlayers();
+  });
+}
+
+window.addEventListener('keydown', async e => {
+  if (e.altKey && e.key.toLowerCase() === 'a') {
+    document.getElementById('adminModal').classList.remove('hidden');
+    const { data: { session } } = await sb.auth.getSession();
+    if (session) {
+      document.getElementById('adminLoginBox').classList.add('hidden');
+      document.getElementById('adminPanelBox').classList.remove('hidden');
+      pullLiveConfig(); refreshAdminPlayers();
+    }
+  }
+});
+
+document.getElementById('btnAdminLogin').onclick = async () => {
+  const email = document.getElementById('adminEmail').value.trim();
+  const password = document.getElementById('adminPass').value;
+  const { error } = await sb.auth.signInWithPassword({ email, password });
+  if (error) { alert('Giriş başarısız'); return; }
+  document.getElementById('adminLoginBox').classList.add('hidden');
+  document.getElementById('adminPanelBox').classList.remove('hidden');
+  pullLiveConfig(); refreshAdminPlayers();
+};
+document.getElementById('btnSaveConfig').onclick = async () => {
+  await sb.from('live_config').update({
+    banner_text: document.getElementById('cfgBanner').value,
+    hint_cost: Number(document.getElementById('cfgHintCost').value) || 25,
+    maintenance: document.getElementById('cfgMaintenance').checked
+  }).eq('id', 1);
+  pullLiveConfig();
+};
+document.getElementById('btnAdmScore').onclick = async () => {
+  const nickname = document.getElementById('admNick').value.trim();
+  const score = Number(document.getElementById('admScore').value) || 0;
+  if (!nickname) return;
+  await sb.from('leaderboard').upsert({ nickname, score }, { onConflict: 'nickname' });
+  refreshAdminPlayers();
+};
+document.getElementById('btnAdmBan').onclick = async () => {
+  const nickname = document.getElementById('admNick').value.trim();
+  if (!nickname) return;
+  await sb.from('leaderboard').update({ is_banned: true }).eq('nickname', nickname);
+  refreshAdminPlayers();
+};
+document.getElementById('btnAdminLogout').onclick = async () => {
+  await sb.auth.signOut();
+  document.getElementById('adminPanelBox').classList.add('hidden');
+  document.getElementById('adminLoginBox').classList.remove('hidden');
+};
+document.getElementById('btnCloseAdmin').onclick = () => {
+  document.getElementById('adminModal').classList.add('hidden');
+};
+
+pullLiveConfig();
+setInterval(pullLiveConfig, 30000);
 </script>
 </body>
 </html>
