@@ -380,22 +380,22 @@ const SNAP_TOLERANCE = 5;
 
 /* 1.jpeg–16.jpeg sırasına göre düzeltilmiş eser listesi */
 const PAINTINGS = [
-  { id: 1,  title: 'Yıldızlı Gece',           artist: 'Vincent van Gogh',    src: './1.jpeg'  },
-  { id: 2,  title: 'İnci Küpeli Kız',         artist: 'Johannes Vermeer',   src: './2.jpeg'  },
-  { id: 3,  title: 'Mona Lisa',               artist: 'Leonardo da Vinci',  src: './3.jpg'   },
-  { id: 4,  title: 'Çığlık',                  artist: 'Edvard Munch',       src: './4.jpeg'  },
-  { id: 5,  title: 'Kaplumbağa Terbiyecisi', artist: 'Osman Hamdi Bey',    src: './5.jpg'   },
-  { id: 6,  title: 'Büyük Dalga',             artist: 'Katsushika Hokusai', src: './6.jpeg'  },
-  { id: 7,  title: 'İnsanın Oğlu',            artist: 'René Magritte',      src: './7.jpeg'  },
-  { id: 8,  title: 'Belleğin Azmi',           artist: 'Salvador Dalí',      src: './8.jpeg'  },
-  { id: 9,  title: 'Frida Kahlo Portresi',    artist: 'Frida Kahlo',        src: './9.jpeg'  },
-  { id: 10, title: 'Ayçiçekleri',             artist: 'Vincent van Gogh',   src: './10.jpeg' },
-  { id: 11, title: 'Güvercinli Çocuk',        artist: 'Pablo Picasso',      src: './11.jpeg' },
-  { id: 12, title: 'Kompozisyon II',          artist: 'Piet Mondrian',      src: './12.jpeg' },
-  { id: 13, title: 'Nilüferler',              artist: 'Claude Monet',       src: './13.jpeg' },
-  { id: 14, title: 'Öpücük',                  artist: 'Gustav Klimt',       src: './14.jpg'  },
-  { id: 15, title: 'Salvador Dalí Portresi',  artist: 'Salvador Dalí',      src: './15.jpeg' },
-  { id: 16, title: 'Arles\'taki Yatak Odası', artist: 'Vincent van Gogh',   src: './16.jpeg' }
+  { id: 1,  title: 'Yıldızlı Gece',           artist: 'Vincent van Gogh',    src: './1.jpeg',  grid: 10, accent: '#f5b942' },
+  { id: 2,  title: 'İnci Küpeli Kız',         artist: 'Johannes Vermeer',   src: './2.jpeg',  grid: 10, accent: '#38bdf8' },
+  { id: 3,  title: 'Mona Lisa',               artist: 'Leonardo da Vinci',  src: './3.jpg',   grid: 10, accent: '#a78bfa' },
+  { id: 4,  title: 'Çığlık',                  artist: 'Edvard Munch',       src: './4.jpeg',  grid: 10, accent: '#fb7185' },
+  { id: 5,  title: 'Kaplumbağa Terbiyecisi', artist: 'Osman Hamdi Bey',    src: './5.jpg',   grid: 10, accent: '#34d399' },
+  { id: 6,  title: 'Büyük Dalga',             artist: 'Katsushika Hokusai', src: './6.jpeg',  grid: 10, accent: '#60a5fa' },
+  { id: 7,  title: 'İnsanın Oğlu',            artist: 'René Magritte',      src: './7.jpeg',  grid: 10, accent: '#f472b6' },
+  { id: 8,  title: 'Belleğin Azmi',           artist: 'Salvador Dalí',      src: './8.jpeg',  grid: 10, accent: '#fbbf24' },
+  { id: 9,  title: 'Frida Kahlo Portresi',    artist: 'Frida Kahlo',        src: './9.jpeg',  grid: 10, accent: '#f87171' },
+  { id: 10, title: 'Ayçiçekleri',             artist: 'Vincent van Gogh',   src: './10.jpeg', grid: 10, accent: '#facc15' },
+  { id: 11, title: 'Güvercinli Çocuk',        artist: 'Pablo Picasso',      src: './11.jpeg', grid: 10, accent: '#2dd4bf' },
+  { id: 12, title: 'Kompozisyon II',          artist: 'Piet Mondrian',      src: './12.jpeg', grid: 10, accent: '#ef4444' },
+  { id: 13, title: 'Nilüferler',              artist: 'Claude Monet',       src: './13.jpeg', grid: 10, accent: '#4ade80' },
+  { id: 14, title: 'Öpücük',                  artist: 'Gustav Klimt',       src: './14.jpg',  grid: 10, accent: '#eab308' },
+  { id: 15, title: 'Salvador Dalí Portresi',  artist: 'Salvador Dalí',      src: './15.jpeg', grid: 10, accent: '#c084fc' },
+  { id: 16, title: 'Arles\'taki Yatak Odası', artist: 'Vincent van Gogh',   src: './16.jpeg', grid: 10, accent: '#fb923c' }
 ];
 const REWARDS = [
   { id: 'r1', title: 'İlk Fırça Rozeti', need: 1, bonus: 30 },
@@ -404,17 +404,12 @@ const REWARDS = [
 ];
 
 function artUrlFor(idx) {
-  const item = (typeof PAINTINGS !== 'undefined' && PAINTINGS[idx]) ? PAINTINGS[idx] : null;
+  const item = PAINTINGS[idx];
   const raw = (item && item.src) ? item.src : `./${idx + 1}.jpeg`;
   const clean = String(raw).replace(/^\.\//, '');
-  const ver = (typeof VER !== 'undefined' && VER) ? VER : '59';
   const sep = clean.includes('?') ? '&' : '?';
-  return `./${clean}${sep}v=${encodeURIComponent(ver)}`;
+  return `./${clean}${sep}${VER}`;
 }
-```[cite: 35]
-
-### Karttaki `undefined×undefined` İçin
-`PAINTINGS` nesnelerine `cols` ve `rows` eklemek istersen (örneğin `cols: 10, rows: 10` veya `G` ile aynı grid) her satırın sonuna ekleyebilirsin; ama **puzzle'ın açılmamasının asıl sebebini** görmek için galeride bir karta tıkladığında **Console**'da (veya **Elements** yanındaki **Console** sekmesinde) çıkan ilk hatayı buraya yapıştır — `renderGallery` / `startPuzzle` tarafını da tek seferde düzelteyim[cite: 29, 34, 35].
 
 const state = loadState();
 let curIdx = 0, G = 10, cellPx = 48, board = [], historyStack = [], tray = [], wonShown = false, selectedIdx = -1;
@@ -449,7 +444,7 @@ function syncLeaderboard() {
   try { localStorage.setItem(LB_KEY, JSON.stringify(lb.slice(0, 20))); } catch {}
 }
 function isUnlocked(idx) { return idx === 0 || Boolean(state.completed[idx - 1]); }
-function applyTheme(p) {
+function applyTheme(p = {}) {
   const r = document.documentElement.style;
   r.setProperty('--accent', p.accent || '#f5b942');
   r.setProperty('--accent-soft', p.soft || 'rgba(245,185,66,0.22)');
@@ -458,48 +453,56 @@ function applyTheme(p) {
 function syncHudCoinsAndNick() {
   const nick = (state.nickname || 'Misafir').trim() || 'Misafir';
   ['splashCoins', 'menuCoins', 'hudCoins'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = state.coins; });
-  document.getElementById('menuNick').textContent = nick;
-  document.getElementById('menuScore').textContent = state.score;
-  document.getElementById('hudScore').textContent = state.score;
+  const nickEl = document.getElementById('menuNick'); if (nickEl) nickEl.textContent = nick;
+  const scoreEl = document.getElementById('menuScore'); if (scoreEl) scoreEl.textContent = state.score;
+  const hudScoreEl = document.getElementById('hudScore'); if (hudScoreEl) hudScoreEl.textContent = state.score;
 }
 
 function renderSplashPreview() {
   const wrap = document.getElementById('splashPreview');
+  if (!wrap) return;
   wrap.innerHTML = '';
   [0, 1, 2].forEach(idx => {
+    const p = PAINTINGS[idx] || {};
     const d = document.createElement('div');
     d.className = 'preview-tile';
-    d.dataset.label = PAINTINGS[idx].name;
+    d.dataset.label = p.title || p.name || `Eser ${idx + 1}`;
     d.style.backgroundImage = `url('${artUrlFor(idx)}')`;
     wrap.appendChild(d);
   });
   const inp = document.getElementById('nickInput');
-  inp.value = state.nickname || '';
-  document.getElementById('nickStatus').textContent = state.nickname ? `Aktif: ${state.nickname}` : 'Sıralamada görünür';
+  if (inp) inp.value = state.nickname || '';
+  const statusEl = document.getElementById('nickStatus');
+  if (statusEl) statusEl.textContent = state.nickname ? `Aktif: ${state.nickname}` : 'Sıralamada görünür';
 }
 
 function renderMenu() {
   syncHudCoinsAndNick();
   const claimedCount = REWARDS.filter(r => state.claimed[r.id]).length;
-  document.getElementById('rwCountPill').textContent = `${claimedCount}/${REWARDS.length}`;
+  const rwPill = document.getElementById('rwCountPill');
+  if (rwPill) rwPill.textContent = `${claimedCount}/${REWARDS.length}`;
   const grid = document.getElementById('levelsGrid');
+  if (!grid) return;
   grid.innerHTML = '';
   PAINTINGS.forEach((p, idx) => {
     const unlocked = isUnlocked(idx);
+    const gridSize = p.grid || G || 10;
+    const title = p.title || p.name || `Eser ${idx + 1}`;
     const card = document.createElement('div');
     card.className = 'lv-card' + (unlocked ? '' : ' locked');
     card.innerHTML = `
       <div class="lv-thumb" style="background-image:url('${artUrlFor(idx)}')">
         <div class="lv-num num">${idx + 1}</div>
-        <div class="lv-grid-tag num">${p.grid}×${p.grid}</div>
+        <div class="lv-grid-tag num">${gridSize}×${gridSize}</div>
         ${state.completed[idx] ? '<div class="lv-done">Tamamlandı</div>' : ''}
         ${unlocked ? '' : '<div class="lv-lock"><svg class="ico"><use href="#ico-lock"/></svg>Kilitli</div>'}
       </div>
-      <div class="lv-body"><div class="lv-title">${p.name}</div><div class="lv-artist">${p.artist}</div></div>`;
+      <div class="lv-body"><div class="lv-title">${title}</div><div class="lv-artist">${p.artist || ''}</div></div>`;
     card.addEventListener('click', () => { if (unlocked) startLevel(idx); });
     grid.appendChild(card);
   });
 }
+</script>
 
 function startLevel(idx) {
   cancelDragNow();
