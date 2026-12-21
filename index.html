@@ -428,7 +428,7 @@ function updateHud() {
     }, 500);
   }
 }
-function clearHighlights() { document.querySelectorAll('.g-cell.hi').forEach(el => el.classList.remove('hi')); }
+function clearHighlights() { document.querySelectorAll('#gridOverlay .g-cell').forEach(el => el.classList.remove('hi', 'hi-probe', 'hi-target')); }
 function getDropOrigin(clientX, clientY, piece) {
   const rect = document.getElementById('board').getBoundingClientRect();
   const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1, maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
@@ -449,12 +449,27 @@ function startDrag(e, idx) {
 function moveDrag(e) {
   if (!drag) return;
   const liftY = e.pointerType === 'touch' ? 42 : 0;
-  document.getElementById('dragLayer').style.transform = `translate(${e.clientX - drag.w / 2}px, ${e.clientY - drag.h / 2 - liftY}px)`;
+  document.getElementById('dragLayer').style.transform =
+    `translate(${e.clientX - drag.w / 2}px, ${e.clientY - drag.h / 2 - liftY}px)`;
   clearHighlights();
+
   const { r, c } = getDropOrigin(e.clientX, e.clientY - liftY, drag.piece);
-  const ov = document.getElementById('gridOverlay').children;
-  if (r === drag.piece.targetR && c === drag.piece.targetC) {
-    drag.piece.cells.forEach(cell => { const el = ov[(r + cell.dr) * G + (c + cell.dc)]; if (el) el.classList.add('hi'); });
+  const ov = document.getElementById('gridOverlay')?.children;
+  if (!ov || !ov.length) return;
+
+  if (isNearTarget(r, c, drag.piece) && canPlaceAt(drag.piece.targetR, drag.piece.targetC, drag.piece)) {
+    drag.piece.cells.forEach(cell => {
+      const el = ov[(drag.piece.targetR + cell.dr) * G + (drag.piece.targetC + cell.dc)];
+      if (el) el.classList.add('hi', 'hi-target');
+    });
+    return;
+  }
+
+  if (canPlaceAt(r, c, drag.piece)) {
+    drag.piece.cells.forEach(cell => {
+      const el = ov[(r + cell.dr) * G + (c + cell.dc)];
+      if (el) el.classList.add('hi', 'hi-probe');
+    });
   }
 }
 function endDrag(e) {
