@@ -29,7 +29,6 @@
   .hidden { display: none !important; }
   .coin-ico { width: 18px; height: 18px; vertical-align: -3px; flex: 0 0 auto; }
 
-  /* Başlangıç Ekranı */
   #splash { min-height: 100vh; display: grid; place-items: center; padding: 20px; }
   .splash-card {
     width: 100%; max-width: 820px; border-radius: 28px; padding: 28px;
@@ -58,12 +57,11 @@
     border: 1px solid var(--line-strong); background: var(--panel); color: var(--text);
     padding: 0 12px; font-size: 14px; outline: none;
   }
-  .nick-box input:focus { border-color: #38bdf8; }
 
   .splash-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
   .preview-tile {
     aspect-ratio: 16 / 9; border-radius: 16px; background-size: cover; background-position: center;
-    border: 1px solid var(--line-strong); position: relative; overflow: hidden;
+    border: 1px solid var(--line-strong); position: relative; overflow: hidden; background-color: #0b1222;
   }
   .preview-tile::after {
     content: attr(data-label); position: absolute; left: 10px; bottom: 8px;
@@ -79,7 +77,6 @@
   }
   .pill.gold { border-color: rgba(251,191,36,0.45); color: #fde68a; }
 
-  /* Menü */
   #menu { max-width: 1100px; margin: 0 auto; padding: 18px; display: flex; flex-direction: column; gap: 16px; }
   .hero {
     background: var(--panel); border: 1px solid var(--line); border-radius: 20px; padding: 16px 18px;
@@ -110,7 +107,6 @@
   .lv-title { font-weight: 700; font-size: 14px; }
   .lv-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
 
-  /* Oyun Ekranı */
   #game { max-width: 760px; margin: 0 auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
   .hud {
     display: flex; gap: 10px; align-items: center; justify-content: space-between; flex-wrap: wrap;
@@ -172,7 +168,6 @@
   }
   .tb button.hint-btn { border-color: rgba(251,191,36,0.45); background: rgba(245,158,11,0.14); color: #fde68a; }
 
-  /* Modallar */
   .modal {
     position: fixed; inset: 0; z-index: 10000; background: rgba(6,9,20,0.84);
     display: grid; place-items: center; padding: 16px;
@@ -215,7 +210,6 @@
   </symbol>
 </svg>
 
-<!-- Başlangıç Ekranı -->
 <section id="splash">
   <div class="splash-card">
     <div class="splash-top">
@@ -245,7 +239,6 @@
   </div>
 </section>
 
-<!-- Galeri / Menü -->
 <section id="menu" class="hidden">
   <div class="hero">
     <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
@@ -272,7 +265,6 @@
   <div class="levels-grid" id="levelsGrid"></div>
 </section>
 
-<!-- Oyun Ekranı -->
 <section id="game" class="hidden">
   <div class="hud">
     <button type="button" class="pill" id="btnMenu">≡ Menü</button>
@@ -344,8 +336,9 @@
 </div>
 
 <script>
-const STORAGE_KEY = 'artblast_v51';
-const LB_KEY = 'artblast_lb_v51';
+const VER = 'v=52';
+const STORAGE_KEY = 'artblast_v52';
+const LB_KEY = 'artblast_lb_v52';
 const SNAP_TOLERANCE = 5;
 
 const PAINTINGS = [
@@ -373,42 +366,58 @@ const REWARDS = [
   { id: 'r3', title: 'Büyük Galeri Küratörü', need: 10, bonus: 120 }
 ];
 
-const artCache = new Map();
-function buildArtDataUrl(idx) {
-  if (artCache.has(idx)) return artCache.get(idx);
+const artUrlCache = new Map();
+function buildFallbackArtDataUrl(idx) {
   const p = PAINTINGS[idx] || PAINTINGS[0];
   const c = document.createElement('canvas');
   c.width = 320; c.height = 320;
   const ctx = c.getContext('2d');
   const pal = p.palette;
   const g = ctx.createLinearGradient(0, 0, 320, 320);
-  g.addColorStop(0, pal[0]);
-  g.addColorStop(0.55, pal[1]);
-  g.addColorStop(1, pal[2]);
-  ctx.fillStyle = g;
-  ctx.fillRect(0, 0, 320, 320);
-
-  for (let i = 0; i < 28; i++) {
+  g.addColorStop(0, pal[0]); g.addColorStop(0.55, pal[1]); g.addColorStop(1, pal[2]);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, 320, 320);
+  for (let i = 0; i < 24; i++) {
     const seed = (idx + 1) * 97 + i * 31;
-    const x = (seed * 73) % 320;
-    const y = (seed * 137) % 320;
-    const r = 22 + ((seed * 19) % 68);
     ctx.beginPath();
     ctx.fillStyle = pal[i % pal.length];
     ctx.globalAlpha = 0.28;
-    ctx.arc(x, y, r, 0, Math.PI * 2);
+    ctx.arc((seed * 73) % 320, (seed * 137) % 320, 22 + ((seed * 19) % 64), 0, Math.PI * 2);
     ctx.fill();
   }
-  ctx.globalAlpha = 0.85;
-  ctx.strokeStyle = pal[pal.length - 1];
-  ctx.lineWidth = 4;
-  ctx.beginPath();
-  ctx.arc(160, 160, 74, 0.2, Math.PI * 1.65);
-  ctx.stroke();
+  return c.toDataURL('image/png');
+}
 
-  const url = c.toDataURL('image/png');
-  artCache.set(idx, url);
-  return url;
+function resolveArtUrl(idx, onReady) {
+  if (artUrlCache.has(idx)) {
+    const cached = artUrlCache.get(idx);
+    if (onReady) onReady(cached);
+    return cached;
+  }
+  const fallback = buildFallbackArtDataUrl(idx);
+  artUrlCache.set(idx, fallback);
+
+  const n = idx + 1;
+  const candidates = [
+    `./${n}.jpg`, `./${n}.png`, `./${n}.webp`, `./${n}.jpeg`,
+    `./images/${n}.jpg`, `./images/${n}.png`, `./images/${n}.webp`,
+    `./assets/${n}.jpg`, `./assets/${n}.png`, `./assets/${n}.webp`,
+    `./img/${n}.jpg`, `./img/${n}.png`
+  ];
+
+  let i = 0;
+  function tryNext() {
+    if (i >= candidates.length) return;
+    const candidate = `${candidates[i++]}?${VER}`;
+    const testImg = new Image();
+    testImg.onload = () => {
+      artUrlCache.set(idx, candidate);
+      if (onReady) onReady(candidate);
+    };
+    testImg.onerror = tryNext;
+    testImg.src = candidate;
+  }
+  tryNext();
+  return fallback;
 }
 
 const state = loadState();
@@ -419,13 +428,7 @@ function loadState() {
   try {
     const raw = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null');
     if (raw && typeof raw === 'object') {
-      return {
-        nickname: raw.nickname || '',
-        coins: raw.coins ?? 0,
-        score: raw.score ?? 0,
-        completed: raw.completed || {},
-        claimed: raw.claimed || {}
-      };
+      return { nickname: raw.nickname || '', coins: raw.coins ?? 0, score: raw.score ?? 0, completed: raw.completed || {}, claimed: raw.claimed || {} };
     }
   } catch {}
   return { nickname: '', coins: 0, score: 0, completed: {}, claimed: {} };
@@ -434,12 +437,8 @@ function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
   syncLeaderboard();
 }
-
 function loadLeaderboard() {
-  try {
-    const arr = JSON.parse(localStorage.getItem(LB_KEY) || '[]');
-    if (Array.isArray(arr)) return arr;
-  } catch {}
+  try { const arr = JSON.parse(localStorage.getItem(LB_KEY) || '[]'); if (Array.isArray(arr)) return arr; } catch {}
   return [];
 }
 function syncLeaderboard() {
@@ -448,35 +447,21 @@ function syncLeaderboard() {
   const claimedTitles = REWARDS.filter(r => state.claimed[r.id]).map(r => r.title);
   const lb = loadLeaderboard();
   const existing = lb.find(x => x.nickname.toLowerCase() === nick.toLowerCase());
-  const entry = {
-    nickname: nick,
-    score: state.score,
-    coins: state.coins,
-    completedCount: doneCount,
-    rewards: claimedTitles
-  };
-  if (existing) Object.assign(existing, entry);
-  else lb.push(entry);
+  const entry = { nickname: nick, score: state.score, coins: state.coins, completedCount: doneCount, rewards: claimedTitles };
+  if (existing) Object.assign(existing, entry); else lb.push(entry);
   lb.sort((a, b) => b.score - a.score || b.completedCount - a.completedCount);
   try { localStorage.setItem(LB_KEY, JSON.stringify(lb.slice(0, 20))); } catch {}
 }
-
 function isUnlocked(idx) { return idx === 0 || Boolean(state.completed[idx - 1]); }
-function artUrlFor(idx) { return buildArtDataUrl(idx); }
-
 function applyTheme(p) {
   const r = document.documentElement.style;
   r.setProperty('--accent', p.accent || '#fbbf24');
   r.setProperty('--accent-soft', p.soft || 'rgba(251,191,36,0.24)');
   r.setProperty('--accent-glow', p.glow || 'rgba(251,191,36,0.85)');
 }
-
 function syncHudCoinsAndNick() {
   const nick = (state.nickname || 'Misafir').trim() || 'Misafir';
-  ['splashCoins', 'menuCoins', 'hudCoins'].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) el.textContent = state.coins;
-  });
+  ['splashCoins', 'menuCoins', 'hudCoins'].forEach(id => { const el = document.getElementById(id); if (el) el.textContent = state.coins; });
   document.getElementById('menuNick').textContent = nick;
   document.getElementById('menuScore').textContent = state.score;
   document.getElementById('hudScore').textContent = state.score;
@@ -489,7 +474,8 @@ function renderSplashPreview() {
     const d = document.createElement('div');
     d.className = 'preview-tile';
     d.dataset.label = PAINTINGS[idx].name;
-    d.style.backgroundImage = `url('${artUrlFor(idx)}')`;
+    const url = resolveArtUrl(idx, u => { d.style.backgroundImage = `url('${u}')`; });
+    d.style.backgroundImage = `url('${url}')`;
     wrap.appendChild(d);
   });
   const inp = document.getElementById('nickInput');
@@ -508,13 +494,16 @@ function renderMenu() {
     const card = document.createElement('div');
     card.className = 'lv-card' + (unlocked ? '' : ' locked');
     card.innerHTML = `
-      <div class="lv-thumb" style="background-image:url('${artUrlFor(idx)}')">
+      <div class="lv-thumb">
         <div class="lv-num">${idx + 1}</div>
         <div class="lv-grid-tag">${p.grid}×${p.grid}</div>
         ${state.completed[idx] ? '<div class="lv-done">✓ Tamam</div>' : ''}
         ${unlocked ? '' : '<div class="lv-lock">🔒 Kilitli</div>'}
       </div>
       <div class="lv-body"><div class="lv-title">${p.name}</div><div class="lv-artist">${p.artist}</div></div>`;
+    const thumb = card.querySelector('.lv-thumb');
+    const url = resolveArtUrl(idx, u => { thumb.style.backgroundImage = `url('${u}')`; });
+    thumb.style.backgroundImage = `url('${url}')`;
     card.addEventListener('click', () => { if (unlocked) startLevel(idx); });
     grid.appendChild(card);
   });
@@ -522,12 +511,8 @@ function renderMenu() {
 
 function startLevel(idx) {
   cancelDragNow();
-  curIdx = idx;
-  wonShown = false;
-  selectedIdx = -1;
-  const p = PAINTINGS[idx];
-  G = p.grid;
-  applyTheme(p);
+  curIdx = idx; wonShown = false; selectedIdx = -1;
+  const p = PAINTINGS[idx]; G = p.grid; applyTheme(p);
   board = Array.from({ length: G }, () => Array(G).fill(false));
   historyStack = [];
   document.getElementById('splash').classList.add('hidden');
@@ -537,11 +522,9 @@ function startLevel(idx) {
   document.getElementById('board').classList.remove('done');
   document.getElementById('hudMeta').textContent = `TABLO · ${G}×${G}`;
   document.getElementById('hudTitle').textContent = p.name;
-  document.getElementById('ghost').style.backgroundImage = `url('${artUrlFor(idx)}')`;
-  buildOverlay();
-  refillTray();
-  renderBoard();
-  updateHud();
+  const url = resolveArtUrl(idx, () => { renderBoard(); renderTray(); });
+  document.getElementById('ghost').style.backgroundImage = `url('${url}')`;
+  buildOverlay(); refillTray(); renderBoard(); updateHud();
 }
 
 function buildOverlay() {
@@ -551,26 +534,21 @@ function buildOverlay() {
   ov.style.gridTemplateColumns = `repeat(${G}, 1fr)`;
   ov.style.gridTemplateRows = `repeat(${G}, 1fr)`;
   ov.innerHTML = '';
-  for (let i = 0; i < G * G; i++) {
-    const d = document.createElement('div');
-    d.className = 'g-cell';
-    ov.appendChild(d);
-  }
+  for (let i = 0; i < G * G; i++) { const d = document.createElement('div'); d.className = 'g-cell'; ov.appendChild(d); }
 }
 
 function renderBoard() {
   const boardEl = document.getElementById('board');
   boardEl.querySelectorAll('.cap').forEach(n => n.remove());
-  const url = artUrlFor(curIdx);
+  const url = resolveArtUrl(curIdx);
+  document.getElementById('ghost').style.backgroundImage = `url('${url}')`;
   for (let r = 0; r < G; r++) {
     for (let c = 0; c < G; c++) {
       if (!board[r][c]) continue;
       const cap = document.createElement('div');
       cap.className = 'cap';
-      cap.style.width = `${cellPx - 3}px`;
-      cap.style.height = `${cellPx - 3}px`;
-      cap.style.left = `${c * cellPx + 1.5}px`;
-      cap.style.top = `${r * cellPx + 1.5}px`;
+      cap.style.width = `${cellPx - 3}px`; cap.style.height = `${cellPx - 3}px`;
+      cap.style.left = `${c * cellPx + 1.5}px`; cap.style.top = `${r * cellPx + 1.5}px`;
       cap.style.backgroundImage = `url('${url}')`;
       cap.style.backgroundSize = `${G * cellPx}px ${G * cellPx}px`;
       cap.style.backgroundPosition = `${-c * cellPx}px ${-r * cellPx}px`;
@@ -586,9 +564,7 @@ function refillTray() {
   for (let t = 0; t < 3 && empty.length; t++) {
     const [r0, c0] = empty[Math.floor(Math.random() * empty.length)];
     const dirs = [[0,0],[0,1],[1,0]].slice(0, 1 + Math.floor(Math.random() * 3));
-    const cells = dirs
-      .map(([dr, dc]) => ({ r: r0 + dr, c: c0 + dc, dr, dc }))
-      .filter(x => x.r < G && x.c < G && !board[x.r][x.c]);
+    const cells = dirs.map(([dr, dc]) => ({ r: r0 + dr, c: c0 + dc, dr, dc })).filter(x => x.r < G && x.c < G && !board[x.r][x.c]);
     if (!cells.length) continue;
     tray.push({ targetR: r0, targetC: c0, cells, used: false });
   }
@@ -600,7 +576,7 @@ function renderTray() {
   const trayEl = document.getElementById('tray');
   trayEl.innerHTML = '';
   const s = Math.max(22, Math.min(34, cellPx * 0.65));
-  const url = artUrlFor(curIdx);
+  const url = resolveArtUrl(curIdx);
   tray.forEach((piece, idx) => {
     const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
     const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
@@ -608,15 +584,12 @@ function renderTray() {
     slot.className = 'piece-slot' + (piece.used ? ' used' : '') + (selectedIdx === idx ? ' selected' : '');
     const wrap = document.createElement('div');
     wrap.className = 'piece-grid';
-    wrap.style.width = `${maxC * s}px`;
-    wrap.style.height = `${maxR * s}px`;
+    wrap.style.width = `${maxC * s}px`; wrap.style.height = `${maxR * s}px`;
     piece.cells.forEach(cell => {
       const cap = document.createElement('div');
       cap.className = 'cap';
-      cap.style.width = `${s - 2}px`;
-      cap.style.height = `${s - 2}px`;
-      cap.style.left = `${cell.dc * s + 1}px`;
-      cap.style.top = `${cell.dr * s + 1}px`;
+      cap.style.width = `${s - 2}px`; cap.style.height = `${s - 2}px`;
+      cap.style.left = `${cell.dc * s + 1}px`; cap.style.top = `${cell.dr * s + 1}px`;
       cap.style.backgroundImage = `url('${url}')`;
       cap.style.backgroundSize = `${G * s}px ${G * s}px`;
       cap.style.backgroundPosition = `${-cell.c * s}px ${-cell.r * s}px`;
@@ -629,30 +602,18 @@ function renderTray() {
 }
 
 function clearHighlights() {
-  document.querySelectorAll('#gridOverlay .g-cell.hi-probe, #gridOverlay .g-cell.hi-target')
-    .forEach(el => el.classList.remove('hi-probe', 'hi-target'));
+  document.querySelectorAll('#gridOverlay .g-cell.hi-probe, #gridOverlay .g-cell.hi-target').forEach(el => el.classList.remove('hi-probe', 'hi-target'));
 }
-
 function getDropOrigin(clientX, clientY, piece) {
   const rect = document.getElementById('board').getBoundingClientRect();
   const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
   const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
-  return {
-    r: Math.round((clientY - rect.top - (maxR * cellPx) / 2) / cellPx),
-    c: Math.round((clientX - rect.left - (maxC * cellPx) / 2) / cellPx)
-  };
+  return { r: Math.round((clientY - rect.top - (maxR * cellPx) / 2) / cellPx), c: Math.round((clientX - rect.left - (maxC * cellPx) / 2) / cellPx) };
 }
-
 function canPlaceAt(r, c, piece) {
-  return piece.cells.every(cell => {
-    const rr = r + cell.dr, cc = c + cell.dc;
-    return rr >= 0 && rr < G && cc >= 0 && cc < G && !board[rr][cc];
-  });
+  return piece.cells.every(cell => { const rr = r + cell.dr, cc = c + cell.dc; return rr >= 0 && rr < G && cc >= 0 && cc < G && !board[rr][cc]; });
 }
-
-function isNearTarget(r, c, piece) {
-  return Math.abs(r - piece.targetR) + Math.abs(c - piece.targetC) <= SNAP_TOLERANCE;
-}
+function isNearTarget(r, c, piece) { return Math.abs(r - piece.targetR) + Math.abs(c - piece.targetC) <= SNAP_TOLERANCE; }
 
 function releaseDragListeners() {
   window.removeEventListener('pointermove', onPointerMove);
@@ -663,50 +624,38 @@ function releaseDragListeners() {
   if (rafId) { cancelAnimationFrame(rafId); rafId = 0; }
 }
 function onVisChange() { if (document.hidden) cancelDragNow(); }
-
 function cancelDragNow() {
   releaseDragListeners();
   drag = null; activePointerId = null; lastPointer = null;
   clearHighlights();
   const layer = document.getElementById('dragLayer');
-  layer.style.transform = 'translate3d(-9999px, -9999px, 0)';
-  layer.innerHTML = '';
+  layer.style.transform = 'translate3d(-9999px, -9999px, 0)'; layer.innerHTML = '';
 }
 
 function startDrag(e, idx) {
   const piece = tray[idx];
   if (!piece || piece.used) return;
   if (e.pointerType === 'mouse' && e.button !== 0) return;
-
   cancelDragNow();
-  selectedIdx = idx;
-  renderTray();
-
+  selectedIdx = idx; renderTray();
   activePointerId = e.pointerId;
   const maxR = Math.max(...piece.cells.map(x => x.dr)) + 1;
   const maxC = Math.max(...piece.cells.map(x => x.dc)) + 1;
   const layer = document.getElementById('dragLayer');
-  layer.innerHTML = '';
-  layer.style.width = `${maxC * cellPx}px`;
-  layer.style.height = `${maxR * cellPx}px`;
-
-  const url = artUrlFor(curIdx);
+  layer.innerHTML = ''; layer.style.width = `${maxC * cellPx}px`; layer.style.height = `${maxR * cellPx}px`;
+  const url = resolveArtUrl(curIdx);
   piece.cells.forEach(cell => {
     const cap = document.createElement('div');
     cap.className = 'cap';
-    cap.style.width = `${cellPx - 2}px`;
-    cap.style.height = `${cellPx - 2}px`;
-    cap.style.left = `${cell.dc * cellPx + 1}px`;
-    cap.style.top = `${cell.dr * cellPx + 1}px`;
+    cap.style.width = `${cellPx - 2}px`; cap.style.height = `${cellPx - 2}px`;
+    cap.style.left = `${cell.dc * cellPx + 1}px`; cap.style.top = `${cell.dr * cellPx + 1}px`;
     cap.style.backgroundImage = `url('${url}')`;
     cap.style.backgroundSize = `${G * cellPx}px ${G * cellPx}px`;
     cap.style.backgroundPosition = `${-cell.c * cellPx}px ${-cell.r * cellPx}px`;
     layer.appendChild(cap);
   });
-
   drag = { idx, piece, w: maxC * cellPx, h: maxR * cellPx, startX: e.clientX, startY: e.clientY, moved: false };
   lastPointer = { x: e.clientX, y: e.clientY, touch: e.pointerType === 'touch' };
-
   window.addEventListener('pointermove', onPointerMove, { passive: false });
   window.addEventListener('pointerup', endDrag);
   window.addEventListener('pointercancel', cancelDragNow);
@@ -727,61 +676,42 @@ function stepDrag() {
   rafId = 0;
   if (!drag || !lastPointer) return;
   const liftY = lastPointer.touch ? 42 : 0;
-  const x = lastPointer.x - drag.w / 2;
-  const y = lastPointer.y - drag.h / 2 - liftY;
-  document.getElementById('dragLayer').style.transform = `translate3d(${x}px, ${y}px, 0)`;
-
+  document.getElementById('dragLayer').style.transform = `translate3d(${lastPointer.x - drag.w / 2}px, ${lastPointer.y - drag.h / 2 - liftY}px, 0)`;
   clearHighlights();
   const { r, c } = getDropOrigin(lastPointer.x, lastPointer.y - liftY, drag.piece);
   const ov = document.getElementById('gridOverlay').children;
   const p = drag.piece;
-
   if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
-    p.cells.forEach(cell => {
-      const el = ov[(p.targetR + cell.dr) * G + (p.targetC + cell.dc)];
-      if (el) el.classList.add('hi-target');
-    });
+    p.cells.forEach(cell => { const el = ov[(p.targetR + cell.dr) * G + (p.targetC + cell.dc)]; if (el) el.classList.add('hi-target'); });
     return;
   }
   if (canPlaceAt(r, c, p)) {
-    p.cells.forEach(cell => {
-      const el = ov[(r + cell.dr) * G + (c + cell.dc)];
-      if (el) el.classList.add('hi-probe');
-    });
+    p.cells.forEach(cell => { const el = ov[(r + cell.dr) * G + (c + cell.dc)]; if (el) el.classList.add('hi-probe'); });
   }
 }
 
 function placePiece(piece, r, c) {
   historyStack.push(board.map(row => row.slice()));
   piece.cells.forEach(cell => { board[r + cell.dr][c + cell.dc] = true; });
-  piece.used = true;
-  selectedIdx = -1;
-  state.coins += 5;
-  state.score += piece.cells.length * 10;
-  saveState();
-  renderBoard();
-  renderTray();
-  updateHud();
+  piece.used = true; selectedIdx = -1;
+  state.coins += 5; state.score += piece.cells.length * 10;
+  saveState(); renderBoard(); renderTray(); updateHud();
   if (tray.every(x => x.used)) setTimeout(refillTray, 120);
 }
 
 function endDrag(e) {
   if (!drag) { cancelDragNow(); return; }
   if (e && typeof e.pointerId === 'number' && activePointerId !== null && e.pointerId !== activePointerId) return;
-
   const currentDrag = drag;
   const clientX = (e && typeof e.clientX === 'number') ? e.clientX : (lastPointer ? lastPointer.x : -9999);
   const clientY = (e && typeof e.clientY === 'number') ? e.clientY : (lastPointer ? lastPointer.y : -9999);
   const isTouch = (e && e.pointerType === 'touch') || (lastPointer && lastPointer.touch);
   const wasMoved = currentDrag.moved;
-
   cancelDragNow();
   if (!wasMoved || clientX < 0 || clientY < 0) return;
-
   const liftY = isTouch ? 42 : 0;
   const { r, c } = getDropOrigin(clientX, clientY - liftY, currentDrag.piece);
   const p = currentDrag.piece;
-
   if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) placePiece(p, p.targetR, p.targetC);
   else if (canPlaceAt(r, c, p)) placePiece(p, r, c);
 }
@@ -804,15 +734,9 @@ function updateHud() {
   syncHudCoinsAndNick();
   if (filled === total) {
     if (!state.completed[curIdx]) state.score += 100;
-    state.completed[curIdx] = true;
-    saveState();
-    syncHudCoinsAndNick();
+    state.completed[curIdx] = true; saveState(); syncHudCoinsAndNick();
     document.getElementById('board').classList.add('done');
-    if (!wonShown) {
-      wonShown = true;
-      document.getElementById('winDesc').textContent = `${PAINTINGS[curIdx].name} tablosunu tamamladın! (+100 puan)`;
-      document.getElementById('winModal').classList.remove('hidden');
-    }
+    if (!wonShown) { wonShown = true; document.getElementById('winDesc').textContent = `${PAINTINGS[curIdx].name} tablosunu tamamladın! (+100 puan)`; document.getElementById('winModal').classList.remove('hidden'); }
   }
 }
 
@@ -826,16 +750,7 @@ function renderLeaderboard() {
     const pct = Math.min(100, Math.round((row.completedCount / maxNeed) * 100));
     const el = document.createElement('div');
     el.className = 'row-card';
-    el.innerHTML = `
-      <div>
-        <strong>#${i + 1} ${row.nickname}</strong>
-        <div style="font-size:12px;color:var(--muted)">${row.completedCount}/${PAINTINGS.length} tablo · ${row.coins} jeton</div>
-        <div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div>
-      </div>
-      <div style="text-align:right">
-        <div style="font-weight:800;color:#fde68a">${row.score} puan</div>
-        <div style="font-size:11px;color:#34d399">${row.rewards?.length ? row.rewards.length + ' ödül' : 'Ödüle yakın'}</div>
-      </div>`;
+    el.innerHTML = `<div><strong>#${i + 1} ${row.nickname}</strong><div style="font-size:12px;color:var(--muted)">${row.completedCount}/${PAINTINGS.length} tablo · ${row.coins} jeton</div><div class="mini-bar"><div class="mini-fill" style="width:${pct}%"></div></div></div><div style="text-align:right"><div style="font-weight:800;color:#fde68a">${row.score} puan</div><div style="font-size:11px;color:#34d399">${row.rewards?.length ? row.rewards.length + ' ödül' : 'Ödüle yakın'}</div></div>`;
     wrap.appendChild(el);
   });
 }
@@ -850,63 +765,34 @@ function renderRewards() {
     row.className = 'row-card';
     row.innerHTML = `<div><strong>${rw.title}</strong><div style="font-size:12px;color:var(--muted)">${doneCount}/${rw.need} tablo · +${rw.bonus} jeton</div></div>`;
     const btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'claim-btn';
-    btn.textContent = state.claimed[rw.id] ? 'Alındı' : 'Al';
-    btn.disabled = !canClaim;
-    btn.addEventListener('click', () => {
-      state.claimed[rw.id] = true;
-      state.coins += rw.bonus;
-      state.score += 50;
-      saveState();
-      renderMenu();
-      renderRewards();
-    });
-    row.appendChild(btn);
-    list.appendChild(row);
+    btn.type = 'button'; btn.className = 'claim-btn'; btn.textContent = state.claimed[rw.id] ? 'Alındı' : 'Al'; btn.disabled = !canClaim;
+    btn.addEventListener('click', () => { state.claimed[rw.id] = true; state.coins += rw.bonus; state.score += 50; saveState(); renderMenu(); renderRewards(); });
+    row.appendChild(btn); list.appendChild(row);
   });
-
   const winnersWrap = document.getElementById('winnersList');
   winnersWrap.innerHTML = '';
   const winners = loadLeaderboard().filter(x => x.rewards && x.rewards.length);
-  if (!winners.length) {
-    winnersWrap.innerHTML = '<p>Henüz ödül kazanan yok. İlk tabloyu bitiren ilk rozeti alır!</p>';
-  } else {
-    winners.forEach(w => {
-      const el = document.createElement('div');
-      el.className = 'row-card';
-      el.innerHTML = `<strong>${w.nickname}</strong><span style="font-size:12px;color:#fde68a">${w.rewards.join(', ')}</span>`;
-      winnersWrap.appendChild(el);
-    });
-  }
+  winnersWrap.innerHTML = winners.length ? '' : '<p>Henüz ödül kazanan yok.</p>';
+  winners.forEach(w => {
+    const el = document.createElement('div');
+    el.className = 'row-card';
+    el.innerHTML = `<strong>${w.nickname}</strong><span style="font-size:12px;color:#fde68a">${w.rewards.join(', ')}</span>`;
+    winnersWrap.appendChild(el);
+  });
 }
 
 document.getElementById('nickInput').addEventListener('input', e => {
-  state.nickname = e.target.value.trim();
-  saveState();
+  state.nickname = e.target.value.trim(); saveState();
   document.getElementById('nickStatus').textContent = state.nickname ? `Aktif: ${state.nickname}` : 'Sıralamada görünür';
   syncHudCoinsAndNick();
 });
-
 document.getElementById('btnStartApp').addEventListener('click', () => {
   const val = document.getElementById('nickInput').value.trim();
-  if (!val) {
-    document.getElementById('nickInput').focus();
-    document.getElementById('nickStatus').textContent = 'Lütfen önce bir rumuz yaz';
-    return;
-  }
-  state.nickname = val;
-  saveState();
-  document.getElementById('splash').classList.add('hidden');
-  document.getElementById('menu').classList.remove('hidden');
-  renderMenu();
+  if (!val) { document.getElementById('nickInput').focus(); document.getElementById('nickStatus').textContent = 'Lütfen önce bir rumuz yaz'; return; }
+  state.nickname = val; saveState();
+  document.getElementById('splash').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); renderMenu();
 });
-document.getElementById('btnBackSplash').addEventListener('click', () => {
-  document.getElementById('menu').classList.add('hidden');
-  document.getElementById('splash').classList.remove('hidden');
-  renderSplashPreview();
-  syncHudCoinsAndNick();
-});
+document.getElementById('btnBackSplash').addEventListener('click', () => { document.getElementById('menu').classList.add('hidden'); document.getElementById('splash').classList.remove('hidden'); renderSplashPreview(); syncHudCoinsAndNick(); });
 document.getElementById('btnSplashBoard').addEventListener('click', () => { renderLeaderboard(); document.getElementById('leaderboardModal').classList.remove('hidden'); });
 document.getElementById('btnOpenLeaderboard').addEventListener('click', () => { renderLeaderboard(); document.getElementById('leaderboardModal').classList.remove('hidden'); });
 document.getElementById('btnCloseLeaderboard').addEventListener('click', () => document.getElementById('leaderboardModal').classList.add('hidden'));
@@ -916,47 +802,17 @@ document.getElementById('btnCloseTutorial').addEventListener('click', () => docu
 document.getElementById('btnOpenRewards').addEventListener('click', () => { renderRewards(); document.getElementById('rewardsModal').classList.remove('hidden'); });
 document.getElementById('btnCloseRewards').addEventListener('click', () => document.getElementById('rewardsModal').classList.add('hidden'));
 document.getElementById('btnWinMenu').addEventListener('click', () => { document.getElementById('winModal').classList.add('hidden'); document.getElementById('btnMenu').click(); });
-document.getElementById('btnNextLevel').addEventListener('click', () => {
-  document.getElementById('winModal').classList.add('hidden');
-  startLevel(Math.min(PAINTINGS.length - 1, curIdx + 1));
-});
-document.getElementById('btnMenu').addEventListener('click', () => {
-  cancelDragNow();
-  document.getElementById('game').classList.add('hidden');
-  document.getElementById('menu').classList.remove('hidden');
-  renderMenu();
-});
-document.getElementById('btnUndo').addEventListener('click', () => {
-  if (!historyStack.length) return;
-  board = historyStack.pop();
-  wonShown = false;
-  document.getElementById('board').classList.remove('done');
-  renderBoard();
-  updateHud();
-});
+document.getElementById('btnNextLevel').addEventListener('click', () => { document.getElementById('winModal').classList.add('hidden'); startLevel(Math.min(PAINTINGS.length - 1, curIdx + 1)); });
+document.getElementById('btnMenu').addEventListener('click', () => { cancelDragNow(); document.getElementById('game').classList.add('hidden'); document.getElementById('menu').classList.remove('hidden'); renderMenu(); });
+document.getElementById('btnUndo').addEventListener('click', () => { if (!historyStack.length) return; board = historyStack.pop(); wonShown = false; document.getElementById('board').classList.remove('done'); renderBoard(); updateHud(); });
 document.getElementById('btnReset').addEventListener('click', () => startLevel(curIdx));
 document.getElementById('btnHint').addEventListener('click', () => {
   if (state.coins < 25) return;
-  for (let r = 0; r < G; r++) {
-    for (let c = 0; c < G; c++) {
-      if (!board[r][c]) {
-        historyStack.push(board.map(row => row.slice()));
-        board[r][c] = true;
-        state.coins -= 25;
-        saveState();
-        renderBoard();
-        updateHud();
-        return;
-      }
-    }
+  for (let r = 0; r < G; r++) for (let c = 0; c < G; c++) if (!board[r][c]) {
+    historyStack.push(board.map(row => row.slice())); board[r][c] = true; state.coins -= 25; saveState(); renderBoard(); updateHud(); return;
   }
 });
-window.addEventListener('resize', () => {
-  if (!document.getElementById('game').classList.contains('hidden')) {
-    buildOverlay();
-    renderBoard();
-  }
-});
+window.addEventListener('resize', () => { if (!document.getElementById('game').classList.contains('hidden')) { buildOverlay(); renderBoard(); } });
 
 renderSplashPreview();
 syncHudCoinsAndNick();
