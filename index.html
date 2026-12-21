@@ -111,10 +111,19 @@
   #ghost { position: absolute; inset: 0; background-size: 100% 100%; background-position: center; opacity: 0.48; pointer-events: none; }
   #board.done #ghost { opacity: 1; }
   #gridOverlay { position: absolute; inset: 0; display: grid; pointer-events: none; }
-  .g-cell { border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 50%; margin: 2px; }
-  .g-cell.hi { background: rgba(251, 191, 36, 0.32); border: 2px solid #fde68a; box-shadow: 0 0 14px rgba(251, 191, 36, 0.9); }
-  #pat { position: absolute; inset: 0; pointer-events: none; }
-
+ .g-cell {
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 50%;
+    margin: 2px;
+    transition: background .12s ease, border-color .12s ease, box-shadow .12s ease;
+  }
+  .g-cell.hi {
+    z-index: 2;
+    background: rgba(45, 212, 191, 0.34);
+    border: 2px solid #99f6e4;
+    box-shadow: 0 0 16px rgba(45, 212, 191, 0.95), inset 0 0 10px rgba(255, 255, 255, 0.65);
+  }
   .cap {
     position: absolute; border-radius: 50%; background-repeat: no-repeat; filter: brightness(1.16) contrast(1.08);
     border: 2px solid #e6cb8a; box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.62), inset 0 -3px 6px rgba(0, 0, 0, 0.55), 0 4px 9px rgba(0, 0, 0, 0.68);
@@ -163,7 +172,6 @@
     </div>
     <div class="menu-stats">
       <div class="pill gold"><svg class="coin-ico"><use href="#ico-coin"/></svg><span id="menuCoins">190</span></div>
-      <button type="button" class="pill" id="btnToggleUnlock">Kilit: Sıralı</button>
       <button type="button" class="pill" id="btnShowRewards">Ödüller <span id="rwCountPill">0/3</span></button>
     </div>
   </div>
@@ -288,9 +296,7 @@ function renderRewards() {
 
 function renderMenu() {
   document.getElementById('menuCoins').textContent = state.coins;
-  document.getElementById('btnToggleUnlock').textContent = state.freeUnlock ? 'Kilit: Açık' : 'Kilit: Sıralı';
-  renderRewards();
-  const el = document.getElementById('levelsGrid'); el.innerHTML = '';
+   const el = document.getElementById('levelsGrid'); el.innerHTML = '';
   PAINTINGS.forEach((p, idx) => {
     const unlocked = isUnlocked(idx);
     const card = document.createElement('div');
@@ -452,7 +458,6 @@ function endDrag(e) {
   drag = null;
 }
 
-document.getElementById('btnToggleUnlock').addEventListener('click', () => { state.freeUnlock = !state.freeUnlock; saveState(); renderMenu(); });
 document.getElementById('btnMenu').addEventListener('click', () => { document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
 document.getElementById('btnBackMenu').addEventListener('click', () => { document.getElementById('winModal').hidden = true; document.getElementById('game').hidden = true; document.getElementById('menu').hidden = false; renderMenu(); });
 document.getElementById('btnNext').addEventListener('click', () => startLevel((curIdx + 1) % PAINTINGS.length));
