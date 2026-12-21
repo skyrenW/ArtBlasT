@@ -387,37 +387,8 @@ function buildFallbackArtDataUrl(idx) {
   return c.toDataURL('image/png');
 }
 
-function resolveArtUrl(idx, onReady) {
-  if (artUrlCache.has(idx)) {
-    const cached = artUrlCache.get(idx);
-    if (onReady) onReady(cached);
-    return cached;
-  }
-  const fallback = buildFallbackArtDataUrl(idx);
-  artUrlCache.set(idx, fallback);
-
-  const n = idx + 1;
-  const candidates = [
-    `./${n}.jpg`, `./${n}.png`, `./${n}.webp`, `./${n}.jpeg`,
-    `./images/${n}.jpg`, `./images/${n}.png`, `./images/${n}.webp`,
-    `./assets/${n}.jpg`, `./assets/${n}.png`, `./assets/${n}.webp`,
-    `./img/${n}.jpg`, `./img/${n}.png`
-  ];
-
-  let i = 0;
-  function tryNext() {
-    if (i >= candidates.length) return;
-    const candidate = `${candidates[i++]}?${VER}`;
-    const testImg = new Image();
-    testImg.onload = () => {
-      artUrlCache.set(idx, candidate);
-      if (onReady) onReady(candidate);
-    };
-    testImg.onerror = tryNext;
-    testImg.src = candidate;
-  }
-  tryNext();
-  return fallback;
+function artUrlFor(idx) {
+  return `./${idx + 1}.jpeg?${VER}`;
 }
 
 const state = loadState();
