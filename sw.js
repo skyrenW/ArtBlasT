@@ -1,4 +1,4 @@
-const CACHE_NAME = "artblast-v66-maint";
+const CACHE_NAME = "artblast-v66-maint-v2";
 const CORE = [
   "./",
   "./index.html",
@@ -10,9 +10,17 @@ const CORE = [
 
 self.addEventListener("install", (e) => {
   e.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((c) => c.addAll(CORE))
-      .then(() => self.skipWaiting())
+    caches.open(CACHE_NAME).then(async (c) => {
+      for (const url of CORE) {
+        try {
+          const res = await fetch(url, { cache: "no-store" });
+          if (res.ok) {
+            await c.put(url, res);
+          }
+        } catch (_) {}
+      }
+      await self.skipWaiting();
+    })
   );
 });
 
