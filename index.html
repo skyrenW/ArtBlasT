@@ -632,8 +632,19 @@
       default_tokens: 100,
       hint_cost: 15,
       featured_painting: null
-    };
-    let playersCache = [];
+    };   
+let isAdminSession = false;
+
+async function refreshAdminSession() {
+  if (!sb) {
+    isAdminSession = false;
+    return false;
+  }
+  const { data } = await sb.auth.getSession();
+  isAdminSession = Boolean(data?.session?.user?.email === ADMIN_EMAIL);
+  return isAdminSession;
+}
+let playersCache = [];
     let currentPainting = null;
     let trayPieces = [];
     let placedPieces = {};
@@ -1051,7 +1062,7 @@
       }
       const { data } = await sb.auth.getSession();
       const userEmail = data?.session?.user?.email;
-      const logged = Boolean(data?.session && userEmail === ADMIN_EMAIL);
+     const logged = await refreshAdminSession();
       document.getElementById('adminLoginBox').classList.toggle('hidden', logged);
       document.getElementById('adminPanelBox').classList.toggle('hidden', !logged);
       document.getElementById('btnAdminLogout').classList.toggle('hidden', !logged);
@@ -1079,6 +1090,8 @@
       document.getElementById('adminStatus').textContent = 'Giriş başarılı.';
       await loadConfig();
       switchAdminTab('live');
+      isAdminSession = true;
+      applyConfigUI();
     });
 
     document.getElementById('btnAdminLogout').addEventListener('click', async () => {
@@ -1086,6 +1099,8 @@
       document.getElementById('adminPanelBox').classList.add('hidden');
       document.getElementById('btnAdminLogout').classList.add('hidden');
       document.getElementById('adminLoginBox').classList.remove('hidden');
+      isAdminSession = false;
+      applyConfigUI();
     });
 
     async function saveConfigPayload(overrides = {}) {
