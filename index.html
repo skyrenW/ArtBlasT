@@ -247,7 +247,7 @@
 
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(7, 5, 15, 0.78);
-      display: grid; place-items: center; z-index: 120; padding: 16px;
+      display: grid; place-items: center; z-index: 260; padding: 16px;
     }
     .modal {
       width: 100%; max-width: 680px; max-height: 86vh; overflow: auto;
@@ -655,6 +655,13 @@
       return Boolean(state.adminSession?.authenticated);
     }
 
+    function applyMaintenanceGuard() {
+      const maintEl = document.getElementById("maintenanceScreen");
+      const isMaint = Boolean(state.config.maintenance);
+      const bypass = isAdminAuthenticated();
+      maintEl.classList.toggle("hidden", !(isMaint && !bypass));
+    }
+
     function applyBoardDims(cols, rows, ratio) {
       const wrap = document.getElementById("boardWrap");
       const grid = document.getElementById("boardGrid");
@@ -1038,9 +1045,7 @@
     }
 
     function renderAll() {
-      const maintEl = document.getElementById("maintenanceScreen");
-      const showMaint = Boolean(state.config.maintenance) && !isAdminAuthenticated();
-      maintEl.classList.toggle("hidden", !showMaint);
+      applyMaintenanceGuard();
 
       const ann = document.getElementById("announcementBar");
       if (state.config.announcement) {
@@ -1224,9 +1229,8 @@
     if (!state.tray.length) refillTray();
     renderAll();
 
-    // İmza: Kaan Oral (@skyren_w) | Admin: kaanorl_ | ArtBlasT v66
+    // İmza: (@skyren_w) | Admin: kaanorl_ | ArtBlasT v66
     window.ARTBLAST_SIGNATURE = Object.freeze({
-      author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
       version: "v66-caps"
