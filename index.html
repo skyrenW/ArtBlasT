@@ -17,7 +17,6 @@
       --line: rgba(168, 85, 247, 0.28);
       --accent: #a855f7;
       --accent-2: #c084fc;
-      --danger: #f43f5e;
       --gold: #facc15;
     }
 
@@ -135,25 +134,12 @@
     }
     .cell {
       border: 1px solid rgba(216, 180, 254, 0.15); display: grid; place-items: center; padding: 1.5px;
-      position: relative; background: rgba(7, 5, 15, 0.36); transition: box-shadow 0.12s ease, background 0.12s ease;
+      position: relative; background: rgba(7, 5, 15, 0.36); transition: box-shadow 0.14s ease, background 0.14s ease;
     }
     .cell.home-hint {
-      background: rgba(250, 204, 21, 0.24);
-      box-shadow: inset 0 0 0 2px var(--gold), 0 0 16px rgba(250, 204, 21, 0.9);
+      background: rgba(250, 204, 21, 0.28);
+      box-shadow: inset 0 0 0 2px var(--gold), 0 0 18px rgba(250, 204, 21, 0.95);
       z-index: 3;
-    }
-    .cell.ghost-bad {
-      background: rgba(244, 63, 94, 0.22);
-      box-shadow: inset 0 0 0 1.5px var(--danger);
-    }
-    .cell.reject-flash {
-      animation: rejectShake 0.25s ease;
-      box-shadow: inset 0 0 0 2px var(--danger);
-    }
-    @keyframes rejectShake {
-      0%, 100% { transform: translateX(0); }
-      35% { transform: translateX(-3px); }
-      70% { transform: translateX(3px); }
     }
 
     .art-piece {
@@ -238,7 +224,7 @@
     <div class="brand">
       <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · Tek Tablo Parçaları</span>
+      <span class="brand-badge">✦ v65 · Yakınlık Işığı</span>
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">◈ Oyuncu</span>
@@ -254,7 +240,7 @@
   <main class="container">
     <section class="start-card" id="startScreen">
       <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Seçtiğin tablonun parçalarını kendi yerine oturt; sadece doğru yerde altın ışık yanar ve oturur.</p>
+      <p>Parçayı kendi yerine yaklaştırınca altın ışık yanar; yanlış yerde ışık yanmaz ve parça oturmaz.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -304,8 +290,8 @@
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Doğru yer: <strong>altın ışık yanar ve parça oturur</strong></div>
-            <div>✦ Yanlış yer: <strong>ışık yanmaz, parça oturmaz</strong></div>
+            <div>✦ Doğru yere yaklaşınca: <strong>altın ışık yanar</strong></div>
+            <div>✦ Yanlış yer: <strong>ışık yanmaz, oturmaz</strong></div>
             <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
             <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
@@ -466,7 +452,7 @@
       [[0, 0], [1, 0], [2, 0]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_single_art_state";
+    const STORAGE_KEY = "artblast_v65_proximity_gold_state";
     const ADMIN_HANDLE = "kaanorl_";
     const ADMIN_PASS = "kaanorl_2026";
 
@@ -595,6 +581,12 @@
       });
     }
 
+    function isNearHome(block, r0, c0) {
+      if (!block) return false;
+      const dist = Math.max(Math.abs(block.homeR - r0), Math.abs(block.homeC - c0));
+      return dist <= 1;
+    }
+
     function hasAnyValidMove() {
       const activeBlocks = state.tray.filter(Boolean);
       if (!activeBlocks.length) return true;
@@ -602,37 +594,18 @@
     }
 
     function clearGhost() {
-      document.querySelectorAll(".cell.ghost-bad, .cell.home-hint").forEach(el => {
-        el.classList.remove("ghost-bad", "home-hint");
-      });
+      document.querySelectorAll(".cell.home-hint").forEach(el => el.classList.remove("home-hint"));
     }
 
     function showGhost(block, r0, c0) {
       clearGhost();
       if (!block || r0 === null || c0 === null) return;
+      if (!isNearHome(block, r0, c0)) return;
       const cols = state.gridCols, rows = state.gridRows;
-      const exact = canPlaceExactHome(block, r0, c0);
-
-      block.cells.forEach(({ dr, dc }) => {
-        const r = r0 + dr, c = c0 + dc;
+      block.cells.forEach(({ r, c }) => {
         if (r >= 0 && c >= 0 && r < rows && c < cols) {
           const el = document.querySelector(`.cell[data-idx="${r * cols + c}"]`);
-          if (el) el.classList.add(exact ? "home-hint" : "ghost-bad");
-        }
-      });
-    }
-
-    function flashReject(block, r0, c0) {
-      const cols = state.gridCols, rows = state.gridRows;
-      block.cells.forEach(({ dr, dc }) => {
-        const r = r0 + dr, c = c0 + dc;
-        if (r >= 0 && c >= 0 && r < rows && c < cols) {
-          const el = document.querySelector(`.cell[data-idx="${r * cols + c}"]`);
-          if (!el) return;
-          el.classList.remove("reject-flash");
-          void el.offsetWidth;
-          el.classList.add("reject-flash");
-          setTimeout(() => el.classList.remove("reject-flash"), 280);
+          if (el) el.classList.add("home-hint");
         }
       });
     }
@@ -642,7 +615,6 @@
       if (!block) return false;
 
       if (!canPlaceExactHome(block, r0, c0)) {
-        flashReject(block, r0, c0);
         return false;
       }
 
@@ -1054,7 +1026,7 @@
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      version: "v65-single-art"
+      version: "v65-proximity-gold"
     });
   </script>
 </body>
