@@ -264,12 +264,20 @@
     .log-row { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
 
     #maintenanceScreen {
-      position: fixed; inset: 0; z-index: 200; background: #07050f;
-      display: grid; place-items: center; padding: 20px; text-align: center;
-    }
-    .maint-card {
-      max-width: 460px; padding: 28px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
-    }
+  position: fixed;
+  inset: 0;
+  z-index: 200;
+  background: #07050f;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  text-align: center;
+}
+
+#maintenanceScreen.hidden,
+#maintenanceScreen[hidden] {
+  display: none;
+}
   </style>
 </head>
 <body>
