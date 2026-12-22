@@ -1242,6 +1242,93 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-  </script>
+  <script>
+(() => {
+  const POLL_MS = 30000;
+  let timer = null;
+  let reloading = false;
+
+  function forceUnlockMaintenance() {
+    if (reloading) return;
+    reloading = true;
+
+    try {
+      if (typeof state === "object" && state && state.config) {
+        state.config.maintenance = false;
+      }
+      if (typeof saveState === "function") saveState();
+    } catch (_) {}
+
+    try {
+      for (let i = 0; i < localStorage.length; i++) {
+        const k = localStorage.key(i);
+        if (!k || !/artblast|maint|config/i.test(k)) continue;
+        try {
+          const val = JSON.parse(localStorage.getItem(k));
+          if (val && typeof val === "object") {
+            if (val.config && "maintenance" in val.config) val.config.maintenance = false;
+            if ("maintenance" in val) val.maintenance = false;
+            localStorage.setItem(k, JSON.stringify(val));
+          }
+        } catch (_) {}
+      }
+    } catch (_) {}
+
+    const el = document.getElementById("maintenanceScreen");
+    if (el) el.classList.add("hidden");
+
+    const finishReload = () => location.replace(location.pathname + location.search);
+
+    if ("caches" in window) {
+      caches.keys()
+        .then((keys) => Promise.all(keys.map((k) => caches.delete(k))))
+        .catch(() => {})
+        .finally(finishReload);
+    } else {
+      finishReload();
+    }
+  }
+
+  async function checkConfig(forceReloadIfOff = false) {
+    try {
+      const res = await fetch(`./config.json?t=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return;
+      const cfg = await res.json();
+      if (cfg && cfg.maintenance === false) {
+        const maintVisible = (() => {
+          const el = document.getElementById("maintenanceScreen");
+          return (el && !el.classList.contains("hidden")) || forceReloadIfOff;
+        })();
+        if (maintVisible) forceUnlockMaintenance();
+      }
+    } catch (_) {}
+  }
+
+  const reloadBtn = document.getElementById("btnMaintReload");
+  if (reloadBtn) {
+    reloadBtn.addEventListener("click", async () => {
+      reloadBtn.disabled = true;
+      if ("serviceWorker" in navigator) {
+        const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
+        await Promise.all(regs.map((r) => r.update().catch(() => {})));
+      }
+      await checkConfig(true);
+      forceUnlockMaintenance();
+    });
+  }
+
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden) checkConfig(false);
+  });
+
+  window.addEventListener("load", () => {
+    checkConfig(false);
+    clearInterval(timer);
+    timer = setInterval(() => {
+      if (!document.hidden) checkConfig(false);
+    }, POLL_MS);
+  });
+})();
+</script>
 </body>
 </html>
