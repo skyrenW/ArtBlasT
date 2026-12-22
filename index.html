@@ -70,6 +70,36 @@
       border-color: rgba(192, 132, 252, 0.5); color: #f3e8ff;
     }
 
+    /* Block Blast tarzı 4'lü aksiyon butonları */
+    .bb-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .bb-btn {
+      position: relative;
+      width: 58px; height: 48px;
+      border-radius: 14px;
+      border: 1.5px solid rgba(192, 132, 252, 0.32);
+      background: #141225;
+      display: grid; place-items: center;
+      cursor: pointer;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+    }
+    .bb-btn:hover { transform: translateY(-1px); border-color: rgba(245, 242, 255, 0.65); }
+    .bb-btn svg { width: 22px; height: 22px; }
+    .bb-btn.undo { color: #e2e8f0; border-color: rgba(148, 163, 184, 0.35); background: #161829; }
+    .bb-btn.refill { color: #fb7185; border-color: rgba(251, 113, 133, 0.45); background: #26121c; }
+    .bb-btn.hint { color: #facc15; border-color: rgba(250, 204, 21, 0.48); background: #261e0c; }
+    .bb-btn.clear { color: #c084fc; border-color: rgba(192, 132, 252, 0.48); background: #1c1333; }
+    .bb-badge {
+      position: absolute; top: -8px; right: -6px;
+      min-width: 22px; height: 22px; padding: 0 5px;
+      border-radius: 999px;
+      background: #0b0814;
+      border: 1.5px solid rgba(250, 204, 21, 0.65);
+      color: #fde047;
+      font-size: 11px; font-weight: 800;
+      display: grid; place-items: center;
+      line-height: 1;
+    }
+
     .announcement {
       margin: 14px 20px 0; padding: 10px 14px; border-radius: 12px;
       background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(192, 132, 252, 0.45); font-size: 14px;
@@ -224,7 +254,7 @@
     <div class="brand">
       <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · Yakınlık Işığı</span>
+      <span class="brand-badge">✦ v65 · Snap &amp; BB</span>
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">◈ Oyuncu</span>
@@ -240,7 +270,7 @@
   <main class="container">
     <section class="start-card" id="startScreen">
       <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Parçayı kendi yerine yaklaştırınca altın ışık yanar; yanlış yerde ışık yanmaz ve parça oturmaz.</p>
+      <p>Parçayı kendi yerine yaklaştırınca altın ışık yanar ve oturur; yanlış yerde ışık yanmaz ve oturmaz.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -262,11 +292,32 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
             <div>
               <strong id="activeLevelTitle">Yıldızlı Gece</strong>
-              <div class="level-meta" id="activeLevelMeta">Van Gogh · 1889 · Hedef: 250 puan</div>
+              <div class="level-meta" id="activeLevelMeta">Vincent van Gogh · 1889 · Hedef: 250 puan</div>
             </div>
-            <div style="display:flex; gap:8px;">
-              <button class="btn" id="btnRefill">↻ Yeni Blok (10)</button>
-              <button class="btn" id="btnClearBoard">⌫ Temizle</button>
+            <div class="bb-actions">
+              <button class="bb-btn undo" id="btnUndo" title="Geri Al">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
+                </svg>
+              </button>
+              <button class="bb-btn refill" id="btnRefill" title="Yeni Blok (10 Jeton)">
+                <span class="bb-badge" id="refillBadge">10</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><path d="M16 16h5v5"/>
+                </svg>
+              </button>
+              <button class="bb-btn hint" id="btnHint" title="Doğru Yeri Göster">
+                <span class="bb-badge" id="hintBadge">3</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.1 14.3A5 5 0 1 0 8.9 14.3c.7.7 1.1 1.7 1.1 2.7h4c0-1 .4-2 1.1-2.7z"/>
+                </svg>
+              </button>
+              <button class="bb-btn clear" id="btnClearBoard" title="Tahtayı Temizle">
+                <span class="bb-badge" id="clearBadge">0</span>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -290,7 +341,7 @@
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Doğru yere yaklaşınca: <strong>altın ışık yanar</strong></div>
+            <div>✦ Doğru yere yaklaşınca: <strong>altın ışık yanar ve oturur</strong></div>
             <div>✦ Yanlış yer: <strong>ışık yanmaz, oturmaz</strong></div>
             <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
             <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
@@ -372,22 +423,22 @@
     );
 
     const LEVEL_META = [
-      { id: 1, title: "Yıldızlı Gece", category: "Van Gogh · 1889", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
-      { id: 2, title: "İnci Küpeli Kız", category: "Vermeer · 1665", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
-      { id: 3, title: "Mona Lisa", category: "Da Vinci · 1503", color: "#a855f7", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
-      { id: 4, title: "Atina Okulu", category: "Raphael · 1511", color: "#9333ea", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
-      { id: 5, title: "Kırmızı Cübbeli Figür", category: "Klasik Sanat · Eser #5", color: "#ef4444", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
-      { id: 6, title: "Kanagawa'nın Büyük Dalgası", category: "Hokusai · 1831", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
-      { id: 7, title: "İnsanın Oğlu", category: "Magritte · 1964", color: "#64748b", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
-      { id: 8, title: "Belleğin Azmi", category: "Dalí · 1931", color: "#d97706", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
-      { id: 9, title: "Frida Portresi", category: "Modern Sanat · Eser #9", color: "#111827", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
-      { id: 10, title: "Ayçiçekleri", category: "Van Gogh · 1888", color: "#eab308", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
-      { id: 11, title: "Melankoli / Kucaklaşma", category: "Mavi Dönem · Eser #11", color: "#0284c7", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
-      { id: 12, title: "Kırmızı, Sarı ve Mavi Kompozisyon", category: "Mondrian · 1930", color: "#dc2626", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
-      { id: 13, title: "Gece Devriyesi", category: "Rembrandt · 1642", color: "#78350f", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
-      { id: 14, title: "Çığlık", category: "Munch · 1893", color: "#f97316", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
-      { id: 15, title: "Doğum Günü", category: "Chagall · 1915", color: "#ec4899", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
-      { id: 16, title: "TÜBİTAK Karma Koleksiyon", category: "Final · Geri Dönüşüm", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
+      { id: 1, title: "Yıldızlı Gece", category: "Vincent van Gogh · 1889", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
+      { id: 2, title: "İnci Küpeli Kız", category: "Johannes Vermeer · 1665", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
+      { id: 3, title: "Mona Lisa", category: "Leonardo da Vinci · 1503", color: "#a855f7", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
+      { id: 4, title: "Atina Okulu", category: "Raffaello Sanzio · 1511", color: "#9333ea", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
+      { id: 5, title: "Doğumun Venüsü", category: "Sandro Botticelli · 1485", color: "#ef4444", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
+      { id: 6, title: "Kanagawa Açıklarında Büyük Dalga", category: "Katsushika Hokusai · 1831", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
+      { id: 7, title: "İnsanın Oğlu", category: "René Magritte · 1964", color: "#64748b", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
+      { id: 8, title: "Belleğin Azmi", category: "Salvador Dalí · 1931", color: "#d97706", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
+      { id: 9, title: "İki Frida", category: "Frida Kahlo · 1939", color: "#111827", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
+      { id: 10, title: "Ayçiçekleri", category: "Vincent van Gogh · 1888", color: "#eab308", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
+      { id: 11, title: "Guernica", category: "Pablo Picasso · 1937", color: "#0284c7", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
+      { id: 12, title: "Kırmızı, Sarı ve Mavi Kompozisyon", category: "Piet Mondrian · 1930", color: "#dc2626", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
+      { id: 13, title: "Gece Devriyesi", category: "Rembrandt van Rijn · 1642", color: "#78350f", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
+      { id: 14, title: "Çığlık", category: "Edvard Munch · 1893", color: "#f97316", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
+      { id: 15, title: "Doğum Günü", category: "Marc Chagall · 1915", color: "#ec4899", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
+      { id: 16, title: "Sürdürülebilirlik Koleksiyonu", category: "TÜBİTAK · Final", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
     ];
 
     const CAP_LEVELS = LEVEL_META.map(lvl => ({
@@ -452,7 +503,7 @@
       [[0, 0], [1, 0], [2, 0]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_proximity_gold_state";
+    const STORAGE_KEY = "artblast_v65_snap_bb_state";
     const ADMIN_HANDLE = "kaanorl_";
     const ADMIN_PASS = "kaanorl_2026";
 
@@ -461,6 +512,7 @@
       nick: "Oyuncu",
       score: 0,
       tokens: 100,
+      hintsLeft: 3,
       unlockedLevel: 1,
       completed: [],
       activeLevelId: 1,
@@ -470,6 +522,7 @@
       tray: [],
       selectedTrayIdx: null,
       statusMode: null,
+      undoStack: [],
       config: { announcement: "", maintenance: false },
       adminSession: { authenticated: false },
       logs: []
@@ -487,10 +540,12 @@
         Object.assign(state, raw, {
           gridCols: cols,
           gridRows: rows,
+          hintsLeft: Number.isInteger(raw.hintsLeft) ? raw.hintsLeft : 3,
           config: Object.assign({}, state.config, raw.config || {}),
           adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
           board: Array.isArray(raw.board) && raw.board.length === expectedLen ? raw.board : Array(expectedLen).fill(null),
           tray: Array.isArray(raw.tray) ? raw.tray : [],
+          undoStack: Array.isArray(raw.undoStack) ? raw.undoStack : [],
           logs: Array.isArray(raw.logs) ? raw.logs : []
         });
       } catch (_) {}
@@ -562,18 +617,15 @@
       state.gridCols = cols;
       state.gridRows = rows;
       state.board = Array(cols * rows).fill(null);
+      state.undoStack = [];
       refillTray();
       state.screen = "game";
       saveState();
       renderAll();
     }
 
-    function isExactHome(block, r0, c0) {
-      return block.homeR === r0 && block.homeC === c0;
-    }
-
-    function canPlaceExactHome(block, r0, c0) {
-      if (!block || !isExactHome(block, r0, c0)) return false;
+    function canPlaceAt(block, r0, c0) {
+      if (!block) return false;
       const cols = state.gridCols, rows = state.gridRows;
       return block.cells.every(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
@@ -581,28 +633,31 @@
       });
     }
 
-    function isNearHome(block, r0, c0) {
-      if (!block) return false;
+    function resolveSnapTarget(block, r0, c0) {
+      if (!block || r0 === null || c0 === null) return null;
       const dist = Math.max(Math.abs(block.homeR - r0), Math.abs(block.homeC - c0));
-      return dist <= 1;
+      if (dist <= 1 && canPlaceAt(block, block.homeR, block.homeC)) {
+        return { r: block.homeR, c: block.homeC };
+      }
+      return null;
     }
 
     function hasAnyValidMove() {
       const activeBlocks = state.tray.filter(Boolean);
       if (!activeBlocks.length) return true;
-      return activeBlocks.some(block => canPlaceExactHome(block, block.homeR, block.homeC));
+      return activeBlocks.some(block => canPlaceAt(block, block.homeR, block.homeC));
     }
 
     function clearGhost() {
       document.querySelectorAll(".cell.home-hint").forEach(el => el.classList.remove("home-hint"));
     }
 
-    function showGhost(block, r0, c0) {
+    function showGhostForBlock(block, target) {
       clearGhost();
-      if (!block || r0 === null || c0 === null) return;
-      if (!isNearHome(block, r0, c0)) return;
+      if (!block || !target) return;
       const cols = state.gridCols, rows = state.gridRows;
-      block.cells.forEach(({ r, c }) => {
+      block.cells.forEach(({ dr, dc }) => {
+        const r = target.r + dr, c = target.c + dc;
         if (r >= 0 && c >= 0 && r < rows && c < cols) {
           const el = document.querySelector(`.cell[data-idx="${r * cols + c}"]`);
           if (el) el.classList.add("home-hint");
@@ -610,17 +665,27 @@
       });
     }
 
-    function placeBlock(trayIdx, r0, c0) {
+    function pushUndoSnapshot() {
+      state.undoStack.push({
+        board: state.board.slice(),
+        tray: JSON.parse(JSON.stringify(state.tray)),
+        score: state.score,
+        tokens: state.tokens,
+        statusMode: state.statusMode
+      });
+      state.undoStack = state.undoStack.slice(-15);
+    }
+
+    function placeBlockAtHome(trayIdx, r0, c0) {
       const block = state.tray[trayIdx];
       if (!block) return false;
+      const snap = resolveSnapTarget(block, r0, c0);
+      if (!snap) return false;
 
-      if (!canPlaceExactHome(block, r0, c0)) {
-        return false;
-      }
-
+      pushUndoSnapshot();
       const cols = state.gridCols, rows = state.gridRows;
       block.cells.forEach(({ dr, dc, r, c }) => {
-        state.board[(r0 + dr) * cols + (c0 + dc)] = {
+        state.board[(snap.r + dr) * cols + (snap.c + dc)] = {
           levelId: state.activeLevelId,
           r,
           c,
@@ -702,23 +767,27 @@
       preview.style.top = `${e.clientY}px`;
       dragLayer.appendChild(preview);
 
-      dragState = { trayIdx, block, preview };
+      dragState = { trayIdx, block, preview, moved: false };
       renderTrayOnly();
     }
 
     document.addEventListener("pointermove", (e) => {
       if (!dragState) return;
+      dragState.moved = true;
       dragState.preview.style.left = `${e.clientX}px`;
       dragState.preview.style.top = `${e.clientY}px`;
       const hit = hitTestBoardCell(e.clientX, e.clientY);
-      if (hit) showGhost(dragState.block, hit.r, hit.c);
-      else clearGhost();
+      const snap = hit ? resolveSnapTarget(dragState.block, hit.r, hit.c) : null;
+      showGhostForBlock(dragState.block, snap);
     });
 
     function endDrag(e) {
       if (!dragState) return;
       const hit = hitTestBoardCell(e.clientX, e.clientY);
-      if (hit) placeBlock(dragState.trayIdx, hit.r, hit.c);
+      if (hit) {
+        const snap = resolveSnapTarget(dragState.block, hit.r, hit.c);
+        if (snap) placeBlockAtHome(dragState.trayIdx, snap.r, snap.c);
+      }
       clearGhost();
       document.getElementById("dragLayer").innerHTML = "";
       dragState = null;
@@ -813,7 +882,7 @@
           if (state.selectedTrayIdx === null) return;
           const r = Math.floor(idx / cols);
           const c = idx % cols;
-          placeBlock(state.selectedTrayIdx, r, c);
+          placeBlockAtHome(state.selectedTrayIdx, r, c);
         });
         grid.appendChild(cell);
       });
@@ -837,6 +906,13 @@
         }
         tray.appendChild(slot);
       });
+    }
+
+    function updateActionBadges() {
+      const placedCount = state.board.filter(Boolean).length;
+      document.getElementById("refillBadge").textContent = "10";
+      document.getElementById("hintBadge").textContent = String(state.hintsLeft);
+      document.getElementById("clearBadge").textContent = String(placedCount);
     }
 
     function renderStatusBanner() {
@@ -910,6 +986,7 @@
         document.getElementById("badgesList").innerHTML = state.completed.length
           ? `<strong>★ Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
           : `<span class="level-meta">Henüz rozet kazanılmadı.</span>`;
+        updateActionBadges();
         renderBoardOnly();
         renderTrayOnly();
         renderStatusBanner();
@@ -928,14 +1005,45 @@
       else state.screen = state.screen === "game" ? "select" : "game";
       renderAll();
     });
+
+    document.getElementById("btnUndo").addEventListener("click", () => {
+      const snap = state.undoStack.pop();
+      if (!snap) return;
+      state.board = snap.board;
+      state.tray = snap.tray;
+      state.score = snap.score;
+      state.tokens = snap.tokens;
+      state.statusMode = snap.statusMode;
+      state.selectedTrayIdx = null;
+      saveState();
+      renderAll();
+    });
+
     document.getElementById("btnRefill").addEventListener("click", () => {
       if (state.tokens < 10) return alert("Yeterli jeton yok.");
+      pushUndoSnapshot();
       state.tokens -= 10;
       refillTray();
       saveState();
       renderAll();
     });
+
+    document.getElementById("btnHint").addEventListener("click", () => {
+      if (state.hintsLeft <= 0) return;
+      const idx = state.selectedTrayIdx !== null && state.tray[state.selectedTrayIdx]
+        ? state.selectedTrayIdx
+        : state.tray.findIndex(Boolean);
+      if (idx < 0) return;
+      const block = state.tray[idx];
+      state.selectedTrayIdx = idx;
+      state.hintsLeft -= 1;
+      showGhostForBlock(block, { r: block.homeR, c: block.homeC });
+      saveState();
+      updateActionBadges();
+    });
+
     document.getElementById("btnClearBoard").addEventListener("click", () => {
+      pushUndoSnapshot();
       state.board = Array(state.gridCols * state.gridRows).fill(null);
       state.statusMode = null;
       saveState();
@@ -1008,8 +1116,10 @@
       if (!isAdminAuthenticated()) return;
       state.score = 0;
       state.tokens = 100;
+      state.hintsLeft = 3;
       state.unlockedLevel = 1;
       state.completed = [];
+      state.undoStack = [];
       state.board = Array(state.gridCols * state.gridRows).fill(null);
       refillTray();
       addLog("İlerleme sıfırlandı.");
@@ -1026,7 +1136,7 @@
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      version: "v65-proximity-gold"
+      version: "v65-snap-bb"
     });
   </script>
 </body>
