@@ -173,7 +173,6 @@
       z-index: 3;
     }
 
-    /* Gerçek Geri Dönüşüm Şişe Kapağı Formu */
     .cap-piece {
       position: relative;
       width: 94%; height: 94%;
@@ -1232,11 +1231,12 @@
       adminNick: "kaanorl_",
       version: "v66-caps"
     });
+
     if ("serviceWorker" in navigator) {
-  window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
-  });
-}
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
   </script>
 </body>
 </html>
