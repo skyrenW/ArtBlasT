@@ -1,25 +1,41 @@
 const CACHE_NAME = 'artblast-v66';
-const CORE = ['./', './index.html', './manifest.webmanifest'];
+const CORE = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  ...Array.from({ length: 16 }, (_, i) => `./${i + 1}.jpeg`)
+];
 
-self.addEventListener('install', e => {
-  e.waitUntil(caches.open(CACHE_NAME).then(c => c.addAll(CORE)));
-  self.skipWaiting();
-});
-
-self.addEventListener('activate', e => {
+self.addEventListener('install', (e) => {
   e.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(keys.filter(k => k !== CACHE_NAME).map(k => caches.delete(k)))
-    )
+    caches.open(CACHE_NAME)
+      .then((c) => c.addAll(CORE))
+      .then(() => self.skipWaiting())
   );
-  self.clients.claim();
 });
 
-self.addEventListener('fetch', e => {
+self.addEventListener('activate', (e) => {
+  e.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(
+        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+      ))
+      .then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (e) => {
   const req = e.request;
+  if (req.method !== 'GET') return;
+
   if (req.mode === 'navigate') {
-    e.respondWith(fetch(req).catch(() => caches.match('./index.html')));
+    e.respondWith(
+      fetch(req).catch(() => caches.match('./index.html'))
+    );
     return;
   }
-  e.respondWith(caches.match(req).then(hit => hit || fetch(req)));
+
+  e.respondWith(
+    caches.match(req).then((hit) => hit || fetch(req))
+  );
 });
