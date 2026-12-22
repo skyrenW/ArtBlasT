@@ -1241,6 +1241,24 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
+  async function syncRemoteConfig() {
+  try {
+    const res = await fetch(`./config.json?ts=${Date.now()}`, { cache: "no-store" });
+    if (!res.ok) return;
+    const remote = await res.json();
+    if (typeof remote.maintenance === "boolean") {
+      state.config.maintenance = remote.maintenance;
+    }
+    if (typeof remote.announcement === "string") {
+      state.config.announcement = remote.announcement;
+    }
+    saveState();
+    renderAll();
+  } catch (_) {}
+}
+
+syncRemoteConfig();
+    
   </script>
 </body>
 </html>
