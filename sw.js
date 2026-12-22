@@ -1,4 +1,4 @@
-const CACHE_NAME = "artblast-v66-maint-v2";
+const CACHE_NAME = "artblast-v66-maint-v3";
 const CORE = [
   "./",
   "./index.html",
