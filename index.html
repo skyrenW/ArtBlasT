@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArtBlasT v65 — Geri Dönüşüm Bulmacası (12×12)</title>
+  <title>ArtBlasT v65 — Geri Dönüşüm Bulmacası</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -122,7 +122,7 @@
       background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
     }
     .board-wrap {
-      position: relative; width: 100%; max-width: 600px; margin: 0 auto;
+      position: relative; width: 100%; max-width: 640px; margin: 0 auto;
       background: #0d081d; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
     }
     .board-underlay {
@@ -131,7 +131,7 @@
     }
     .board-grid {
       position: relative; z-index: 2; width: 100%; height: 100%;
-      display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr);
+      display: grid;
     }
     .cell {
       border: 1px solid rgba(216, 180, 254, 0.15); display: grid; place-items: center; padding: 1.5px;
@@ -143,7 +143,7 @@
       z-index: 3;
     }
     .cell.ghost-bad {
-      background: rgba(244, 63, 94, 0.26);
+      background: rgba(244, 63, 94, 0.22);
       box-shadow: inset 0 0 0 1.5px var(--danger);
     }
     .cell.reject-flash {
@@ -159,7 +159,6 @@
     .art-piece {
       width: 100%; height: 100%; border-radius: 4px;
       background-repeat: no-repeat;
-      background-size: 1200% 1200%;
       border: 1px solid rgba(245, 242, 255, 0.55);
       box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
     }
@@ -186,7 +185,7 @@
     .shape-cell { width: 20px; height: 20px; border-radius: 4px; }
 
     #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
-    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.75)); }
+    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.65)); }
     .drag-preview .shape-cell { width: 38px; height: 38px; }
 
     .value-box {
@@ -240,7 +239,7 @@
     <div class="brand">
       <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · 12×12</span>
+      <span class="brand-badge">✦ v65 · Dinamik Grid</span>
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">◈ Oyuncu</span>
@@ -255,8 +254,8 @@
 
   <main class="container">
     <section class="start-card" id="startScreen">
-      <h1>✦ Geri Dönüşüm Bulmacası (12×12)</h1>
-      <p>16 tablodan rastgele gelen parçaları kendi koordinatına oturt; doğru yerde altın ışık yanar, yanlış yerde oturmaz.</p>
+      <h1>✦ Geri Dönüşüm Bulmacası</h1>
+      <p>Her tablonun boyutuna göre ayarlanan ızgarada parçaları kendi yerine oturt; sadece doğru yerde ışık yanar.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -307,7 +306,7 @@
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
             <div>✦ Doğru yer: <strong>altın ışık yanar ve parça oturur</strong></div>
-            <div>✦ Yanlış yer: <strong>oturmaz, tepside kalır</strong></div>
+            <div>✦ Yanlış yer: <strong>ışık yanmaz, parça oturmaz</strong></div>
             <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
             <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
@@ -383,9 +382,6 @@
   </div>
 
   <script>
-    const GRID_SIZE = 12;
-    const CELL_COUNT = GRID_SIZE * GRID_SIZE;
-
     const FALLBACK_ART = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#090616"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/></svg>`
     );
@@ -414,6 +410,21 @@
       sources: [`./${lvl.id}.jpeg`, `./${lvl.id}.jpg`, FALLBACK_ART]
     }));
 
+    function computeGridDims(ratio) {
+      const clamped = Math.max(0.65, Math.min(1.65, ratio || 1));
+      if (clamped >= 1.15) {
+        const cols = 14;
+        const rows = Math.max(9, Math.min(14, Math.round(cols / clamped)));
+        return { cols, rows };
+      }
+      if (clamped <= 0.85) {
+        const rows = 14;
+        const cols = Math.max(9, Math.min(14, Math.round(rows * clamped)));
+        return { cols, rows };
+      }
+      return { cols: 12, rows: 12 };
+    }
+
     const RESOLVED_ART = {};
     function bindArtFallback(imgEl, levelId, onReady) {
       const lvl = CAP_LEVELS.find(x => x.id === levelId) || CAP_LEVELS[0];
@@ -421,8 +432,11 @@
       let idx = 0;
       imgEl.src = list[0];
       imgEl.onload = () => {
-        const ratio = (imgEl.naturalWidth || 4) / (imgEl.naturalHeight || 3);
-        RESOLVED_ART[levelId] = { src: imgEl.currentSrc || imgEl.src, ratio };
+        const w = imgEl.naturalWidth || 4;
+        const h = imgEl.naturalHeight || 3;
+        const ratio = w / h;
+        const dims = computeGridDims(ratio);
+        RESOLVED_ART[levelId] = { src: imgEl.currentSrc || imgEl.src, ratio, w, h, ...dims };
         if (onReady) onReady(RESOLVED_ART[levelId]);
       };
       imgEl.onerror = () => {
@@ -432,21 +446,14 @@
         } else {
           imgEl.onerror = null;
           imgEl.src = FALLBACK_ART;
-          RESOLVED_ART[levelId] = { src: FALLBACK_ART, ratio: 1.6 };
+          RESOLVED_ART[levelId] = { src: FALLBACK_ART, ratio: 1.6, w: 640, h: 400, cols: 14, rows: 9 };
           if (onReady) onReady(RESOLVED_ART[levelId]);
         }
       };
     }
 
-    function getArtSrc(levelId) {
-      return RESOLVED_ART[levelId]?.src || `./${levelId}.jpeg`;
-    }
-
-    function applyBoardAspect(levelId) {
-      const wrap = document.getElementById("boardWrap");
-      const ratio = RESOLVED_ART[levelId]?.ratio || 1;
-      const clamped = Math.max(0.75, Math.min(1.35, ratio));
-      wrap.style.aspectRatio = String(clamped);
+    function getArtMeta(levelId) {
+      return RESOLVED_ART[levelId] || { src: `./${levelId}.jpeg`, ratio: 1.2, cols: 12, rows: 12 };
     }
 
     const BLOCK_SHAPES = [
@@ -460,7 +467,7 @@
       [[0, 0], [1, 0], [2, 0]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_12x12_state";
+    const STORAGE_KEY = "artblast_v65_dyn_state";
     const ADMIN_HANDLE = "kaanorl_";
     const ADMIN_PASS = "kaanorl_2026";
 
@@ -472,8 +479,9 @@
       unlockedLevel: 1,
       completed: [],
       activeLevelId: 1,
-      gridSize: GRID_SIZE,
-      board: Array(CELL_COUNT).fill(null),
+      gridCols: 12,
+      gridRows: 12,
+      board: Array(144).fill(null),
       tray: [],
       selectedTrayIdx: null,
       statusMode: null,
@@ -488,11 +496,15 @@
       try {
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (!raw) return;
+        const cols = Number.isInteger(raw.gridCols) ? raw.gridCols : 12;
+        const rows = Number.isInteger(raw.gridRows) ? raw.gridRows : 12;
+        const expectedLen = cols * rows;
         Object.assign(state, raw, {
-          gridSize: GRID_SIZE,
+          gridCols: cols,
+          gridRows: rows,
           config: Object.assign({}, state.config, raw.config || {}),
           adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
-          board: Array.isArray(raw.board) && raw.board.length === CELL_COUNT ? raw.board : Array(CELL_COUNT).fill(null),
+          board: Array.isArray(raw.board) && raw.board.length === expectedLen ? raw.board : Array(expectedLen).fill(null),
           tray: Array.isArray(raw.tray) ? raw.tray : [],
           logs: Array.isArray(raw.logs) ? raw.logs : []
         });
@@ -508,14 +520,29 @@
       return Boolean(state.adminSession?.authenticated);
     }
 
+    function applyBoardDims(cols, rows, ratio) {
+      const wrap = document.getElementById("boardWrap");
+      const grid = document.getElementById("boardGrid");
+      const clamped = Math.max(0.65, Math.min(1.65, ratio || (cols / rows)));
+      wrap.style.aspectRatio = String(clamped);
+      grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
+      grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
+      if (state.gridCols !== cols || state.gridRows !== rows) {
+        state.gridCols = cols;
+        state.gridRows = rows;
+        state.board = Array(cols * rows).fill(null);
+      }
+    }
+
     function createPuzzlePiece() {
-      const n = state.gridSize;
+      const cols = state.gridCols;
+      const rows = state.gridRows;
       const artLevelId = CAP_LEVELS[Math.floor(Math.random() * CAP_LEVELS.length)].id;
       const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
       const maxR = Math.max(...shape.map(x => x[0]));
       const maxC = Math.max(...shape.map(x => x[1]));
-      const homeR = Math.floor(Math.random() * (n - maxR));
-      const homeC = Math.floor(Math.random() * (n - maxC));
+      const homeR = Math.floor(Math.random() * Math.max(1, rows - maxR));
+      const homeC = Math.floor(Math.random() * Math.max(1, cols - maxC));
       return {
         levelId: artLevelId,
         homeR,
@@ -544,7 +571,12 @@
     function openLevel(id) {
       if (id > state.unlockedLevel) return;
       state.activeLevelId = id;
-      state.board = Array(CELL_COUNT).fill(null);
+      const meta = RESOLVED_ART[id];
+      const cols = meta?.cols || 12;
+      const rows = meta?.rows || 12;
+      state.gridCols = cols;
+      state.gridRows = rows;
+      state.board = Array(cols * rows).fill(null);
       refillTray();
       state.screen = "game";
       saveState();
@@ -557,10 +589,10 @@
 
     function canPlaceExactHome(block, r0, c0) {
       if (!block || !isExactHome(block, r0, c0)) return false;
-      const n = state.gridSize;
+      const cols = state.gridCols, rows = state.gridRows;
       return block.cells.every(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
-        return r >= 0 && c >= 0 && r < n && c < n && state.board[r * n + c] === null;
+        return r >= 0 && c >= 0 && r < rows && c < cols && state.board[r * cols + c] === null;
       });
     }
 
@@ -579,24 +611,24 @@
     function showGhost(block, r0, c0) {
       clearGhost();
       if (!block || r0 === null || c0 === null) return;
-      const n = state.gridSize;
+      const cols = state.gridCols, rows = state.gridRows;
       const exact = canPlaceExactHome(block, r0, c0);
 
       block.cells.forEach(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
-        if (r >= 0 && c >= 0 && r < n && c < n) {
-          const el = document.querySelector(`.cell[data-idx="${r * n + c}"]`);
+        if (r >= 0 && c >= 0 && r < rows && c < cols) {
+          const el = document.querySelector(`.cell[data-idx="${r * cols + c}"]`);
           if (el) el.classList.add(exact ? "home-hint" : "ghost-bad");
         }
       });
     }
 
     function flashReject(block, r0, c0) {
-      const n = state.gridSize;
+      const cols = state.gridCols, rows = state.gridRows;
       block.cells.forEach(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
-        if (r >= 0 && c >= 0 && r < n && c < n) {
-          const el = document.querySelector(`.cell[data-idx="${r * n + c}"]`);
+        if (r >= 0 && c >= 0 && r < rows && c < cols) {
+          const el = document.querySelector(`.cell[data-idx="${r * cols + c}"]`);
           if (!el) return;
           el.classList.remove("reject-flash");
           void el.offsetWidth;
@@ -615,12 +647,14 @@
         return false;
       }
 
-      const n = state.gridSize;
+      const cols = state.gridCols, rows = state.gridRows;
       block.cells.forEach(({ dr, dc, r, c }) => {
-        state.board[(r0 + dr) * n + (c0 + dc)] = {
+        state.board[(r0 + dr) * cols + (c0 + dc)] = {
           levelId: block.levelId,
           r,
           c,
+          cols,
+          rows,
           matched: true
         };
       });
@@ -631,14 +665,14 @@
       state.tokens += 5;
 
       const clearRows = [], clearCols = [];
-      for (let r = 0; r < n; r++) {
-        if (Array.from({ length: n }, (_, c) => state.board[r * n + c]).every(Boolean)) clearRows.push(r);
+      for (let r = 0; r < rows; r++) {
+        if (Array.from({ length: cols }, (_, c) => state.board[r * cols + c]).every(Boolean)) clearRows.push(r);
       }
-      for (let c = 0; c < n; c++) {
-        if (Array.from({ length: n }, (_, r) => state.board[r * n + c]).every(Boolean)) clearCols.push(c);
+      for (let c = 0; c < cols; c++) {
+        if (Array.from({ length: rows }, (_, r) => state.board[r * cols + c]).every(Boolean)) clearCols.push(c);
       }
-      clearRows.forEach(r => { for (let c = 0; c < n; c++) state.board[r * n + c] = null; });
-      clearCols.forEach(c => { for (let r = 0; r < n; r++) state.board[r * n + c] = null; });
+      clearRows.forEach(r => { for (let c = 0; c < cols; c++) state.board[r * cols + c] = null; });
+      clearCols.forEach(c => { for (let r = 0; r < rows; r++) state.board[r * cols + c] = null; });
 
       const clearedCount = clearRows.length + clearCols.length;
       if (clearedCount > 0) {
@@ -677,9 +711,8 @@
       if (!boardEl) return null;
       const rect = boardEl.getBoundingClientRect();
       if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
-      const n = state.gridSize;
-      const c = Math.floor(((clientX - rect.left) / rect.width) * n);
-      const r = Math.floor(((clientY - rect.top) / rect.height) * n);
+      const c = Math.floor(((clientX - rect.left) / rect.width) * state.gridCols);
+      const r = Math.floor(((clientY - rect.top) / rect.height) * state.gridRows);
       return { r, c };
     }
 
@@ -723,11 +756,12 @@
     document.addEventListener("pointerup", endDrag);
     document.addEventListener("pointercancel", endDrag);
 
-    function applyPieceStyle(el, levelId, r, c) {
-      const n = state.gridSize;
-      const xPct = n > 1 ? (c / (n - 1)) * 100 : 0;
-      const yPct = n > 1 ? (r / (n - 1)) * 100 : 0;
-      el.style.backgroundImage = `url("${getArtSrc(levelId)}")`;
+    function applyPieceStyle(el, levelId, r, c, cols = state.gridCols, rows = state.gridRows) {
+      const meta = getArtMeta(levelId);
+      const xPct = cols > 1 ? (c / (cols - 1)) * 100 : 0;
+      const yPct = rows > 1 ? (r / (rows - 1)) * 100 : 0;
+      el.style.backgroundImage = `url("${meta.src}")`;
+      el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
       el.style.backgroundPosition = `${xPct}% ${yPct}%`;
     }
 
@@ -747,7 +781,7 @@
           const cell = map.get(`${dr},${dc}`);
           if (cell) {
             d.classList.add("art-piece");
-            applyPieceStyle(d, block.levelId, cell.r, cell.c);
+            applyPieceStyle(d, block.levelId, cell.r, cell.c, state.gridCols, state.gridRows);
           }
           grid.appendChild(d);
         }
@@ -793,6 +827,7 @@
     function renderBoardOnly() {
       const grid = document.getElementById("boardGrid");
       grid.innerHTML = "";
+      const cols = state.gridCols;
       state.board.forEach((piece, idx) => {
         const cell = document.createElement("div");
         cell.className = "cell";
@@ -800,13 +835,13 @@
         if (piece) {
           const el = document.createElement("div");
           el.className = "art-piece" + (piece.matched ? " placed-ok" : "");
-          applyPieceStyle(el, piece.levelId, piece.r, piece.c);
+          applyPieceStyle(el, piece.levelId, piece.r, piece.c, piece.cols || cols, piece.rows || state.gridRows);
           cell.appendChild(el);
         }
         cell.addEventListener("click", () => {
           if (state.selectedTrayIdx === null) return;
-          const r = Math.floor(idx / state.gridSize);
-          const c = idx % state.gridSize;
+          const r = Math.floor(idx / cols);
+          const c = idx % cols;
           placeBlock(state.selectedTrayIdx, r, c);
         });
         grid.appendChild(cell);
@@ -892,14 +927,17 @@
       if (state.screen === "select") renderLevels();
       if (state.screen === "game") {
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
+        const meta = RESOLVED_ART[lvl.id];
+        const cols = meta?.cols || state.gridCols;
+        const rows = meta?.rows || state.gridRows;
+        applyBoardDims(cols, rows, meta?.ratio);
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
-        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · 12×12 · Hedef: ${lvl.id * 250} puan`;
-        bindArtFallback(document.getElementById("boardUnderlay"), lvl.id, () => {
-          applyBoardAspect(lvl.id);
+        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · ${cols}×${rows} · Hedef: ${lvl.id * 250} puan`;
+        bindArtFallback(document.getElementById("boardUnderlay"), lvl.id, (info) => {
+          applyBoardDims(info.cols, info.rows, info.ratio);
           renderBoardOnly();
           renderTrayOnly();
         });
-        applyBoardAspect(lvl.id);
         document.getElementById("valueTitle").textContent = `✿ ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
@@ -931,7 +969,7 @@
       renderAll();
     });
     document.getElementById("btnClearBoard").addEventListener("click", () => {
-      state.board = Array(CELL_COUNT).fill(null);
+      state.board = Array(state.gridCols * state.gridRows).fill(null);
       state.statusMode = null;
       saveState();
       renderAll();
@@ -1005,7 +1043,7 @@
       state.tokens = 100;
       state.unlockedLevel = 1;
       state.completed = [];
-      state.board = Array(CELL_COUNT).fill(null);
+      state.board = Array(state.gridCols * state.gridRows).fill(null);
       refillTray();
       addLog("İlerleme sıfırlandı.");
       saveState();
@@ -1021,7 +1059,7 @@
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      version: "v65-12x12"
+      version: "v65-dyn"
     });
   </script>
 </body>
