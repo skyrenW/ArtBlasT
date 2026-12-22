@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArtBlasT v65 — Geri Dönüşüm Bulmacası</title>
+  <title>ArtBlasT v66 — Geri Dönüşüm Bulmacası</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -70,7 +70,6 @@
       border-color: rgba(192, 132, 252, 0.5); color: #f3e8ff;
     }
 
-    /* Block Blast tarzı 4'lü aksiyon butonları */
     .bb-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
     .bb-btn {
       position: relative;
@@ -80,7 +79,7 @@
       background: #141225;
       display: grid; place-items: center;
       cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      transition: transform 0.14s ease, border-color 0.14s ease;
     }
     .bb-btn:hover { transform: translateY(-1px); border-color: rgba(245, 242, 255, 0.65); }
     .bb-btn svg { width: 22px; height: 22px; }
@@ -210,6 +209,14 @@
     .value-box h4 { margin: 0 0 4px; color: #e9d5ff; font-size: 14px; }
     .value-box p { margin: 0; font-size: 13px; color: var(--text); }
 
+    .lb-box { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
+    .lb-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 8px;
+      padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line);
+      font-size: 12px;
+    }
+    .lb-section { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(7, 5, 15, 0.78);
       display: grid; place-items: center; z-index: 120; padding: 16px;
@@ -254,7 +261,7 @@
     <div class="brand">
       <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · Snap &amp; BB</span>
+      <span class="brand-badge">✦ v66 · Tam Tablo</span>
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">◈ Oyuncu</span>
@@ -270,7 +277,7 @@
   <main class="container">
     <section class="start-card" id="startScreen">
       <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Parçayı kendi yerine yaklaştırınca altın ışık yanar ve oturur; yanlış yerde ışık yanmaz ve oturmaz.</p>
+      <p>Tablonun tamamını doldurunca bölüm biter; yanlış yerde ışık yanmaz ve oturmaz.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -280,10 +287,15 @@
 
     <section class="hidden" id="selectScreen">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;">▤ 16 Bölüm (Sıralı Kilit)</h2>
+        <h2 style="margin:0;">▤ 16 Bölüm (Tabloyu Tamamla)</h2>
         <span class="pill" id="progressSummary"><svg class="ico-svg ico-star"><use href="#icon-star"/></svg> 0 / 16 Tamamlandı</span>
       </div>
       <div class="levels-grid" id="levelsGrid"></div>
+
+      <div class="lb-section">
+        <h3 style="margin:0 0 10px;">🏆 Sıralama (Leaderboard)</h3>
+        <div class="lb-box" id="selectLeaderboard"></div>
+      </div>
     </section>
 
     <section class="hidden" id="gameScreen">
@@ -292,7 +304,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
             <div>
               <strong id="activeLevelTitle">Yıldızlı Gece</strong>
-              <div class="level-meta" id="activeLevelMeta">Vincent van Gogh · 1889 · Hedef: 250 puan</div>
+              <div class="level-meta" id="activeLevelMeta">Vincent van Gogh · Doluluk: 0%</div>
             </div>
             <div class="bb-actions">
               <button class="bb-btn undo" id="btnUndo" title="Geri Al">
@@ -341,12 +353,15 @@
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Doğru yere yaklaşınca: <strong>altın ışık yanar ve oturur</strong></div>
-            <div>✦ Yanlış yer: <strong>ışık yanmaz, oturmaz</strong></div>
-            <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
-            <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
+            <div>✦ Bölüm bitişi: <strong>tablonun tamamı dolunca</strong></div>
+            <div>✦ Parça puanı: <strong>+5 puan</strong> · Bitiş: <strong>+15 puan</strong></div>
+            <div>✦ Doğru yere yaklaşınca: <strong>altın ışık yanar</strong></div>
+            <div>✦ Tablo bitince: <strong>+25 jeton</strong> ve sıralama güncellenir</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
+
+          <h4 style="margin:18px 0 6px;">🏆 Sıralama</h4>
+          <div class="lb-box" id="sideLeaderboard"></div>
         </aside>
       </div>
     </section>
@@ -422,29 +437,56 @@
       `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#090616"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/></svg>`
     );
 
-    const LEVEL_META = [
-      { id: 1, title: "Yıldızlı Gece", category: "Vincent van Gogh · 1889", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
-      { id: 2, title: "İnci Küpeli Kız", category: "Johannes Vermeer · 1665", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
-      { id: 3, title: "Mona Lisa", category: "Leonardo da Vinci · 1503", color: "#a855f7", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
-      { id: 4, title: "Atina Okulu", category: "Raffaello Sanzio · 1511", color: "#9333ea", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
-      { id: 5, title: "Doğumun Venüsü", category: "Sandro Botticelli · 1485", color: "#ef4444", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
-      { id: 6, title: "Kanagawa Açıklarında Büyük Dalga", category: "Katsushika Hokusai · 1831", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
-      { id: 7, title: "İnsanın Oğlu", category: "René Magritte · 1964", color: "#64748b", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
-      { id: 8, title: "Belleğin Azmi", category: "Salvador Dalí · 1931", color: "#d97706", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
-      { id: 9, title: "İki Frida", category: "Frida Kahlo · 1939", color: "#111827", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
-      { id: 10, title: "Ayçiçekleri", category: "Vincent van Gogh · 1888", color: "#eab308", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
-      { id: 11, title: "Guernica", category: "Pablo Picasso · 1937", color: "#0284c7", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
-      { id: 12, title: "Kırmızı, Sarı ve Mavi Kompozisyon", category: "Piet Mondrian · 1930", color: "#dc2626", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
-      { id: 13, title: "Gece Devriyesi", category: "Rembrandt van Rijn · 1642", color: "#78350f", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
-      { id: 14, title: "Çığlık", category: "Edvard Munch · 1893", color: "#f97316", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
-      { id: 15, title: "Doğum Günü", category: "Marc Chagall · 1915", color: "#ec4899", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
-      { id: 16, title: "Sürdürülebilirlik Koleksiyonu", category: "TÜBİTAK · Final", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
+    const PAINTINGS = [
+      { id: 1, title: "Yıldızlı Gece", artist: "Vincent van Gogh", grid: 10 },
+      { id: 2, title: "İnci Küpeli Kız", artist: "Johannes Vermeer", grid: 10 },
+      { id: 3, title: "Mona Lisa", artist: "Leonardo da Vinci", grid: 10 },
+      { id: 4, title: "Çığlık", artist: "Edvard Munch", grid: 10 },
+      { id: 5, title: "Kaplumbağa Terbiyecisi", artist: "Osman Hamdi Bey", grid: 10 },
+      { id: 6, title: "Büyük Dalga", artist: "Katsushika Hokusai", grid: 10 },
+      { id: 7, title: "İnsanın Oğlu", artist: "René Magritte", grid: 10 },
+      { id: 8, title: "Belleğin Azmi", artist: "Salvador Dalí", grid: 10 },
+      { id: 9, title: "Frida Kahlo Portresi", artist: "Frida Kahlo", grid: 10 },
+      { id: 10, title: "Ayçiçekleri", artist: "Vincent van Gogh", grid: 10 },
+      { id: 11, title: "Güvercinli Çocuk", artist: "Pablo Picasso", grid: 10 },
+      { id: 12, title: "Kompozisyon II", artist: "Piet Mondrian", grid: 10 },
+      { id: 13, title: "Nilüferler", artist: "Claude Monet", grid: 10 },
+      { id: 14, title: "Öpücük", artist: "Gustav Klimt", grid: 10 },
+      { id: 15, title: "Salvador Dalí Portresi", artist: "Salvador Dalí", grid: 10 },
+      { id: 16, title: "Yatak Odası", artist: "Vincent van Gogh", grid: 10 }
     ];
 
-    const CAP_LEVELS = LEVEL_META.map(lvl => ({
-      ...lvl,
-      sources: [`./${lvl.id}.jpeg`, `./${lvl.id}.jpg`, FALLBACK_ART]
-    }));
+    const VALUES_LIST = [
+      ["Sorumluluk", "Tek bir kapağı ayırmak bile deniz yaşamını korur."],
+      ["Doğa Sevgisi", "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma."],
+      ["Paylaşım", "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır."],
+      ["Tutumluluk", "Geri dönüşüm enerjiden tasarruf sağlar."],
+      ["Bilinç", "Ambalajı ezmeden ve temiz bırakarak sürece destek ol."],
+      ["Güvenlik", "Kimyasal kaplarını ağzı kapalı teslim et."],
+      ["Dayanışma", "Küçük adımlar büyük topluluk projelerine dönüşür."],
+      ["Özen", "Her malzemenin kendi kutusuna gitmesi kaliteyi korur."],
+      ["Sabır", "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır."],
+      ["Saygı", "Gelecek nesillere temiz su bırakmak ortak görevimiz."],
+      ["Dürüstlük", "Atık yağları lavaboya dökmemek en temel kuraldır."],
+      ["Emek", "Toplanan her kapak bir emeğin karşılığıdır."],
+      ["Sadelik", "Tek kullanımlık yerine tekrar kullanılabilir olanı seç."],
+      ["İş Birliği", "Birlikte üretmek bireysel çabadan daha güçlüdür."],
+      ["Düzen", "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır."],
+      ["Vatandaşlık", "Sürdürülebilir yaşam bir proje değil, kültürdür."]
+    ];
+
+    const CAP_LEVELS = PAINTINGS.map((p, idx) => {
+      const [valueTitle, valueText] = VALUES_LIST[idx] || VALUES_LIST[0];
+      return {
+        id: p.id,
+        title: p.title,
+        category: p.artist,
+        grid: p.grid,
+        valueTitle,
+        valueText,
+        sources: [`./${p.id}.jpeg`, `./${p.id}.jpg`, FALLBACK_ART]
+      };
+    });
 
     function computeGridDims(ratio) {
       const clamped = Math.max(0.65, Math.min(1.65, ratio || 1));
@@ -503,7 +545,7 @@
       [[0, 0], [1, 0], [2, 0]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_snap_bb_state";
+    const STORAGE_KEY = "artblast_v66_paintings_state";
     const ADMIN_HANDLE = "kaanorl_";
     const ADMIN_PASS = "kaanorl_2026";
 
@@ -523,6 +565,10 @@
       selectedTrayIdx: null,
       statusMode: null,
       undoStack: [],
+      leaderboard: [
+        { nick: "Kaan", completed: 4, score: 120 },
+        { nick: "Elis", completed: 2, score: 65 }
+      ],
       config: { announcement: "", maintenance: false },
       adminSession: { authenticated: false },
       logs: []
@@ -546,9 +592,30 @@
           board: Array.isArray(raw.board) && raw.board.length === expectedLen ? raw.board : Array(expectedLen).fill(null),
           tray: Array.isArray(raw.tray) ? raw.tray : [],
           undoStack: Array.isArray(raw.undoStack) ? raw.undoStack : [],
+          leaderboard: Array.isArray(raw.leaderboard) ? raw.leaderboard : state.leaderboard,
           logs: Array.isArray(raw.logs) ? raw.logs : []
         });
       } catch (_) {}
+    }
+
+    function syncLeaderboard() {
+      const existing = state.leaderboard.find(x => x.nick.toLowerCase() === state.nick.toLowerCase());
+      if (existing) {
+        existing.completed = Math.max(existing.completed, state.completed.length);
+        existing.score = Math.max(existing.score, state.score);
+      } else {
+        state.leaderboard.push({ nick: state.nick, completed: state.completed.length, score: state.score });
+      }
+      state.leaderboard.sort((a, b) => (b.completed - a.completed) || (b.score - a.score));
+      state.leaderboard = state.leaderboard.slice(0, 10);
+    }
+
+    function renderLeaderboard(containerId) {
+      const el = document.getElementById(containerId);
+      if (!el) return;
+      el.innerHTML = state.leaderboard.map((row, i) =>
+        `<div class="lb-row"><span><strong>#${i + 1}</strong> ${row.nick}</span><span>${row.completed} tablo · ${row.score} puan</span></div>`
+      ).join("");
     }
 
     function addLog(text) {
@@ -574,20 +641,42 @@
       }
     }
 
+    function getOpenHomeSlot(shape, cols, rows) {
+      const maxR = Math.max(...shape.map(x => x[0]));
+      const maxC = Math.max(...shape.map(x => x[1]));
+      const candidates = [];
+      for (let r = 0; r <= rows - 1 - maxR; r++) {
+        for (let c = 0; c <= cols - 1 - maxC; c++) {
+          const ok = shape.every(([dr, dc]) => state.board[(r + dr) * cols + (c + dc)] === null);
+          if (ok) candidates.push({ r, c });
+        }
+      }
+      if (!candidates.length) return null;
+      return candidates[Math.floor(Math.random() * candidates.length)];
+    }
+
     function createPuzzlePiece() {
       const cols = state.gridCols;
       const rows = state.gridRows;
       const artLevelId = state.activeLevelId;
-      const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
-      const maxR = Math.max(...shape.map(x => x[0]));
-      const maxC = Math.max(...shape.map(x => x[1]));
-      const homeR = Math.floor(Math.random() * Math.max(1, rows - maxR));
-      const homeC = Math.floor(Math.random() * Math.max(1, cols - maxC));
+      for (let attempt = 0; attempt < 8; attempt++) {
+        const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
+        const slot = getOpenHomeSlot(shape, cols, rows);
+        if (slot) {
+          return {
+            levelId: artLevelId,
+            homeR: slot.r,
+            homeC: slot.c,
+            cells: shape.map(([dr, dc]) => ({ dr, dc, r: slot.r + dr, c: slot.c + dc }))
+          };
+        }
+      }
+      const fallbackSlot = getOpenHomeSlot([[0, 0]], cols, rows) || { r: 0, c: 0 };
       return {
         levelId: artLevelId,
-        homeR,
-        homeC,
-        cells: shape.map(([dr, dc]) => ({ dr, dc, r: homeR + dr, c: homeC + dc }))
+        homeR: fallbackSlot.r,
+        homeC: fallbackSlot.c,
+        cells: [{ dr: 0, dc: 0, r: fallbackSlot.r, c: fallbackSlot.c }]
       };
     }
 
@@ -603,6 +692,7 @@
       state.score = 0;
       state.screen = "select";
       if (!state.tray.length) refillTray();
+      syncLeaderboard();
       addLog(`${state.nick} oyuna başladı.`);
       saveState();
       renderAll();
@@ -642,12 +732,6 @@
       return null;
     }
 
-    function hasAnyValidMove() {
-      const activeBlocks = state.tray.filter(Boolean);
-      if (!activeBlocks.length) return true;
-      return activeBlocks.some(block => canPlaceAt(block, block.homeR, block.homeC));
-    }
-
     function clearGhost() {
       document.querySelectorAll(".cell.home-hint").forEach(el => el.classList.remove("home-hint"));
     }
@@ -676,6 +760,10 @@
       state.undoStack = state.undoStack.slice(-15);
     }
 
+    function isBoardComplete() {
+      return state.board.length > 0 && state.board.every(cell => cell !== null);
+    }
+
     function placeBlockAtHome(trayIdx, r0, c0) {
       const block = state.tray[trayIdx];
       if (!block) return false;
@@ -697,44 +785,30 @@
 
       state.tray[trayIdx] = null;
       state.selectedTrayIdx = null;
-      state.score += block.cells.length * 10 + 50;
-      state.tokens += 5;
+      state.score += 5;
 
-      const clearRows = [], clearCols = [];
-      for (let r = 0; r < rows; r++) {
-        if (Array.from({ length: cols }, (_, c) => state.board[r * cols + c]).every(Boolean)) clearRows.push(r);
-      }
-      for (let c = 0; c < cols; c++) {
-        if (Array.from({ length: rows }, (_, r) => state.board[r * cols + c]).every(Boolean)) clearCols.push(c);
-      }
-      clearRows.forEach(r => { for (let c = 0; c < cols; c++) state.board[r * cols + c] = null; });
-      clearCols.forEach(c => { for (let r = 0; r < rows; r++) state.board[r * cols + c] = null; });
-
-      const clearedCount = clearRows.length + clearCols.length;
-      if (clearedCount > 0) {
-        state.score += clearedCount * 100;
-        state.tokens += clearedCount * 5;
-      }
-
-      if (state.tray.every(x => x === null)) refillTray();
-
-      const target = state.activeLevelId * 250;
-      if (state.score >= target) {
+      const remaining = state.board.filter(x => x === null).length;
+      if (remaining === 0) {
         if (!state.completed.includes(state.activeLevelId)) {
           state.completed.push(state.activeLevelId);
           state.tokens += 25;
-          addLog(`${state.nick}, Bölüm ${state.activeLevelId} ödülünü kazandı (+25 jeton).`);
+          state.score += 15;
+          addLog(`${state.nick}, Bölüm ${state.activeLevelId} tablosunu tamamladı (+25 jeton).`);
         }
         if (state.unlockedLevel < CAP_LEVELS.length && state.activeLevelId === state.unlockedLevel) {
           state.unlockedLevel += 1;
         }
         state.statusMode = "cleared";
-      } else if (!hasAnyValidMove()) {
-        state.statusMode = "no_moves";
       } else {
+        const hasAny = state.tray.some(b => b && canPlaceAt(b, b.homeR, b.homeC));
+        if (!hasAny) {
+          state.tray = state.tray.map(b => b ? createPuzzlePiece() : null);
+        }
+        if (state.tray.every(x => x === null)) refillTray();
         state.statusMode = null;
       }
 
+      syncLeaderboard();
       saveState();
       renderAll();
       return true;
@@ -767,13 +841,12 @@
       preview.style.top = `${e.clientY}px`;
       dragLayer.appendChild(preview);
 
-      dragState = { trayIdx, block, preview, moved: false };
+      dragState = { trayIdx, block, preview };
       renderTrayOnly();
     }
 
     document.addEventListener("pointermove", (e) => {
       if (!dragState) return;
-      dragState.moved = true;
       dragState.preview.style.left = `${e.clientX}px`;
       dragState.preview.style.top = `${e.clientY}px`;
       const hit = hitTestBoardCell(e.clientX, e.clientY);
@@ -862,6 +935,7 @@
         grid.appendChild(card);
       });
       document.getElementById("progressSummary").innerHTML = `<svg class="ico-svg ico-star"><use href="#icon-star"/></svg> ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
+      renderLeaderboard("selectLeaderboard");
     }
 
     function renderBoardOnly() {
@@ -919,30 +993,18 @@
       const banner = document.getElementById("gameStatusBanner");
       const text = document.getElementById("gameStatusText");
       const btn = document.getElementById("btnNextOrRefill");
-      if (state.screen !== "game" || !state.statusMode) {
+      if (state.screen !== "game" || state.statusMode !== "cleared" || !isBoardComplete()) {
         banner.classList.add("hidden");
         return;
       }
       banner.classList.remove("hidden");
-      if (state.statusMode === "cleared") {
-        const nextId = Math.min(CAP_LEVELS.length, state.activeLevelId + 1);
-        text.textContent = `★ Bölüm ${state.activeLevelId} hedefi tamamlandı!`;
-        btn.textContent = state.activeLevelId < CAP_LEVELS.length ? `▶ Bölüm ${nextId}` : "▤ Bölümler";
-        btn.onclick = () => {
-          if (state.activeLevelId < CAP_LEVELS.length) openLevel(nextId);
-          else { state.screen = "select"; renderAll(); }
-        };
-      } else {
-        text.textContent = "⊗ Tahtada kalan bloklar için geçerli yer kalmadı.";
-        btn.textContent = "↻ Yeni Blok (10)";
-        btn.onclick = () => {
-          if (state.tokens < 10) { state.screen = "select"; renderAll(); return; }
-          state.tokens -= 10;
-          refillTray();
-          saveState();
-          renderAll();
-        };
-      }
+      const nextId = Math.min(CAP_LEVELS.length, state.activeLevelId + 1);
+      text.textContent = `★ Bölüm ${state.activeLevelId} tablosu tamamen bitti!`;
+      btn.textContent = state.activeLevelId < CAP_LEVELS.length ? `▶ Bölüm ${nextId}` : "▤ Bölümler";
+      btn.onclick = () => {
+        if (state.activeLevelId < CAP_LEVELS.length) openLevel(nextId);
+        else { state.screen = "select"; renderAll(); }
+      };
     }
 
     function renderAll() {
@@ -973,9 +1035,11 @@
         const meta = RESOLVED_ART[lvl.id];
         const cols = meta?.cols || state.gridCols;
         const rows = meta?.rows || state.gridRows;
+        const filled = state.board.filter(Boolean).length;
+        const pct = Math.round((filled / Math.max(1, cols * rows)) * 100);
         applyBoardDims(cols, rows, meta?.ratio);
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
-        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · ${cols}×${rows} · Hedef: ${lvl.id * 250} puan`;
+        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · ${cols}×${rows} · Doluluk: ${pct}% (${filled}/${cols * rows})`;
         bindArtFallback(document.getElementById("boardUnderlay"), lvl.id, (info) => {
           applyBoardDims(info.cols, info.rows, info.ratio);
           renderBoardOnly();
@@ -990,6 +1054,7 @@
         renderBoardOnly();
         renderTrayOnly();
         renderStatusBanner();
+        renderLeaderboard("sideLeaderboard");
       }
 
       document.getElementById("playerSummaryBox").textContent =
@@ -1069,9 +1134,7 @@
 
     document.getElementById("btnVerifyAdmin").addEventListener("click", () => {
       const pass = document.getElementById("authPassInput").value;
-      if (pass !== ADMIN_PASS) {
-        return alert("Şifre hatalı.");
-      }
+      if (pass !== ADMIN_PASS) return alert("Şifre hatalı.");
       state.adminSession = { authenticated: true };
       addLog(`Admin oturumu açıldı (${ADMIN_HANDLE}).`);
       saveState();
@@ -1131,12 +1194,12 @@
     if (!state.tray.length) refillTray();
     renderAll();
 
-    // İmza: Kaan Oral (@skyren_w) | Admin: kaanorl_ | ArtBlasT v65
+    // İmza: Kaan Oral (@skyren_w) | Admin: kaanorl_ | ArtBlasT v66
     window.ARTBLAST_SIGNATURE = Object.freeze({
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      version: "v65-snap-bb"
+      version: "v66-paintings"
     });
   </script>
 </body>
