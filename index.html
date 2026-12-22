@@ -2,518 +2,343 @@
 <html lang="tr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <meta name="theme-color" content="#070b14" />
-  <title>ArtBlasT v65 · Geri Dönüşüm Kapak Bulmacası</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ArtBlasT v65 — Geri Dönüşüm Kapak Bulmacası</title>
   <style>
     :root {
-      --bg: #070b14;
-      --panel: #0d1322;
-      --panel-2: #121a2f;
-      --line: rgba(168, 85, 247, 0.22);
-      --text: #f3f4f6;
-      --muted: #94a3b8;
-      --accent: #a855f7;
+      --bg: #0b1020;
+      --panel: #131c31;
+      --panel-2: #19243d;
+      --text: #eef4ff;
+      --muted: #9fb0d0;
+      --line: rgba(255, 255, 255, 0.14);
+      --accent: #22c55e;
       --accent-2: #38bdf8;
-      --ok: #22c55e;
       --warn: #f59e0b;
       --danger: #ef4444;
     }
 
-    * {
-      box-sizing: border-box;
-      -webkit-tap-highlight-color: transparent;
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+    button, input, select, textarea { font: inherit; color: inherit; }
+    .hidden { display: none !important; }
+
+    .topbar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
+      padding: 14px 20px; background: rgba(19, 28, 49, 0.92); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
+    .brand-badge { padding: 4px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.18); color: #86efac; font-size: 12px; }
+    .stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+    .pill { padding: 6px 12px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; }
+    .btn {
+      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--panel-2); cursor: pointer; transition: 0.15s ease;
+    }
+    .btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .btn.primary { background: var(--accent); color: #06210f; border-color: transparent; font-weight: 700; }
+    .btn.warn { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+
+    .announcement {
+      margin: 14px 20px 0; padding: 10px 14px; border-radius: 12px;
+      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); font-size: 14px;
     }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      min-height: 100%;
-      background:
-        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.16), transparent 42%),
-        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.12), transparent 38%),
-        var(--bg);
-      color: var(--text);
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
-      overflow-x: hidden;
+    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+    .start-card {
+      max-width: 720px; margin: 28px auto; padding: 28px; border-radius: 20px;
+      background: var(--panel); border: 1px solid var(--line); text-align: center;
+    }
+    .start-card h1 { margin: 0 0 8px; font-size: 32px; }
+    .start-card p { margin: 0 0 20px; color: var(--muted); }
+    .preview-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
+    .preview-item {
+      padding: 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+      display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .nick-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .nick-row input {
+      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+      background: var(--bg); min-width: 240px;
     }
 
-    .glass-panel {
-      background: linear-gradient(180deg, rgba(16, 23, 42, 0.92), rgba(9, 13, 24, 0.96));
-      border: 1px solid var(--line);
-      border-radius: 20px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+    .cap {
+      width: 56px; height: 56px; border-radius: 999px; position: relative; flex-shrink: 0;
+      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.42), var(--c, #22c55e) 58%, rgba(0,0,0,0.28) 100%);
+      border: 2px solid rgba(255,255,255,0.35);
+      box-shadow: inset 0 0 0 4px rgba(255,255,255,0.14), inset 0 0 0 7px rgba(0,0,0,0.18), 0 6px 12px rgba(0,0,0,0.28);
+      display: grid; place-items: center;
     }
+    .cap::after { content: "♻"; font-size: 18px; color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
 
-    /* 10x10 Board */
+    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .level-card {
+      padding: 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
+      display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: 0.15s ease;
+    }
+    .level-card:hover:not(.locked) { border-color: var(--accent); transform: translateY(-2px); }
+    .level-card.locked { opacity: 0.55; cursor: not-allowed; }
+    .level-top { display: flex; align-items: center; gap: 12px; }
+    .level-meta { font-size: 12px; color: var(--muted); }
+    .tag { font-size: 11px; padding: 3px 8px; border-radius: 999px; width: fit-content; background: rgba(255,255,255,0.08); }
+    .tag.done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+
+    .game-layout { display: grid; grid-template-columns: minmax(300px, 1fr) 340px; gap: 20px; align-items: start; }
+    @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } }
+
+    .board-card, .side-card {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
+    }
     .board-wrap {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 1 / 1;
-      border-radius: 18px;
-      padding: 8px;
-      background: rgba(5, 8, 16, 0.85);
-      border: 1px solid rgba(168, 85, 247, 0.28);
-      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.75);
-      touch-action: none;
-      user-select: none;
+      position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 520px; margin: 0 auto;
+      background: #1b2944; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
     }
-
+    .board-underlay {
+      position: absolute; inset: 0; opacity: 0.16; pointer-events: none;
+      display: grid; place-items: center; font-size: 120px; filter: saturate(0.9);
+    }
     .board-grid {
-      position: relative;
-      width: 100%;
-      height: 100%;
-      display: grid;
-      grid-template-columns: repeat(10, 1fr);
-      grid-template-rows: repeat(10, 1fr);
-      gap: 4px;
+      position: relative; z-index: 2; width: 100%; height: 100%;
+      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+    }
+    .cell {
+      border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; padding: 3px;
+    }
+    .cell.ghost-ok { background: rgba(34, 197, 94, 0.25); box-shadow: inset 0 0 0 2px #4ade80; }
+    .cell.ghost-bad { background: rgba(239, 68, 68, 0.22); box-shadow: inset 0 0 0 2px #f87171; }
+    .cell-cap {
+      width: 100%; height: 100%; border-radius: 999px;
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(0,0,0,0.28) 100%);
+      border: 1.5px solid rgba(255,255,255,0.35);
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.14), 0 3px 6px rgba(0,0,0,0.25);
     }
 
-    .board-cell {
-      position: relative;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.035);
-      border: 1px solid rgba(255, 255, 255, 0.06);
-      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
-      overflow: hidden;
-    }
-
-    .board-cell.ghost-valid {
-      border-color: rgba(34, 197, 94, 0.9);
-      box-shadow: inset 0 0 0 2px rgba(34, 197, 94, 0.65), 0 0 14px rgba(34, 197, 94, 0.35);
-      transform: scale(1.04);
-    }
-
-    .board-cell.ghost-invalid {
-      border-color: rgba(239, 68, 68, 0.9);
-      box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.65), 0 0 14px rgba(239, 68, 68, 0.35);
-    }
-
-    .board-cell.line-preview {
-      box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 0 0 2px rgba(216, 180, 254, 0.85);
-    }
-
-    /* Circular Bottle Cap Styling */
-    .cap-piece {
-      width: 100%;
-      height: 100%;
-      border-radius: 999px;
-      background-size: cover;
-      background-position: center;
-      background-repeat: no-repeat;
-      border: 2px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 0 0 4px rgba(7, 11, 20, 0.32),
-        inset 0 0 0 7px rgba(255, 255, 255, 0.16),
-        0 6px 14px rgba(0, 0, 0, 0.45);
-      pointer-events: none;
-    }
-
-    .cap-clear-anim {
-      animation: capPop 0.32s ease forwards;
-    }
-
-    @keyframes capPop {
-      0% { transform: scale(1); filter: brightness(1.4); }
-      50% { transform: scale(1.18); filter: brightness(1.8); }
-      100% { transform: scale(0); opacity: 0; }
-    }
-
-    /* Block Blast Tray */
+    .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .tray-slot {
-      min-height: 118px;
-      border-radius: 16px;
-      background: rgba(10, 15, 28, 0.72);
-      border: 1px solid rgba(148, 163, 184, 0.16);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 10px;
-      cursor: grab;
-      touch-action: none;
-      user-select: none;
-      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+      min-height: 112px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+      display: grid; place-items: center; padding: 10px; touch-action: none; user-select: none; cursor: grab;
+    }
+    .tray-slot.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3); }
+    .shape-grid { display: grid; gap: 4px; }
+    .shape-cell { width: 22px; height: 22px; border-radius: 999px; }
+    .shape-cell.filled {
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(0,0,0,0.28) 100%);
+      border: 1.5px solid rgba(255,255,255,0.35);
     }
 
-    .tray-slot:active {
-      cursor: grabbing;
-    }
+    #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; }
+    .drag-preview .shape-cell { width: 42px; height: 42px; }
 
-    .tray-slot.selected {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.38), 0 10px 24px rgba(168, 85, 247, 0.2);
-      transform: translateY(-2px);
+    .value-box {
+      margin-top: 14px; padding: 12px; border-radius: 12px;
+      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(74, 222, 128, 0.32);
     }
+    .value-box h4 { margin: 0 0 4px; color: #86efac; font-size: 14px; }
+    .value-box p { margin: 0; font-size: 13px; color: var(--text); }
 
-    .tray-slot.empty {
-      opacity: 0.35;
-      cursor: default;
-      border-style: dashed;
+    .modal-backdrop {
+      position: fixed; inset: 0; background: rgba(4, 8, 18, 0.72);
+      display: grid; place-items: center; z-index: 120; padding: 16px;
     }
-
-    .shape-grid {
-      display: grid;
-      gap: 4px;
-      pointer-events: none;
+    .modal {
+      width: 100%; max-width: 680px; max-height: 86vh; overflow: auto;
+      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
     }
-
-    .shape-cell {
-      width: 26px;
-      height: 26px;
-      border-radius: 999px;
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab-btn.active { background: var(--accent-2); color: #04131d; font-weight: 700; border-color: transparent; }
+    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+    .field input, .field textarea {
+      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
     }
+    .log-list { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
+    .log-row { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
 
-    .shape-cell.empty-cell {
-      background: transparent;
-      box-shadow: none;
-      border: none;
+    #maintenanceScreen {
+      position: fixed; inset: 0; z-index: 200; background: #090d18;
+      display: grid; place-items: center; padding: 20px; text-align: center;
     }
-
-    /* Floating Drag Layer */
-    #dragLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
+    .maint-card {
+      max-width: 460px; padding: 28px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
     }
-
-    .drag-shape {
-      position: fixed;
-      display: grid;
-      gap: 4px;
-      transform: translate(-50%, -82%) scale(1.08);
-      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.65));
-      pointer-events: none;
-    }
-
-    .drag-shape .shape-cell {
-      width: 34px;
-      height: 34px;
-    }
-
-    /* Toast */
-    #toastBox {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      opacity: 0;
-      z-index: 1200;
-      pointer-events: none;
-      transition: all 0.24s ease;
-    }
-
-    #toastBox.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
-    }
-
-    .btn-neon {
-      border-radius: 12px;
-      font-weight: 600;
-      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
-    }
-
-    .btn-neon:active {
-      transform: scale(0.96);
+    .site-footer {
+      max-width: 1180px; margin: 28px auto 24px; padding: 14px 20px;
+      border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
+      justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted);
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
-  <!-- Maintenance Screen (Bypassed for active admin session) -->
-  <div id="maintenanceScreen" class="hidden fixed inset-0 z-[1500] bg-[#070b14]/95 backdrop-blur-md flex items-center justify-center p-6">
-    <div class="glass-panel max-w-md w-full p-7 text-center space-y-4">
-      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-2xl font-bold mx-auto">
-        !
-      </div>
-      <h2 class="text-xl font-extrabold tracking-tight">Bakım Modu Aktif</h2>
-      <p id="maintenanceReason" class="text-sm text-slate-300">
-        ArtBlasT v65 sunucu ve geri dönüşüm kataloğu şu anda güncelleniyor.
-      </p>
-      <div class="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
-        <button id="btnMaintAdmin" class="btn-neon px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm">
-          Yönetici Girişi
-        </button>
-        <button id="btnMaintRetry" class="btn-neon px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm border border-slate-700">
-          Tekrar Kontrol Et
-        </button>
-      </div>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span>ArtBlasT</span>
+      <span class="brand-badge">v65 · Değerler &amp; Kapak</span>
     </div>
-  </div>
-
-  <!-- Announcement Banner -->
-  <div id="announcementBar" class="hidden bg-gradient-to-r from-purple-900/90 via-fuchsia-900/80 to-sky-900/90 border-b border-purple-400/30 px-4 py-2 text-center text-xs sm:text-sm font-medium text-purple-100">
-    <span id="announcementText"></span>
-  </div>
-
-  <!-- Top Bar -->
-  <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
-    <div class="flex items-center gap-3">
-      <img id="headerCapThumb" alt="Aktif Kapak" class="w-11 h-11 rounded-full border border-purple-400/40 shadow-lg" />
-      <div>
-        <div class="flex items-center gap-2">
-          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">ArtBlasT <span class="text-purple-400">v65</span></h1>
-          <span id="adminBypassBadge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-semibold">
-            Admin Bypass
-          </span>
-        </div>
-        <p class="text-xs text-slate-400">Geri Dönüşüm Kapak · Block Blast Modu</p>
-      </div>
-    </div>
-
-    <div class="flex items-center gap-2 flex-wrap">
-      <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-purple-500/25 text-xs sm:text-sm">
-        <span class="text-slate-400 mr-1">Skor</span>
-        <span id="hudScore" class="font-bold text-white">0</span>
-      </div>
-      <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-500/25 text-xs sm:text-sm">
-        <span class="text-slate-400 mr-1">Jeton</span>
-        <span id="hudTokens" class="font-bold text-sky-300">100</span>
-      </div>
-      <button id="btnGallery" class="btn-neon px-3 py-1.5 text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 border border-purple-400/30">
-        Kapak Galerisi
-      </button>
-      <button id="btnAdmin" class="btn-neon px-3 py-1.5 text-xs sm:text-sm bg-purple-600/90 hover:bg-purple-500 text-white">
-        Admin v65
-      </button>
+    <div class="stats">
+      <span class="pill" id="hudNick">Rumuz: Oyuncu</span>
+      <span class="pill" id="hudScore">Puan: 0</span>
+      <span class="pill" id="hudTokens">Jeton: 100</span>
+      <button class="btn" id="btnToSelect">Bölümler</button>
+      <button class="btn warn" id="btnOpenAdmin">Admin Paneli</button>
     </div>
   </header>
 
-  <!-- Main Workspace -->
-  <main class="w-full max-w-6xl mx-auto px-4 py-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
-    <!-- Left: 10x10 Board -->
-    <section class="lg:col-span-7 glass-panel p-4 space-y-3">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div>
-          <h2 id="capTitle" class="text-base sm:text-lg font-bold text-white">Mavi PET Kapak</h2>
-          <p id="capMeta" class="text-xs text-slate-400">Plastik · #1 PET · Satır/Sütun temizle</p>
-        </div>
-        <div class="flex items-center gap-2">
-          <span id="comboBadge" class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-semibold">
-            Kombo x1
-          </span>
-          <span id="clearedBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
-            0 Temizlendi
-          </span>
-        </div>
-      </div>
+  <div class="announcement hidden" id="announcementBar"></div>
 
-      <div id="boardWrap" class="board-wrap">
-        <div id="boardGrid" class="board-grid"></div>
-      </div>
-
-      <!-- Controls -->
-      <div class="flex flex-wrap items-center gap-2 pt-1">
-        <button id="btnHint" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">
-          İpucu (<span id="hintCostLabel">15</span> Jeton)
-        </button>
-        <button id="btnShuffle" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/60">
-          Kapakları Karıştır
-        </button>
-        <button id="btnUndo" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/60">
-          Geri Al
-        </button>
-        <button id="btnSound" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/60">
-          Ses: Açık
-        </button>
-        <button id="btnResetBoard" class="btn-neon ml-auto px-3.5 py-2 text-xs sm:text-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30">
-          Tahtayı Temizle
-        </button>
+  <main class="container">
+    <section class="start-card" id="startScreen">
+      <h1>Geri Dönüşüm Kapak Dünyası</h1>
+      <p>Rumuzunu yaz, 0 puanla başla; Block Blast kapak bloklarıyla satır ve sütunları tamamlayıp değer rozetleri kazan.</p>
+      <div class="preview-3" id="startPreview3"></div>
+      <div class="nick-row">
+        <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
+        <button class="btn primary" id="btnStartGame">Oyuna Başla</button>
       </div>
     </section>
 
-    <!-- Right: Block Blast Tray & Info -->
-    <aside class="lg:col-span-5 space-y-4">
-      <div class="glass-panel p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold uppercase tracking-wider text-purple-300">Kapak Blok Tepsisi</h3>
-          <span class="text-xs text-slate-400">Sürükle veya tıkla</span>
-        </div>
-
-        <div id="trayGrid" class="grid grid-cols-3 gap-2.5"></div>
-
-        <p id="trayHintText" class="text-xs text-slate-400">
-          Tam satır veya sütun doldurduğunda kapaklar patlar ve ekstra puan kazandırır.
-        </p>
+    <section class="hidden" id="selectScreen">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
+        <h2 style="margin:0;">16 Kapak Bölümü (Sıralı Kilit)</h2>
+        <span class="pill" id="progressSummary">0 / 16 Tamamlandı</span>
       </div>
+      <div class="levels-grid" id="levelsGrid"></div>
+    </section>
 
-      <div class="glass-panel p-4 space-y-3">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white">Aktif Kapak Önizleme</h3>
-          <span id="capCodeBadge" class="text-xs px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200">#1</span>
-        </div>
-        <div class="flex items-center gap-4">
-          <img id="previewCapImg" alt="Kapak Önizleme" class="w-24 h-24 rounded-full border-2 border-purple-400/40 shadow-xl shrink-0" />
-          <div class="space-y-1 text-xs text-slate-300">
-            <p class="font-semibold text-white" id="previewTitle">Mavi PET Kapak</p>
-            <p id="previewCategory" class="text-purple-300">Plastik · #1 PET</p>
-            <p class="text-slate-400">
-              Gerçekçi tırtıklı kapak dokusu, iç conta halkaları ve geri dönüşüm simgesi Canvas ile üretilir.
-            </p>
+    <section class="hidden" id="gameScreen">
+      <div class="game-layout">
+        <div class="board-card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
+            <div>
+              <strong id="activeLevelTitle">Mavi PET Kapak</strong>
+              <div class="level-meta" id="activeLevelMeta">Plastik · #1 · Hedef: 250 puan</div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <button class="btn" id="btnRefill">Yeni Blok (10 Jeton)</button>
+              <button class="btn" id="btnClearBoard">Temizle</button>
+            </div>
           </div>
-        </div>
-      </div>
 
-      <div class="glass-panel p-4 space-y-2">
-        <div class="flex items-center justify-between">
-          <h3 class="text-sm font-bold text-white">Yerel Liderlik</h3>
-          <button id="btnSubmitScore" class="btn-neon px-2.5 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">
-            Skoru Kaydet
-          </button>
+          <div class="board-wrap">
+            <div class="board-underlay" id="boardUnderlay">♻</div>
+            <div class="board-grid" id="boardGrid"></div>
+          </div>
+
+          <div class="tray" id="trayGrid"></div>
         </div>
-        <div id="leaderboardList" class="space-y-1.5 text-xs"></div>
+
+        <aside class="side-card">
+          <h3 style="margin:0 0 8px;">Değerler Eğitimi &amp; Ödül</h3>
+          <div class="value-box">
+            <h4 id="valueTitle">Sorumluluk</h4>
+            <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
+          </div>
+          <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.6;">
+            <div>• Her blok yerleştirme: <strong>+10 × kapak</strong> puan</div>
+            <div>• Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
+            <div>• Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kapak açılır</div>
+          </div>
+          <div style="margin-top:16px;" id="badgesList"></div>
+        </aside>
       </div>
-    </aside>
+    </section>
   </main>
 
-  <!-- Floating Drag Layer -->
+  <footer class="site-footer">
+    <div><strong>ArtBlasT v65</strong> · Hazırlayan: <strong>Kaan Oral</strong></div>
+    <div>Handle: <code>@skyren_w</code> · Admin: <code>kaanorl_</code></div>
+  </footer>
+
   <div id="dragLayer"></div>
 
-  <!-- Toast -->
-  <div id="toastBox" class="px-4 py-2.5 rounded-xl bg-slate-900/95 border border-purple-400/50 text-sm font-medium text-white shadow-2xl"></div>
-
-  <!-- Gallery Modal -->
-  <div id="galleryModal" class="hidden fixed inset-0 z-[1300] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel max-w-4xl w-full max-h-[86vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-purple-500/20 flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold">Geri Dönüşüm Kapak Galerisi (16 Set)</h3>
-          <p class="text-xs text-slate-400">Oyundaki kapak temasını anında değiştir.</p>
-        </div>
-        <button id="closeGallery" class="btn-neon px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700">Kapat</button>
+  <div class="modal-backdrop hidden" id="adminAuthModal">
+    <div class="modal" style="max-width:440px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Admin Girişi</h3>
+        <button class="btn" id="btnCloseAdminAuth">Kapat</button>
       </div>
-      <div id="galleryGrid" class="p-4 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
+      <p class="level-meta" style="margin-top:0;">Bu panel yalnızca yetkili admin hesabı içindir.</p>
+      <div class="field">
+        <label>Admin E-posta</label>
+        <input type="email" id="authEmailInput" placeholder="arif.kaan.oral2010@gmail.com" />
+      </div>
+      <div class="field">
+        <label>Admin Kullanıcı Adı</label>
+        <input type="text" id="authNickInput" placeholder="kaanorl_" />
+      </div>
+      <button class="btn primary" id="btnVerifyAdmin">Giriş Yap</button>
     </div>
   </div>
 
-  <!-- Admin Dashboard Modal (v65) -->
-  <div id="adminModal" class="hidden fixed inset-0 z-[1400] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="glass-panel max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
-      <div class="px-5 py-4 border-b border-purple-500/20 flex items-center justify-between">
-        <div>
-          <h3 class="text-lg font-bold">ArtBlasT v65 · Admin Paneli</h3>
-          <p id="adminStatusText" class="text-xs text-slate-400">Yerel/Supabase hibrit mod</p>
-        </div>
-        <button id="closeAdmin" class="btn-neon px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700">Kapat</button>
-      </div>
-
-      <!-- Tabs -->
-      <div class="px-5 pt-3 flex gap-2 border-b border-slate-800 pb-3 flex-wrap">
-        <button data-tab="config" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-purple-600 text-white">Genel Ayar</button>
-        <button data-tab="maintenance" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200">Bakım Modu</button>
-        <button data-tab="players" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200">Oyuncular</button>
-        <button data-tab="logs" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200">Denetim Kayıtları</button>
-      </div>
-
-      <div class="p-5 overflow-y-auto space-y-4 text-sm">
-        <!-- Session Box -->
-        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
-          <div class="text-xs">
-            <span class="text-slate-400">Yönetici Oturumu:</span>
-            <span id="adminSessionLabel" class="font-semibold text-amber-300 ml-1">Kapalı</span>
-          </div>
-          <div class="flex items-center gap-2">
-            <input id="adminEmailInput" type="email" placeholder="arif.kaan.oral2010@gmail.com"
-              class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs w-56" />
-            <button id="btnAdminLogin" class="btn-neon px-3 py-1.5 text-xs bg-purple-600 hover:bg-purple-500 text-white">
-              Oturum Aç
-            </button>
-            <button id="btnAdminLogout" class="btn-neon px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200">
-              Çıkış
-            </button>
-          </div>
-        </div>
-
-        <!-- Tab: Config -->
-        <div id="tab-config" class="admin-pane space-y-3">
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Duyuru Metni</label>
-            <input id="cfgAnnouncement" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" placeholder="Örn: Geri dönüşüm kapak etkinliği başladı!" />
-          </div>
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">İpucu Maliyeti (Jeton)</label>
-              <input id="cfgHintCost" type="number" min="1" max="500" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
-            </div>
-            <div>
-              <label class="block text-xs text-slate-400 mb-1">Oyuncu Takma Adı</label>
-              <input id="cfgNick" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
-            </div>
-          </div>
-          <button id="btnSaveConfig" class="btn-neon px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs">
-            Ayarları Kaydet
-          </button>
-        </div>
-
-        <!-- Tab: Maintenance -->
-        <div id="tab-maintenance" class="admin-pane hidden space-y-3">
-          <label class="flex items-center gap-2.5 cursor-pointer">
-            <input id="cfgMaintEnabled" type="checkbox" class="w-4 h-4 accent-purple-500" />
-            <span>Bakım Modunu Aktifleştir (Aktif admin oturumu bypass eder)</span>
-          </label>
-          <div>
-            <label class="block text-xs text-slate-400 mb-1">Bakım Mesajı</label>
-            <input id="cfgMaintReason" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
-          </div>
-          <button id="btnSaveMaint" class="btn-neon px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs">
-            Bakım Durumunu Uygula
-          </button>
-        </div>
-
-        <!-- Tab: Players -->
-        <div id="tab-players" class="admin-pane hidden space-y-3">
-          <div class="flex flex-wrap gap-2">
-            <button id="btnGrantTokens" class="btn-neon px-3 py-2 text-xs bg-sky-600 hover:bg-sky-500 text-white">+100 Jeton Ekle</button>
-            <button id="btnResetScore" class="btn-neon px-3 py-2 text-xs bg-rose-600 hover:bg-rose-500 text-white">Skoru Sıfırla</button>
-          </div>
-          <div id="adminLeaderboard" class="space-y-1.5 text-xs"></div>
-        </div>
-
-        <!-- Tab: Logs -->
-        <div id="tab-logs" class="admin-pane hidden space-y-2">
-          <div id="adminLogsList" class="space-y-1.5 text-xs font-mono"></div>
+  <div class="modal-backdrop hidden" id="adminModal">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+        <h3 style="margin:0;">Admin Paneli (kaanorl_)</h3>
+        <div style="display:flex; gap:8px;">
+          <button class="btn" id="btnLogoutAdmin">Çıkış</button>
+          <button class="btn" id="btnCloseAdmin">Kapat</button>
         </div>
       </div>
+      <div class="tabs">
+        <button class="btn tab-btn active" data-tab="config">Genel &amp; Bakım</button>
+        <button class="btn tab-btn" data-tab="players">Oyuncu Durumu</button>
+        <button class="btn tab-btn" data-tab="logs">Denetim Logları</button>
+      </div>
+
+      <div id="tabConfig">
+        <div class="field">
+          <label>Canlı Duyuru Metni</label>
+          <input type="text" id="announcementInput" placeholder="Örn. TÜBİTAK geri dönüşüm etkinliği başladı!" />
+        </div>
+        <label style="display:flex; align-items:center; gap:8px; margin-bottom:14px; cursor:pointer;">
+          <input type="checkbox" id="maintenanceToggle" />
+          <span>Bakım Modu Aktif (Aktif admin oturumu bypass eder)</span>
+        </label>
+        <div style="display:flex; gap:8px; flex-wrap:wrap;">
+          <button class="btn primary" id="btnSaveConfig">Kaydet</button>
+          <button class="btn" id="btnResetProgress">İlerlemeyi Sıfırla</button>
+        </div>
+      </div>
+
+      <div class="hidden" id="tabPlayers">
+        <div class="log-row" id="playerSummaryBox"></div>
+      </div>
+
+      <div class="hidden" id="tabLogs">
+        <div class="log-list" id="adminLogsBox"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hidden" id="maintenanceScreen">
+    <div class="maint-card">
+      <h2>Bakım Modu Aktif</h2>
+      <p style="color:var(--muted);">Sistem şu an güncelleniyor. Yetkili admin oturumu açıksa panelden kapatabilirsin.</p>
+      <button class="btn warn" id="btnMaintAdminOpen">Admin Girişi</button>
     </div>
   </div>
 
   <script>
-    // =========================================================================
-    // 1. Supabase Configuration (Safe Placeholder Fallback)
-    // =========================================================================
-    const SUPABASE_URL = 'cshumbnnxytfymwlyfcu';
-    const SUPABASE_KEY = 'sb_publishable_E0in75i7b6lTrIl-IvkFkQ_FtxzRapn';
-    const ADMIN_EMAIL = 'arif.kaan.oral2010@gmail.com';
-    const BOARD_SIZE = 10;
-
-    // =========================================================================
-    // 2. 16 Recycling Bottle-Cap Sets (Replacing Classic Art Paintings)
-    // =========================================================================
-    const PAINTINGS = [
-      { id: 1, title: 'Mavi PET Kapak', artist: 'Plastik · #1 PET', grid: 10, color: '#0ea5e9' },
-      { id: 2, title: 'Yeşil Cam Kavanoz Kapağı', artist: 'Cam · Geri Kazanım', grid: 10, color: '#10b981' },
-      { id: 3, title: 'Kırmızı İçecek Kapağı', artist: 'Plastik · HDPE', grid: 10, color: '#ef4444' },
-      { id: 4, title: 'Gri Metal Konserve Kapağı', artist: 'Metal · Alüminyum', grid: 10, color: '#94a3b8' },
-      { id: 5, title: 'Sarı Süt Kartonu Kapağı', artist: 'Kompozit · Tetra', grid: 10, color: '#eab308' },
-      { id: 6, title: 'Lacivert Bidon Kapağı', artist: 'Plastik · Temizlik', grid: 10, color: '#2563eb' },
-      { id: 7, title: 'Turuncu Meyve Suyu Kapağı', artist: 'Plastik · PP', grid: 10, color: '#f97316' },
-      { id: 8, title: 'Mor Kozmetik Kapağı', artist: 'Plastik · Ayrıştırma', grid: 10, color: '#8b5cf6' },
-      { id: 9, title: 'Bakır Kavanoz Kapağı', artist: 'Metal · Çelik', grid: 10, color: '#c2410c' },
-      { id: 10, title: 'Açık Yeşil Su Kapağı', artist: 'Plastik · Depozito', grid: 10, color: '#22c55e' },
-      { id: 11, title: 'Siyah Yağ Kapağı', artist: 'Endüstriyel · Atık', grid: 10, color: '#334155' },
-      { id: 12, title: 'Pembe Şişe Kapağı', artist: 'Plastik · Koleksiyon', grid: 10, color: '#ec4899' },
-      { id: 13, title: 'Turkuaz Termos Kapağı', artist: 'Polimer · Yeniden', grid: 10, color: '#06b6d4' },
-      { id: 14, title: 'Altın Teneke Kapağı', artist: 'Metal · Pres', grid: 10, color: '#f59e0b' },
-      { id: 15, title: 'Beyaz İlaç/Kutu Kapağı', artist: 'Sınıflı · PP', grid: 10, color: '#cbd5e1' },
-      { id: 16, title: 'TÜBİTAK Karma Kapak Seti', artist: 'Geri Dönüşüm · Final', grid: 10, color: '#a855f7' }
+    const CAP_LEVELS = [
+      { id: 1, title: "Mavi PET Kapak", category: "Plastik · #1", color: "#0ea5e9", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
+      { id: 2, title: "Yeşil Cam Kapağı", category: "Cam · Geri Kazanım", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
+      { id: 3, title: "Kırmızı Şişe Kapağı", category: "HDPE · Ayırma", color: "#ef4444", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
+      { id: 4, title: "Gri Metal Kapak", category: "Metal · Alüminyum", color: "#94a3b8", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
+      { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
+      { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
+      { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
+      { id: 8, title: "Mor Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#8b5cf6", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
+      { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
+      { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
+      { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
+      { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
+      { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
+      { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
+      { id: 15, title: "Beyaz Kutu Kapağı", category: "Sınıflı · PP", color: "#cbd5e1", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
+      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#14b8a6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
     ];
 
-    // Block Blast-style multi-cell cap shapes ([rowOffset, colOffset])
-    const CAP_SHAPES = [
+    const BLOCK_SHAPES = [
       [[0, 0]],
       [[0, 0], [0, 1]],
       [[0, 0], [1, 0]],
@@ -523,837 +348,463 @@
       [[0, 0], [0, 1], [1, 0], [1, 1]]
     ];
 
-    // =========================================================================
-    // 3. Realistic Canvas Bottle-Cap Generator (NO painting crops)
-    // =========================================================================
-    const capTextureCache = new Map();
+    const STORAGE_KEY = "artblast_v65_state";
+    const ADMIN_EMAIL = "arif.kaan.oral2010@gmail.com";
+    const ADMIN_HANDLE = "kaanorl_";
 
-    function makeRealisticCapDataUrl(cap) {
-      const key = `${cap.id}:${cap.color}`;
-      if (capTextureCache.has(key)) return capTextureCache.get(key);
+    const state = {
+      screen: "start",
+      nick: "Oyuncu",
+      score: 0,
+      tokens: 100,
+      unlockedLevel: 1,
+      completed: [],
+      activeLevelId: 1,
+      gridSize: 8,
+      board: Array(64).fill(null),
+      tray: [],
+      selectedTrayIdx: null,
+      config: { announcement: "", maintenance: false },
+      adminSession: { authenticated: false, email: "", handle: "" },
+      logs: []
+    };
 
-      const size = 256;
-      const canvas = document.createElement('canvas');
-      canvas.width = size;
-      canvas.height = size;
-      const ctx = canvas.getContext('2d');
-      const cx = size / 2;
-      const cy = size / 2;
-      const base = cap.color || '#a855f7';
-
-      // Outer serrated teeth
-      const teeth = 28;
-      ctx.save();
-      ctx.translate(cx, cy);
-      for (let i = 0; i < teeth; i++) {
-        ctx.rotate((Math.PI * 2) / teeth);
-        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(5,8,16,0.48)';
-        ctx.fillRect(-6, -124, 12, 18);
-      }
-      ctx.restore();
-
-      // Main cap body with radial metallic/plastic highlight
-      const grad = ctx.createRadialGradient(cx - 32, cy - 36, 12, cx, cy, 114);
-      grad.addColorStop(0, 'rgba(255,255,255,0.55)');
-      grad.addColorStop(0.24, base);
-      grad.addColorStop(0.84, base);
-      grad.addColorStop(1, '#070b14');
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, 108, 0, Math.PI * 2);
-      ctx.fillStyle = grad;
-      ctx.fill();
-
-      // Inner gasket rings
-      ctx.beginPath();
-      ctx.arc(cx, cy, 82, 0, Math.PI * 2);
-      ctx.lineWidth = 7;
-      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
-      ctx.stroke();
-
-      ctx.beginPath();
-      ctx.arc(cx, cy, 69, 0, Math.PI * 2);
-      ctx.lineWidth = 3.5;
-      ctx.strokeStyle = 'rgba(0,0,0,0.32)';
-      ctx.stroke();
-
-      // Recycling triangle emblem
-      ctx.save();
-      ctx.translate(cx, cy - 4);
-      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
-      ctx.lineWidth = 7;
-      ctx.lineJoin = 'round';
-      ctx.beginPath();
-      ctx.moveTo(0, -34);
-      ctx.lineTo(31, 20);
-      ctx.lineTo(-31, 20);
-      ctx.closePath();
-      ctx.stroke();
-
-      // Cap ID label
-      ctx.fillStyle = 'rgba(255,255,255,0.95)';
-      ctx.font = '800 20px Inter, system-ui, sans-serif';
-      ctx.textAlign = 'center';
-      ctx.fillText(`#${cap.id}`, 0, 56);
-      ctx.restore();
-
-      const dataUrl = canvas.toDataURL('image/png');
-      capTextureCache.set(key, dataUrl);
-      return dataUrl;
+    function saveState() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
     }
 
-    function getActivePieceSrc(cap) {
-      return makeRealisticCapDataUrl(cap);
-    }
-
-    // =========================================================================
-    // 4. State & Persistence
-    // =========================================================================
-    const STORAGE_KEY = 'artblast_v65_state';
-    const CONFIG_KEY = 'artblast_v65_config';
-    const LOGS_KEY = 'artblast_v65_logs';
-    const LB_KEY = 'artblast_v65_lb';
-
-    function defaultState() {
-      return {
-        nick: 'Oyuncu',
-        score: 0,
-        tokens: 100,
-        hintCost: 15,
-        capId: 1,
-        clearedLines: 0,
-        combo: 1,
-        sound: true,
-        adminEmail: ''
-      };
-    }
-
-    function defaultConfig() {
-      return {
-        announcement: 'ArtBlasT v65 aktif! Geri dönüşüm kapaklarını hizala ve satırları patlat.',
-        hintCost: 15,
-        maintenanceEnabled: false,
-        maintenanceReason: 'Sistem bakım çalışması sürüyor.'
-      };
-    }
-
-    function loadJson(key, fallback) {
+    function loadState() {
       try {
-        const raw = localStorage.getItem(key);
-        return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
-      } catch {
-        return fallback;
-      }
-    }
-
-    let state = loadJson(STORAGE_KEY, defaultState());
-    let configState = loadJson(CONFIG_KEY, defaultConfig());
-    let adminLogs = (() => {
-      try {
-        return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    })();
-    let leaderboard = (() => {
-      try {
-        return JSON.parse(localStorage.getItem(LB_KEY) || '[]');
-      } catch {
-        return [];
-      }
-    })();
-
-    // Board: null or { capId, color }
-    let boardCells = Array(BOARD_SIZE * BOARD_SIZE).fill(null);
-    let trayBlocks = [];
-    let undoStack = [];
-    let selectedTrayIndex = null;
-    let dragSession = null;
-
-    function saveAll() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-        localStorage.setItem(CONFIG_KEY, JSON.stringify(configState));
-        localStorage.setItem(LOGS_KEY, JSON.stringify(adminLogs.slice(0, 40)));
-        localStorage.setItem(LB_KEY, JSON.stringify(leaderboard.slice(0, 10)));
-      } catch (err) {
-        console.warn('Kayıt hatası:', err);
-      }
-    }
-
-    function addLog(action) {
-      adminLogs.unshift({
-        time: new Date().toLocaleTimeString('tr-TR'),
-        actor: state.adminEmail || 'yerel',
-        action
-      });
-      adminLogs = adminLogs.slice(0, 40);
-      saveAll();
-    }
-
-    function showToast(msg) {
-      const el = document.getElementById('toastBox');
-      el.textContent = msg;
-      el.classList.add('show');
-      clearTimeout(showToast._t);
-      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
-    }
-
-    // Web Audio SFX
-    function beep(freq = 520, duration = 0.08, type = 'sine') {
-      if (!state.sound) return;
-      try {
-        const AudioCtx = window.AudioContext || window.webkitAudioContext;
-        if (!AudioCtx) return;
-        const ctx = new AudioCtx();
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = type;
-        osc.frequency.value = freq;
-        gain.gain.value = 0.06;
-        osc.connect(gain);
-        gain.connect(ctx.destination);
-        osc.start();
-        osc.stop(ctx.currentTime + duration);
-      } catch {
-        // Ignore autoplay restrictions
-      }
-    }
-
-    function currentCap() {
-      return PAINTINGS.find(c => c.id === state.capId) || PAINTINGS[0];
-    }
-
-    function isAdminSession() {
-      return (state.adminEmail || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
-    }
-
-    // =========================================================================
-    // 5. Block Blast Tray & Placement Logic
-    // =========================================================================
-    function createRandomTrayBlock() {
-      const shape = CAP_SHAPES[Math.floor(Math.random() * CAP_SHAPES.length)];
-      const cap = Math.random() < 0.55
-        ? currentCap()
-        : PAINTINGS[Math.floor(Math.random() * PAINTINGS.length)];
-      return {
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
-        shape,
-        capId: cap.id,
-        color: cap.color
-      };
-    }
-
-    function refillTrayIfEmpty() {
-      if (trayBlocks.every(b => !b)) {
-        trayBlocks = [createRandomTrayBlock(), createRandomTrayBlock(), createRandomTrayBlock()];
-      }
-    }
-
-    function shapeBounds(shape) {
-      let maxR = 0, maxC = 0;
-      for (const [r, c] of shape) {
-        if (r > maxR) maxR = r;
-        if (c > maxC) maxC = c;
-      }
-      return { rows: maxR + 1, cols: maxC + 1 };
-    }
-
-    function canPlaceShape(shape, baseR, baseC) {
-      for (const [dr, dc] of shape) {
-        const r = baseR + dr;
-        const c = baseC + dc;
-        if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return false;
-        if (boardCells[r * BOARD_SIZE + c] !== null) return false;
-      }
-      return true;
-    }
-
-    function findLinesToClear(cells) {
-      const rows = [];
-      const cols = [];
-      for (let r = 0; r < BOARD_SIZE; r++) {
-        let full = true;
-        for (let c = 0; c < BOARD_SIZE; c++) {
-          if (!cells[r * BOARD_SIZE + c]) { full = false; break; }
-        }
-        if (full) rows.push(r);
-      }
-      for (let c = 0; c < BOARD_SIZE; c++) {
-        let full = true;
-        for (let r = 0; r < BOARD_SIZE; r++) {
-          if (!cells[r * BOARD_SIZE + c]) { full = false; break; }
-        }
-        if (full) cols.push(c);
-      }
-      return { rows, cols };
-    }
-
-    function placeBlockAt(trayIdx, baseR, baseC) {
-      const block = trayBlocks[trayIdx];
-      if (!block) return false;
-      if (!canPlaceShape(block.shape, baseR, baseC)) {
-        beep(210, 0.1, 'sawtooth');
-        return false;
-      }
-
-      undoStack.push({
-        boardCells: boardCells.map(x => (x ? { ...x } : null)),
-        trayBlocks: trayBlocks.map(b => (b ? { ...b, shape: b.shape.map(p => [...p]) } : null)),
-        score: state.score,
-        tokens: state.tokens,
-        clearedLines: state.clearedLines,
-        combo: state.combo
-      });
-      if (undoStack.length > 20) undoStack.shift();
-
-      for (const [dr, dc] of block.shape) {
-        const idx = (baseR + dr) * BOARD_SIZE + (baseC + dc);
-        boardCells[idx] = { capId: block.capId, color: block.color };
-      }
-
-      trayBlocks[trayIdx] = null;
-      selectedTrayIndex = null;
-
-      let gained = block.shape.length * 10;
-      const { rows, cols } = findLinesToClear(boardCells);
-      const totalLines = rows.length + cols.length;
-      const toClear = new Set();
-
-      rows.forEach(r => {
-        for (let c = 0; c < BOARD_SIZE; c++) toClear.add(r * BOARD_SIZE + c);
-      });
-      cols.forEach(c => {
-        for (let r = 0; r < BOARD_SIZE; r++) toClear.add(r * BOARD_SIZE + c);
-      });
-
-      if (totalLines > 0) {
-        state.combo += 1;
-        state.clearedLines += totalLines;
-        gained += totalLines * 100 * state.combo;
-        state.tokens += totalLines * 5;
-
-        // Animate cleared caps
-        toClear.forEach(idx => {
-          const cellEl = document.querySelector(`.board-cell[data-idx="${idx}"] .cap-piece`);
-          if (cellEl) cellEl.classList.add('cap-clear-anim');
+        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (!raw) return;
+        Object.assign(state, raw, {
+          config: Object.assign({}, state.config, raw.config || {}),
+          adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
+          board: Array.isArray(raw.board) && raw.board.length === 64 ? raw.board : Array(64).fill(null),
+          tray: Array.isArray(raw.tray) ? raw.tray : [],
+          logs: Array.isArray(raw.logs) ? raw.logs : []
         });
+      } catch (_) {}
+    }
 
-        beep(740, 0.16, 'triangle');
-        showToast(`${totalLines} satır/sütun temizlendi! +${gained} puan`);
+    function addLog(text) {
+      state.logs.unshift(`${new Date().toLocaleTimeString("tr-TR")} — ${text}`);
+      state.logs = state.logs.slice(0, 30);
+    }
 
-        setTimeout(() => {
-          toClear.forEach(idx => { boardCells[idx] = null; });
-          refillTrayIfEmpty();
-          renderAll();
-        }, 240);
-      } else {
-        state.combo = 1;
-        beep(480, 0.07, 'sine');
-        refillTrayIfEmpty();
+    function isAdminAuthenticated() {
+      return Boolean(state.adminSession?.authenticated) &&
+        (state.adminSession.email || "").trim().toLowerCase() === ADMIN_EMAIL &&
+        (state.adminSession.handle || "").trim() === ADMIN_HANDLE;
+    }
+
+    function refillTray() {
+      const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
+      state.tray = Array.from({ length: 3 }, () => ({
+        cells: BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)],
+        color: lvl.color
+      }));
+      state.selectedTrayIdx = null;
+    }
+
+    function startGame() {
+      const val = document.getElementById("nickInput").value.trim();
+      state.nick = val || "Oyuncu";
+      state.score = 0;
+      state.screen = "select";
+      if (!state.tray.length) refillTray();
+      addLog(`${state.nick} oyuna başladı.`);
+      saveState();
+      renderAll();
+    }
+
+    function openLevel(id) {
+      if (id > state.unlockedLevel) return;
+      state.activeLevelId = id;
+      state.board = Array(64).fill(null);
+      refillTray();
+      state.screen = "game";
+      saveState();
+      renderAll();
+    }
+
+    function canPlace(cells, r0, c0) {
+      const n = state.gridSize;
+      return cells.every(([dr, dc]) => {
+        const r = r0 + dr, c = c0 + dc;
+        return r >= 0 && c >= 0 && r < n && c < n && state.board[r * n + c] === null;
+      });
+    }
+
+    function clearGhost() {
+      document.querySelectorAll(".cell.ghost-ok, .cell.ghost-bad").forEach(el => {
+        el.classList.remove("ghost-ok", "ghost-bad");
+      });
+    }
+
+    function showGhost(cells, r0, c0) {
+      clearGhost();
+      if (r0 === null || c0 === null) return;
+      const ok = canPlace(cells, r0, c0);
+      const n = state.gridSize;
+      cells.forEach(([dr, dc]) => {
+        const r = r0 + dr, c = c0 + dc;
+        if (r >= 0 && c >= 0 && r < n && c < n) {
+          const el = document.querySelector(`.cell[data-idx="${r * n + c}"]`);
+          if (el) el.classList.add(ok ? "ghost-ok" : "ghost-bad");
+        }
+      });
+    }
+
+    function placeBlock(trayIdx, r0, c0) {
+      const block = state.tray[trayIdx];
+      if (!block || !canPlace(block.cells, r0, c0)) return false;
+
+      const n = state.gridSize;
+      block.cells.forEach(([dr, dc]) => {
+        state.board[(r0 + dr) * n + (c0 + dc)] = block.color;
+      });
+      state.tray[trayIdx] = null;
+      state.score += block.cells.length * 10;
+
+      const clearRows = [], clearCols = [];
+      for (let r = 0; r < n; r++) {
+        if (Array.from({ length: n }, (_, c) => state.board[r * n + c]).every(Boolean)) clearRows.push(r);
+      }
+      for (let c = 0; c < n; c++) {
+        if (Array.from({ length: n }, (_, r) => state.board[r * n + c]).every(Boolean)) clearCols.push(c);
+      }
+      clearRows.forEach(r => { for (let c = 0; c < n; c++) state.board[r * n + c] = null; });
+      clearCols.forEach(c => { for (let r = 0; r < n; r++) state.board[r * n + c] = null; });
+
+      const clearedCount = clearRows.length + clearCols.length;
+      if (clearedCount > 0) {
+        state.score += clearedCount * 100;
+        state.tokens += clearedCount * 5;
       }
 
-      state.score += gained;
-      saveAll();
+      if (state.tray.every(x => x === null)) refillTray();
+
+      const target = state.activeLevelId * 250;
+      if (state.score >= target) {
+        if (!state.completed.includes(state.activeLevelId)) {
+          state.completed.push(state.activeLevelId);
+          state.tokens += 25;
+          addLog(`${state.nick}, Bölüm ${state.activeLevelId} ödülünü kazandı (+25 jeton).`);
+        }
+        if (state.unlockedLevel < CAP_LEVELS.length && state.activeLevelId === state.unlockedLevel) {
+          state.unlockedLevel += 1;
+        }
+      }
+
+      saveState();
       renderAll();
       return true;
     }
 
-    // =========================================================================
-    // 6. Rendering
-    // =========================================================================
-    function renderBoard(ghost = null) {
-      const grid = document.getElementById('boardGrid');
-      if (!grid.children.length) {
-        for (let i = 0; i < BOARD_SIZE * BOARD_SIZE; i++) {
-          const cell = document.createElement('div');
-          cell.className = 'board-cell';
-          cell.dataset.idx = String(i);
-          cell.addEventListener('click', () => {
-            if (selectedTrayIndex === null) return;
-            const r = Math.floor(i / BOARD_SIZE);
-            const c = i % BOARD_SIZE;
-            if (!placeBlockAt(selectedTrayIndex, r, c)) {
-              showToast('Bu alana kapak bloğu sığmıyor.');
-            }
-          });
-          grid.appendChild(cell);
-        }
-      }
+    let dragState = null;
 
-      const ghostSet = new Map();
-      if (ghost && ghost.block && ghost.baseR !== null) {
-        const valid = canPlaceShape(ghost.block.shape, ghost.baseR, ghost.baseC);
-        for (const [dr, dc] of ghost.block.shape) {
-          const r = ghost.baseR + dr;
-          const c = ghost.baseC + dc;
-          if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE) {
-            ghostSet.set(r * BOARD_SIZE + c, valid);
-          }
-        }
-      }
-
-      for (let i = 0; i < BOARD_SIZE * BOARD_SIZE; i++) {
-        const cell = grid.children[i];
-        cell.classList.remove('ghost-valid', 'ghost-invalid', 'line-preview');
-        if (ghostSet.has(i)) {
-          cell.classList.add(ghostSet.get(i) ? 'ghost-valid' : 'ghost-invalid');
-        }
-
-        const data = boardCells[i];
-        if (data) {
-          const cap = PAINTINGS.find(c => c.id === data.capId) || currentCap();
-          const src = getActivePieceSrc(cap);
-          let piece = cell.querySelector('.cap-piece');
-          if (!piece) {
-            piece = document.createElement('div');
-            piece.className = 'cap-piece';
-            cell.appendChild(piece);
-          }
-          piece.style.backgroundImage = `url("${src}")`;
-        } else {
-          cell.innerHTML = '';
-        }
-      }
+    function hitTestBoardCell(clientX, clientY) {
+      const boardEl = document.getElementById("boardGrid");
+      if (!boardEl) return null;
+      const rect = boardEl.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
+      const n = state.gridSize;
+      const c = Math.floor(((clientX - rect.left) / rect.width) * n);
+      const r = Math.floor(((clientY - rect.top) / rect.height) * n);
+      return { r, c };
     }
 
-    function renderTray() {
-      const tray = document.getElementById('trayGrid');
-      tray.innerHTML = '';
+    function beginDrag(trayIdx, e) {
+      const block = state.tray[trayIdx];
+      if (!block) return;
+      e.preventDefault();
+      state.selectedTrayIdx = trayIdx;
 
-      trayBlocks.forEach((block, idx) => {
-        const slot = document.createElement('div');
-        slot.className = 'tray-slot';
-        if (!block) {
-          slot.classList.add('empty');
-          slot.innerHTML = '<span class="text-xs text-slate-600">Boş</span>';
-          tray.appendChild(slot);
-          return;
+      const dragLayer = document.getElementById("dragLayer");
+      dragLayer.innerHTML = "";
+      const preview = document.createElement("div");
+      preview.className = "drag-preview";
+      preview.appendChild(buildShapeGrid(block.cells, block.color, 42));
+      preview.style.left = `${e.clientX}px`;
+      preview.style.top = `${e.clientY}px`;
+      dragLayer.appendChild(preview);
+
+      dragState = { trayIdx, block, preview };
+      renderTrayOnly();
+    }
+
+    document.addEventListener("pointermove", (e) => {
+      if (!dragState) return;
+      dragState.preview.style.left = `${e.clientX}px`;
+      dragState.preview.style.top = `${e.clientY}px`;
+      const hit = hitTestBoardCell(e.clientX, e.clientY);
+      if (hit) showGhost(dragState.block.cells, hit.r, hit.c);
+      else clearGhost();
+    });
+
+    function endDrag(e) {
+      if (!dragState) return;
+      const hit = hitTestBoardCell(e.clientX, e.clientY);
+      if (hit) placeBlock(dragState.trayIdx, hit.r, hit.c);
+      clearGhost();
+      document.getElementById("dragLayer").innerHTML = "";
+      dragState = null;
+    }
+
+    document.addEventListener("pointerup", endDrag);
+    document.addEventListener("pointercancel", endDrag);
+
+    function buildShapeGrid(cells, color, cellPx = 22) {
+      const maxR = Math.max(...cells.map(x => x[0])) + 1;
+      const maxC = Math.max(...cells.map(x => x[1])) + 1;
+      const grid = document.createElement("div");
+      grid.className = "shape-grid";
+      grid.style.gridTemplateColumns = `repeat(${maxC}, ${cellPx}px)`;
+      grid.style.gridTemplateRows = `repeat(${maxR}, ${cellPx}px)`;
+
+      const set = new Set(cells.map(([r, c]) => `${r},${c}`));
+      for (let r = 0; r < maxR; r++) {
+        for (let c = 0; c < maxC; c++) {
+          const d = document.createElement("div");
+          d.className = "shape-cell" + (set.has(`${r},${c}`) ? " filled" : "");
+          if (set.has(`${r},${c}`)) d.style.setProperty("--c", color);
+          grid.appendChild(d);
         }
+      }
+      return grid;
+    }
 
-        if (selectedTrayIndex === idx) slot.classList.add('selected');
+    function renderStartPreview() {
+      const wrap = document.getElementById("startPreview3");
+      wrap.innerHTML = "";
+      CAP_LEVELS.slice(0, 3).forEach(lvl => {
+        const div = document.createElement("div");
+        div.className = "preview-item";
+        div.innerHTML = `<div class="cap" style="--c:${lvl.color}"></div><strong>${lvl.title}</strong><span class="level-meta">${lvl.valueTitle}</span>`;
+        wrap.appendChild(div);
+      });
+    }
 
-        const { rows, cols } = shapeBounds(block.shape);
-        const grid = document.createElement('div');
-        grid.className = 'shape-grid';
-        grid.style.gridTemplateColumns = `repeat(${cols}, 26px)`;
-        grid.style.gridTemplateRows = `repeat(${rows}, 26px)`;
+    function renderLevels() {
+      const grid = document.getElementById("levelsGrid");
+      grid.innerHTML = "";
+      CAP_LEVELS.forEach(lvl => {
+        const locked = lvl.id > state.unlockedLevel;
+        const done = state.completed.includes(lvl.id);
+        const card = document.createElement("div");
+        card.className = "level-card" + (locked ? " locked" : "");
+        card.innerHTML = `
+          <div class="level-top">
+            <div class="cap" style="--c:${lvl.color}"></div>
+            <div>
+              <strong>${lvl.id}. ${lvl.title}</strong>
+              <div class="level-meta">${lvl.category}</div>
+            </div>
+          </div>
+          <span class="tag ${done ? "done" : ""}">${done ? "Tamamlandı" : locked ? "Kilitli" : "Açık · " + lvl.valueTitle}</span>
+        `;
+        if (!locked) card.addEventListener("click", () => openLevel(lvl.id));
+        grid.appendChild(card);
+      });
+      document.getElementById("progressSummary").textContent = `${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
+    }
 
-        const occupied = new Set(block.shape.map(([r, c]) => `${r},${c}`));
-        const cap = PAINTINGS.find(c => c.id === block.capId) || currentCap();
-        const src = getActivePieceSrc(cap);
-
-        for (let r = 0; r < rows; r++) {
-          for (let c = 0; c < cols; c++) {
-            const cell = document.createElement('div');
-            if (occupied.has(`${r},${c}`)) {
-              cell.className = 'shape-cell cap-piece';
-              cell.style.backgroundImage = `url("${src}")`;
-            } else {
-              cell.className = 'shape-cell empty-cell';
-            }
-            grid.appendChild(cell);
-          }
+    function renderBoardOnly() {
+      const grid = document.getElementById("boardGrid");
+      grid.innerHTML = "";
+      state.board.forEach((color, idx) => {
+        const cell = document.createElement("div");
+        cell.className = "cell";
+        cell.dataset.idx = idx;
+        if (color) {
+          const cap = document.createElement("div");
+          cap.className = "cell-cap";
+          cap.style.setProperty("--c", color);
+          cell.appendChild(cap);
         }
-
-        slot.appendChild(grid);
-
-        slot.addEventListener('click', () => {
-          selectedTrayIndex = selectedTrayIndex === idx ? null : idx;
-          renderTray();
+        cell.addEventListener("click", () => {
+          if (state.selectedTrayIdx === null) return;
+          const r = Math.floor(idx / state.gridSize);
+          const c = idx % state.gridSize;
+          placeBlock(state.selectedTrayIdx, r, c);
         });
+        grid.appendChild(cell);
+      });
+    }
 
-        slot.addEventListener('pointerdown', (e) => {
-          if (e.button !== 0 && e.pointerType === 'mouse') return;
-          selectedTrayIndex = idx;
-          startDrag(idx, e.clientX, e.clientY);
-        });
-
+    function renderTrayOnly() {
+      const tray = document.getElementById("trayGrid");
+      tray.innerHTML = "";
+      state.tray.forEach((block, idx) => {
+        const slot = document.createElement("div");
+        slot.className = "tray-slot" + (state.selectedTrayIdx === idx ? " selected" : "");
+        if (block) {
+          slot.appendChild(buildShapeGrid(block.cells, block.color, 22));
+          slot.addEventListener("pointerdown", (e) => beginDrag(idx, e));
+          slot.addEventListener("click", () => {
+            state.selectedTrayIdx = idx;
+            renderTrayOnly();
+          });
+        } else {
+          slot.innerHTML = `<span class="level-meta">Kullanıldı</span>`;
+        }
         tray.appendChild(slot);
       });
     }
 
-    function renderHudAndCap() {
-      const cap = currentCap();
-      const src = getActivePieceSrc(cap);
-
-      document.getElementById('hudScore').textContent = String(state.score);
-      document.getElementById('hudTokens').textContent = String(state.tokens);
-      document.getElementById('hintCostLabel').textContent = String(configState.hintCost || state.hintCost || 15);
-      document.getElementById('comboBadge').textContent = `Kombo x${state.combo}`;
-      document.getElementById('clearedBadge').textContent = `${state.clearedLines} Temizlendi`;
-
-      document.getElementById('capTitle').textContent = cap.title;
-      document.getElementById('capMeta').textContent = `${cap.artist} · Satır/Sütun temizle`;
-      document.getElementById('capCodeBadge').textContent = `#${cap.id}`;
-      document.getElementById('previewTitle').textContent = cap.title;
-      document.getElementById('previewCategory').textContent = cap.artist;
-
-      document.getElementById('headerCapThumb').src = src;
-      document.getElementById('previewCapImg').src = src;
-      document.getElementById('btnSound').textContent = `Ses: ${state.sound ? 'Açık' : 'Kapalı'}`;
-
-      // Announcement
-      const annBar = document.getElementById('announcementBar');
-      if (configState.announcement && configState.announcement.trim()) {
-        document.getElementById('announcementText').textContent = configState.announcement;
-        annBar.classList.remove('hidden');
-      } else {
-        annBar.classList.add('hidden');
-      }
-
-      // Maintenance with Admin Bypass
-      const maintEl = document.getElementById('maintenanceScreen');
-      const bypassBadge = document.getElementById('adminBypassBadge');
-      if (configState.maintenanceEnabled && !isAdminSession()) {
-        document.getElementById('maintenanceReason').textContent =
-          configState.maintenanceReason || 'Sistem bakım çalışması sürüyor.';
-        maintEl.classList.remove('hidden');
-        bypassBadge.classList.add('hidden');
-      } else {
-        maintEl.classList.add('hidden');
-        bypassBadge.classList.toggle('hidden', !isAdminSession());
-      }
-    }
-
-    function renderLeaderboard() {
-      const list = document.getElementById('leaderboardList');
-      const sorted = [...leaderboard].sort((a, b) => b.score - a.score).slice(0, 5);
-      if (!sorted.length) {
-        list.innerHTML = '<p class="text-slate-500">Henüz kayıtlı skor yok.</p>';
-        return;
-      }
-      list.innerHTML = sorted.map((row, i) => `
-        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
-          <span><strong class="text-purple-300">#${i + 1}</strong> ${row.nick}</span>
-          <span class="font-bold text-white">${row.score}</span>
-        </div>
-      `).join('');
-    }
-
     function renderAll() {
-      renderHudAndCap();
-      renderBoard();
-      renderTray();
-      renderLeaderboard();
-    }
+      const maintEl = document.getElementById("maintenanceScreen");
+      const showMaint = Boolean(state.config.maintenance) && !isAdminAuthenticated();
+      maintEl.classList.toggle("hidden", !showMaint);
 
-    // =========================================================================
-    // 7. Pointer / Touch Drag-and-Drop
-    // =========================================================================
-    function startDrag(trayIdx, clientX, clientY) {
-      const block = trayBlocks[trayIdx];
-      if (!block) return;
-
-      const { rows, cols } = shapeBounds(block.shape);
-      const cap = PAINTINGS.find(c => c.id === block.capId) || currentCap();
-      const src = getActivePieceSrc(cap);
-      const occupied = new Set(block.shape.map(([r, c]) => `${r},${c}`));
-
-      const dragEl = document.createElement('div');
-      dragEl.className = 'drag-shape';
-      dragEl.style.gridTemplateColumns = `repeat(${cols}, 34px)`;
-      dragEl.style.gridTemplateRows = `repeat(${rows}, 34px)`;
-
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const cell = document.createElement('div');
-          if (occupied.has(`${r},${c}`)) {
-            cell.className = 'shape-cell cap-piece';
-            cell.style.backgroundImage = `url("${src}")`;
-          } else {
-            cell.className = 'shape-cell empty-cell';
-          }
-          dragEl.appendChild(cell);
-        }
-      }
-
-      const layer = document.getElementById('dragLayer');
-      layer.innerHTML = '';
-      layer.appendChild(dragEl);
-
-      dragSession = { trayIdx, block, dragEl };
-      moveDrag(clientX, clientY);
-    }
-
-    function hitBoardCell(clientX, clientY) {
-      const grid = document.getElementById('boardGrid');
-      const rect = grid.getBoundingClientRect();
-      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
-        return null;
-      }
-      const c = Math.floor(((clientX - rect.left) / rect.width) * BOARD_SIZE);
-      const r = Math.floor(((clientY - rect.top) / rect.height) * BOARD_SIZE);
-      return { r: Math.max(0, Math.min(BOARD_SIZE - 1, r)), c: Math.max(0, Math.min(BOARD_SIZE - 1, c)) };
-    }
-
-    function moveDrag(clientX, clientY) {
-      if (!dragSession) return;
-      dragSession.dragEl.style.left = `${clientX}px`;
-      dragSession.dragEl.style.top = `${clientY}px`;
-
-      const hit = hitBoardCell(clientX, clientY - 28);
-      if (hit) {
-        renderBoard({ block: dragSession.block, baseR: hit.r, baseC: hit.c });
+      const ann = document.getElementById("announcementBar");
+      if (state.config.announcement) {
+        ann.textContent = `Duyuru: ${state.config.announcement}`;
+        ann.classList.remove("hidden");
       } else {
-        renderBoard(null);
+        ann.classList.add("hidden");
       }
+
+      document.getElementById("hudNick").textContent = `Rumuz: ${state.nick}`;
+      document.getElementById("hudScore").textContent = `Puan: ${state.score}`;
+      document.getElementById("hudTokens").textContent = `Jeton: ${state.tokens}`;
+
+      document.getElementById("startScreen").classList.toggle("hidden", state.screen !== "start");
+      document.getElementById("selectScreen").classList.toggle("hidden", state.screen !== "select");
+      document.getElementById("gameScreen").classList.toggle("hidden", state.screen !== "game");
+
+      if (state.screen === "start") renderStartPreview();
+      if (state.screen === "select") renderLevels();
+      if (state.screen === "game") {
+        const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
+        document.getElementById("activeLevelTitle").textContent = `${lvl.id}. ${lvl.title}`;
+        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
+        document.getElementById("boardUnderlay").style.color = lvl.color;
+        document.getElementById("valueTitle").textContent = `${lvl.valueTitle} (Değerler Eğitimi)`;
+        document.getElementById("valueText").textContent = lvl.valueText;
+        document.getElementById("badgesList").innerHTML = state.completed.length
+          ? `<strong>Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
+          : `<span class="level-meta">Henüz rozet kazanılmadı.</span>`;
+        renderBoardOnly();
+        renderTrayOnly();
+      }
+
+      document.getElementById("playerSummaryBox").textContent =
+        `${state.nick} — Puan: ${state.score}, Jeton: ${state.tokens}, Açık Bölüm: ${state.unlockedLevel}/16, Admin: ${isAdminAuthenticated() ? ADMIN_HANDLE : "Kapalı"}`;
+      document.getElementById("adminLogsBox").innerHTML = state.logs.length
+        ? state.logs.map(l => `<div class="log-row">${l}</div>`).join("")
+        : `<div class="log-row">Henüz kayıt yok.</div>`;
     }
 
-    function endDrag(clientX, clientY) {
-      if (!dragSession) return;
-      const { trayIdx, block } = dragSession;
-      const hit = hitBoardCell(clientX, clientY - 28);
-      document.getElementById('dragLayer').innerHTML = '';
-      dragSession = null;
-
-      if (hit && canPlaceShape(block.shape, hit.r, hit.c)) {
-        placeBlockAt(trayIdx, hit.r, hit.c);
-      } else {
-        renderBoard(null);
-        renderTray();
-      }
-    }
-
-    window.addEventListener('pointermove', (e) => {
-      if (!dragSession) return;
-      moveDrag(e.clientX, e.clientY);
+    document.getElementById("btnStartGame").addEventListener("click", startGame);
+    document.getElementById("btnToSelect").addEventListener("click", () => {
+      if (state.screen === "start") state.screen = "select";
+      else state.screen = state.screen === "game" ? "select" : "game";
+      renderAll();
+    });
+    document.getElementById("btnRefill").addEventListener("click", () => {
+      if (state.tokens < 10) return alert("Yeterli jeton yok.");
+      state.tokens -= 10;
+      refillTray();
+      saveState();
+      renderAll();
+    });
+    document.getElementById("btnClearBoard").addEventListener("click", () => {
+      state.board = Array(64).fill(null);
+      saveState();
+      renderBoardOnly();
     });
 
-    window.addEventListener('pointerup', (e) => {
-      if (!dragSession) return;
-      endDrag(e.clientX, e.clientY);
-    });
-
-    // =========================================================================
-    // 8. Controls, Gallery & Admin v65
-    // =========================================================================
-    document.getElementById('btnHint').addEventListener('click', () => {
-      const cost = configState.hintCost || state.hintCost || 15;
-      if (state.tokens < cost) {
-        showToast('Yeterli jeton yok.');
+    function openAdminFlow() {
+      if (isAdminAuthenticated()) {
+        document.getElementById("announcementInput").value = state.config.announcement || "";
+        document.getElementById("maintenanceToggle").checked = Boolean(state.config.maintenance);
+        document.getElementById("adminModal").classList.remove("hidden");
         return;
       }
-      const idx = trayBlocks.findIndex(Boolean);
-      if (idx === -1) return;
-      const block = trayBlocks[idx];
-      for (let r = 0; r < BOARD_SIZE; r++) {
-        for (let c = 0; c < BOARD_SIZE; c++) {
-          if (canPlaceShape(block.shape, r, c)) {
-            state.tokens -= cost;
-            placeBlockAt(idx, r, c);
-            showToast('İpucuyla uygun kapak bloğu yerleştirildi.');
-            return;
-          }
-        }
+      document.getElementById("authEmailInput").value = "";
+      document.getElementById("authNickInput").value = "";
+      document.getElementById("adminAuthModal").classList.remove("hidden");
+    }
+
+    document.getElementById("btnOpenAdmin").addEventListener("click", openAdminFlow);
+    document.getElementById("btnMaintAdminOpen").addEventListener("click", openAdminFlow);
+    document.getElementById("btnCloseAdminAuth").addEventListener("click", () => {
+      document.getElementById("adminAuthModal").classList.add("hidden");
+    });
+
+    document.getElementById("btnVerifyAdmin").addEventListener("click", () => {
+      const email = document.getElementById("authEmailInput").value.trim().toLowerCase();
+      const handle = document.getElementById("authNickInput").value.trim();
+      if (email !== ADMIN_EMAIL || handle !== ADMIN_HANDLE) {
+        return alert("Yetkisiz giriş! Sadece Kaan Oral (kaanorl_) giriş yapabilir.");
       }
-      showToast('Tahtada uygun yer bulunamadı.');
-    });
-
-    document.getElementById('btnShuffle').addEventListener('click', () => {
-      trayBlocks = [createRandomTrayBlock(), createRandomTrayBlock(), createRandomTrayBlock()];
-      selectedTrayIndex = null;
-      beep(600, 0.08);
-      renderTray();
-      showToast('Kapak blokları yenilendi.');
-    });
-
-    document.getElementById('btnUndo').addEventListener('click', () => {
-      const prev = undoStack.pop();
-      if (!prev) {
-        showToast('Geri alınacak hamle yok.');
-        return;
-      }
-      boardCells = prev.boardCells;
-      trayBlocks = prev.trayBlocks;
-      state.score = prev.score;
-      state.tokens = prev.tokens;
-      state.clearedLines = prev.clearedLines;
-      state.combo = prev.combo;
-      selectedTrayIndex = null;
-      saveAll();
+      state.adminSession = { authenticated: true, email, handle };
+      addLog(`Admin oturumu açıldı (${handle}).`);
+      saveState();
+      document.getElementById("adminAuthModal").classList.add("hidden");
+      openAdminFlow();
       renderAll();
-      showToast('Son hamle geri alındı.');
     });
 
-    document.getElementById('btnSound').addEventListener('click', () => {
-      state.sound = !state.sound;
-      saveAll();
-      renderHudAndCap();
-    });
-
-    document.getElementById('btnResetBoard').addEventListener('click', () => {
-      boardCells = Array(BOARD_SIZE * BOARD_SIZE).fill(null);
-      state.combo = 1;
-      undoStack = [];
-      saveAll();
+    document.getElementById("btnLogoutAdmin").addEventListener("click", () => {
+      state.adminSession = { authenticated: false, email: "", handle: "" };
+      addLog("Admin oturumu kapatıldı.");
+      saveState();
+      document.getElementById("adminModal").classList.add("hidden");
       renderAll();
-      showToast('Tahta temizlendi.');
     });
 
-    document.getElementById('btnSubmitScore').addEventListener('click', () => {
-      leaderboard.push({ nick: state.nick || 'Oyuncu', score: state.score, capId: state.capId });
-      leaderboard.sort((a, b) => b.score - a.score);
-      leaderboard = leaderboard.slice(0, 10);
-      saveAll();
-      renderLeaderboard();
-      showToast('Skor liderlik tablosuna eklendi.');
+    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
+      document.getElementById("adminModal").classList.add("hidden");
     });
 
-    // Gallery
-    function openGallery() {
-      const grid = document.getElementById('galleryGrid');
-      grid.innerHTML = '';
-      PAINTINGS.forEach(cap => {
-        const src = makeRealisticCapDataUrl(cap);
-        const card = document.createElement('button');
-        card.className = `p-3 rounded-2xl border text-left transition flex flex-col items-center gap-2 ${
-          cap.id === state.capId
-            ? 'bg-purple-900/40 border-purple-400'
-            : 'bg-slate-900/70 border-slate-800 hover:border-purple-500/50'
-        }`;
-        card.innerHTML = `
-          <img src="${src}" alt="${cap.title}" class="w-16 h-16 rounded-full shadow-lg" />
-          <div class="text-center">
-            <div class="text-xs font-bold text-white">${cap.title}</div>
-            <div class="text-[11px] text-slate-400">${cap.artist}</div>
-          </div>
-        `;
-        card.addEventListener('click', () => {
-          state.capId = cap.id;
-          saveAll();
-          renderAll();
-          document.getElementById('galleryModal').classList.add('hidden');
-          showToast(`${cap.title} seçildi.`);
-        });
-        grid.appendChild(card);
-      });
-      document.getElementById('galleryModal').classList.remove('hidden');
-    }
-
-    document.getElementById('btnGallery').addEventListener('click', openGallery);
-    document.getElementById('closeGallery').addEventListener('click', () => {
-      document.getElementById('galleryModal').classList.add('hidden');
-    });
-
-    // Admin Modal
-    function syncAdminForm() {
-      document.getElementById('adminSessionLabel').textContent = isAdminSession()
-        ? `Aktif (${state.adminEmail})`
-        : 'Kapalı';
-      document.getElementById('adminStatusText').textContent =
-        SUPABASE_URL && SUPABASE_KEY ? 'Supabase bağlı' : 'Yerel v65 mod (placeholder anahtar)';
-      document.getElementById('cfgAnnouncement').value = configState.announcement || '';
-      document.getElementById('cfgHintCost').value = configState.hintCost || 15;
-      document.getElementById('cfgNick').value = state.nick || 'Oyuncu';
-      document.getElementById('cfgMaintEnabled').checked = Boolean(configState.maintenanceEnabled);
-      document.getElementById('cfgMaintReason').value = configState.maintenanceReason || '';
-
-      document.getElementById('adminLeaderboard').innerHTML = leaderboard.length
-        ? leaderboard.map((r, i) => `<div class="p-2 rounded bg-slate-900 border border-slate-800">#${i + 1} ${r.nick} — ${r.score} puan</div>`).join('')
-        : '<div class="text-slate-500">Kayıt yok.</div>';
-
-      document.getElementById('adminLogsList').innerHTML = adminLogs.length
-        ? adminLogs.map(l => `<div class="p-2 rounded bg-slate-900 border border-slate-800">[${l.time}] ${l.actor}: ${l.action}</div>`).join('')
-        : '<div class="text-slate-500">Henüz denetim kaydı yok.</div>';
-    }
-
-    function openAdmin() {
-      syncAdminForm();
-      document.getElementById('adminModal').classList.remove('hidden');
-    }
-
-    document.getElementById('btnAdmin').addEventListener('click', openAdmin);
-    document.getElementById('btnMaintAdmin').addEventListener('click', openAdmin);
-    document.getElementById('btnMaintRetry').addEventListener('click', renderHudAndCap);
-    document.getElementById('closeAdmin').addEventListener('click', () => {
-      document.getElementById('adminModal').classList.add('hidden');
-    });
-
-    document.querySelectorAll('.admin-tab').forEach(btn => {
-      btn.addEventListener('click', () => {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
         const tab = btn.dataset.tab;
-        document.querySelectorAll('.admin-tab').forEach(b => {
-          b.className = 'admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200';
-        });
-        btn.className = 'admin-tab btn-neon px-3 py-1.5 text-xs bg-purple-600 text-white';
-        document.querySelectorAll('.admin-pane').forEach(p => p.classList.add('hidden'));
-        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+        document.getElementById("tabConfig").classList.toggle("hidden", tab !== "config");
+        document.getElementById("tabPlayers").classList.toggle("hidden", tab !== "players");
+        document.getElementById("tabLogs").classList.toggle("hidden", tab !== "logs");
       });
     });
 
-    document.getElementById('btnAdminLogin').addEventListener('click', () => {
-      const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
-      if (email !== ADMIN_EMAIL.toLowerCase()) {
-        showToast('Yetkisiz yönetici e-postası.');
-        return;
-      }
-      state.adminEmail = email;
-      addLog('Admin oturumu açıldı (maintenance bypass aktif)');
-      saveAll();
-      syncAdminForm();
-      renderHudAndCap();
-      showToast('Admin oturumu açıldı.');
-    });
-
-    document.getElementById('btnAdminLogout').addEventListener('click', () => {
-      addLog('Admin oturumu kapatıldı');
-      state.adminEmail = '';
-      saveAll();
-      syncAdminForm();
-      renderHudAndCap();
-      showToast('Oturum kapatıldı.');
-    });
-
-    document.getElementById('btnSaveConfig').addEventListener('click', () => {
-      configState.announcement = document.getElementById('cfgAnnouncement').value.trim();
-      configState.hintCost = Math.max(1, Number(document.getElementById('cfgHintCost').value) || 15);
-      state.nick = document.getElementById('cfgNick').value.trim() || 'Oyuncu';
-      state.hintCost = configState.hintCost;
-      addLog('Genel ayarlar güncellendi');
-      saveAll();
+    document.getElementById("btnSaveConfig").addEventListener("click", () => {
+      if (!isAdminAuthenticated()) return;
+      state.config.announcement = document.getElementById("announcementInput").value.trim();
+      state.config.maintenance = document.getElementById("maintenanceToggle").checked;
+      addLog(`Admin ayarı güncellendi (Bakım: ${state.config.maintenance ? "Açık" : "Kapalı"}).`);
+      saveState();
       renderAll();
-      showToast('Ayarlar kaydedildi.');
     });
 
-    document.getElementById('btnSaveMaint').addEventListener('click', () => {
-      configState.maintenanceEnabled = document.getElementById('cfgMaintEnabled').checked;
-      configState.maintenanceReason = document.getElementById('cfgMaintReason').value.trim() || 'Bakım çalışması sürüyor.';
-      addLog(`Bakım modu: ${configState.maintenanceEnabled ? 'AÇIK' : 'KAPALI'}`);
-      saveAll();
-      renderHudAndCap();
-      showToast('Bakım durumu güncellendi.');
-    });
-
-    document.getElementById('btnGrantTokens').addEventListener('click', () => {
-      state.tokens += 100;
-      addLog('+100 jeton eklendi');
-      saveAll();
-      syncAdminForm();
-      renderHudAndCap();
-      showToast('+100 jeton eklendi.');
-    });
-
-    document.getElementById('btnResetScore').addEventListener('click', () => {
+    document.getElementById("btnResetProgress").addEventListener("click", () => {
+      if (!isAdminAuthenticated()) return;
       state.score = 0;
-      state.clearedLines = 0;
-      state.combo = 1;
-      addLog('Skor sıfırlandı');
-      saveAll();
-      syncAdminForm();
-      renderHudAndCap();
-      showToast('Skor sıfırlandı.');
+      state.tokens = 100;
+      state.unlockedLevel = 1;
+      state.completed = [];
+      state.board = Array(64).fill(null);
+      refillTray();
+      addLog("İlerleme sıfırlandı.");
+      saveState();
+      renderAll();
     });
 
-    // =========================================================================
-    // 9. Boot
-    // =========================================================================
-    (function init() {
-      // Pre-generate all 16 realistic bottle caps on load
-      PAINTINGS.forEach(cap => makeRealisticCapDataUrl(cap));
-      refillTrayIfEmpty();
-      renderAll();
-    })();
+    loadState();
+    if (!state.tray.length) refillTray();
+    renderAll();
+
+    // İmza: Kaan Oral (@skyren_w) | Admin: kaanorl_ | ArtBlasT v65
+    window.ARTBLAST_SIGNATURE = Object.freeze({
+      author: "Kaan Oral",
+      handle: "skyren_w",
+      adminNick: "kaanorl_",
+      adminEmail: "arif.kaan.oral2010@gmail.com",
+      version: "v65"
+    });
   </script>
 </body>
 </html>
