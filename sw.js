@@ -1,12 +1,14 @@
-const CACHE_NAME = 'artblast-v66';
+const CACHE_NAME = "artblast-v66-final";
 const CORE = [
-  './',
-  './index.html',
-  './manifest.webmanifest',
+  "./",
+  "./index.html",
+  "./manifest.webmanifest",
+  "./icon-192.png",
+  "./icon-512.png",
   ...Array.from({ length: 16 }, (_, i) => `./${i + 1}.jpeg`)
 ];
 
-self.addEventListener('install', (e) => {
+self.addEventListener("install", (e) => {
   e.waitUntil(
     caches.open(CACHE_NAME)
       .then((c) => c.addAll(CORE))
@@ -14,7 +16,7 @@ self.addEventListener('install', (e) => {
   );
 });
 
-self.addEventListener('activate', (e) => {
+self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
@@ -24,13 +26,13 @@ self.addEventListener('activate', (e) => {
   );
 });
 
-self.addEventListener('fetch', (e) => {
+self.addEventListener("fetch", (e) => {
   const req = e.request;
-  if (req.method !== 'GET') return;
+  if (req.method !== "GET") return;
 
-  if (req.mode === 'navigate') {
+  if (req.mode === "navigate") {
     e.respondWith(
-      fetch(req).catch(() => caches.match('./index.html'))
+      fetch(req).catch(() => caches.match("./index.html"))
     );
     return;
   }
