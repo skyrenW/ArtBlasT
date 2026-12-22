@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArtBlasT v65 — Geri Dönüşüm Bulmacası</title>
+  <title>ArtBlasT v65 — Geri Dönüşüm Bulmacası (12×12)</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
@@ -18,6 +18,7 @@
       --accent: #a855f7;
       --accent-2: #c084fc;
       --danger: #f43f5e;
+      --gold: #facc15;
     }
 
     * { box-sizing: border-box; }
@@ -75,7 +76,7 @@
       background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(192, 132, 252, 0.45); font-size: 14px;
     }
 
-    .container { max-width: 1220px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 20px; }
     .start-card {
       max-width: 960px; margin: 28px auto; padding: 28px; border-radius: 22px;
       background: var(--panel); border: 1px solid var(--line); text-align: center;
@@ -114,52 +115,57 @@
     }
     .tag.done { background: rgba(192, 132, 252, 0.32); color: #fff; }
 
-    .game-layout { display: grid; grid-template-columns: minmax(320px, 1fr) 330px; gap: 20px; align-items: start; }
+    .game-layout { display: grid; grid-template-columns: minmax(340px, 1fr) 330px; gap: 20px; align-items: start; }
     @media (max-width: 920px) { .game-layout { grid-template-columns: 1fr; } }
 
     .board-card, .side-card {
       background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
     }
     .board-wrap {
-      position: relative; width: 100%; max-width: 560px; margin: 0 auto;
+      position: relative; width: 100%; max-width: 600px; margin: 0 auto;
       background: #0d081d; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
     }
     .board-underlay {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
-      opacity: 0.24; pointer-events: none;
+      opacity: 0.28; pointer-events: none;
     }
     .board-grid {
       position: relative; z-index: 2; width: 100%; height: 100%;
-      display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
+      display: grid; grid-template-columns: repeat(12, 1fr); grid-template-rows: repeat(12, 1fr);
     }
     .cell {
-      border: 1px solid rgba(216, 180, 254, 0.16); display: grid; place-items: center; padding: 2px;
-      position: relative; background: rgba(7, 5, 15, 0.42); transition: box-shadow 0.12s ease, background 0.12s ease;
+      border: 1px solid rgba(216, 180, 254, 0.15); display: grid; place-items: center; padding: 1.5px;
+      position: relative; background: rgba(7, 5, 15, 0.36); transition: box-shadow 0.12s ease, background 0.12s ease;
     }
     .cell.home-hint {
-      box-shadow: inset 0 0 0 2px rgba(250, 204, 21, 0.78), 0 0 14px rgba(192, 132, 252, 0.6);
-      background: rgba(168, 85, 247, 0.24);
+      background: rgba(250, 204, 21, 0.24);
+      box-shadow: inset 0 0 0 2px var(--gold), 0 0 16px rgba(250, 204, 21, 0.9);
       z-index: 3;
     }
-    .cell.ghost-ok {
-      background: rgba(168, 85, 247, 0.34);
-      box-shadow: inset 0 0 0 2px #e9d5ff, 0 0 16px rgba(192, 132, 252, 0.75);
-    }
     .cell.ghost-bad {
-      background: rgba(244, 63, 94, 0.28);
-      box-shadow: inset 0 0 0 2px #fda4af;
+      background: rgba(244, 63, 94, 0.26);
+      box-shadow: inset 0 0 0 1.5px var(--danger);
+    }
+    .cell.reject-flash {
+      animation: rejectShake 0.25s ease;
+      box-shadow: inset 0 0 0 2px var(--danger);
+    }
+    @keyframes rejectShake {
+      0%, 100% { transform: translateX(0); }
+      35% { transform: translateX(-3px); }
+      70% { transform: translateX(3px); }
     }
 
     .art-piece {
-      width: 100%; height: 100%; border-radius: 6px;
+      width: 100%; height: 100%; border-radius: 4px;
       background-repeat: no-repeat;
-      background-size: 800% 800%;
-      border: 1.5px solid rgba(245, 242, 255, 0.42);
-      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+      background-size: 1200% 1200%;
+      border: 1px solid rgba(245, 242, 255, 0.55);
+      box-shadow: 0 3px 8px rgba(0, 0, 0, 0.45);
     }
     .art-piece.placed-ok {
-      border-color: rgba(250, 204, 21, 0.95);
-      box-shadow: 0 0 14px rgba(250, 204, 21, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+      border-color: var(--gold);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.9), inset 0 0 0 1px rgba(255, 255, 255, 0.6);
     }
 
     .status-banner {
@@ -170,16 +176,18 @@
 
     .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .tray-slot {
-      min-height: 118px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
-      display: grid; place-items: center; padding: 10px; touch-action: none; user-select: none; cursor: grab;
+      min-height: 128px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+      padding: 10px; touch-action: none; user-select: none; cursor: grab;
     }
-    .tray-slot.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.45); }
-    .shape-grid { display: grid; gap: 3px; }
-    .shape-cell { width: 24px; height: 24px; border-radius: 5px; }
+    .tray-slot.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45); }
+    .tray-hint { font-size: 11px; color: var(--muted); }
+    .shape-grid { display: grid; gap: 2.5px; }
+    .shape-cell { width: 20px; height: 20px; border-radius: 4px; }
 
     #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
-    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.85)); }
-    .drag-preview .shape-cell { width: 46px; height: 46px; }
+    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 16px rgba(250, 204, 21, 0.75)); }
+    .drag-preview .shape-cell { width: 38px; height: 38px; }
 
     .value-box {
       margin-top: 14px; padding: 12px; border-radius: 12px;
@@ -232,7 +240,7 @@
     <div class="brand">
       <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · Mor Tema</span>
+      <span class="brand-badge">✦ v65 · 12×12</span>
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">◈ Oyuncu</span>
@@ -247,8 +255,8 @@
 
   <main class="container">
     <section class="start-card" id="startScreen">
-      <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Resim parçalarını doğru yerine oturt; doğru konum bulunduğunda etrafı parlar.</p>
+      <h1>✦ Geri Dönüşüm Bulmacası (12×12)</h1>
+      <p>16 tablodan rastgele gelen parçaları kendi koordinatına oturt; doğru yerde altın ışık yanar, yanlış yerde oturmaz.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -298,7 +306,8 @@
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Doğru yerine oturan parça: <strong>altın parıltı + bonus puan</strong></div>
+            <div>✦ Doğru yer: <strong>altın ışık yanar ve parça oturur</strong></div>
+            <div>✦ Yanlış yer: <strong>oturmaz, tepside kalır</strong></div>
             <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
             <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
@@ -374,6 +383,9 @@
   </div>
 
   <script>
+    const GRID_SIZE = 12;
+    const CELL_COUNT = GRID_SIZE * GRID_SIZE;
+
     const FALLBACK_ART = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
       `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#090616"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/></svg>`
     );
@@ -433,7 +445,7 @@
     function applyBoardAspect(levelId) {
       const wrap = document.getElementById("boardWrap");
       const ratio = RESOLVED_ART[levelId]?.ratio || 1;
-      const clamped = Math.max(0.72, Math.min(1.38, ratio));
+      const clamped = Math.max(0.75, Math.min(1.35, ratio));
       wrap.style.aspectRatio = String(clamped);
     }
 
@@ -444,10 +456,11 @@
       [[0, 0], [0, 1], [0, 2]],
       [[0, 0], [1, 0], [1, 1]],
       [[0, 0], [0, 1], [0, 2], [1, 1]],
-      [[0, 0], [0, 1], [1, 0], [1, 1]]
+      [[0, 0], [0, 1], [1, 0], [1, 1]],
+      [[0, 0], [1, 0], [2, 0]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_purple_state";
+    const STORAGE_KEY = "artblast_v65_12x12_state";
     const ADMIN_HANDLE = "kaanorl_";
     const ADMIN_PASS = "kaanorl_2026";
 
@@ -459,8 +472,8 @@
       unlockedLevel: 1,
       completed: [],
       activeLevelId: 1,
-      gridSize: 8,
-      board: Array(64).fill(null),
+      gridSize: GRID_SIZE,
+      board: Array(CELL_COUNT).fill(null),
       tray: [],
       selectedTrayIdx: null,
       statusMode: null,
@@ -476,9 +489,10 @@
         const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
         if (!raw) return;
         Object.assign(state, raw, {
+          gridSize: GRID_SIZE,
           config: Object.assign({}, state.config, raw.config || {}),
           adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
-          board: Array.isArray(raw.board) && raw.board.length === 64 ? raw.board : Array(64).fill(null),
+          board: Array.isArray(raw.board) && raw.board.length === CELL_COUNT ? raw.board : Array(CELL_COUNT).fill(null),
           tray: Array.isArray(raw.tray) ? raw.tray : [],
           logs: Array.isArray(raw.logs) ? raw.logs : []
         });
@@ -494,15 +508,16 @@
       return Boolean(state.adminSession?.authenticated);
     }
 
-    function createPuzzlePiece(levelId) {
+    function createPuzzlePiece() {
       const n = state.gridSize;
+      const artLevelId = CAP_LEVELS[Math.floor(Math.random() * CAP_LEVELS.length)].id;
       const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
       const maxR = Math.max(...shape.map(x => x[0]));
       const maxC = Math.max(...shape.map(x => x[1]));
       const homeR = Math.floor(Math.random() * (n - maxR));
       const homeC = Math.floor(Math.random() * (n - maxC));
       return {
-        levelId,
+        levelId: artLevelId,
         homeR,
         homeC,
         cells: shape.map(([dr, dc]) => ({ dr, dc, r: homeR + dr, c: homeC + dc }))
@@ -510,8 +525,7 @@
     }
 
     function refillTray() {
-      const lvlId = state.activeLevelId;
-      state.tray = Array.from({ length: 3 }, () => createPuzzlePiece(lvlId));
+      state.tray = Array.from({ length: 3 }, () => createPuzzlePiece());
       state.selectedTrayIdx = null;
       state.statusMode = null;
     }
@@ -530,42 +544,35 @@
     function openLevel(id) {
       if (id > state.unlockedLevel) return;
       state.activeLevelId = id;
-      state.board = Array(64).fill(null);
+      state.board = Array(CELL_COUNT).fill(null);
       refillTray();
       state.screen = "game";
       saveState();
       renderAll();
     }
 
-    function canPlace(cells, r0, c0) {
+    function isExactHome(block, r0, c0) {
+      return block.homeR === r0 && block.homeC === c0;
+    }
+
+    function canPlaceExactHome(block, r0, c0) {
+      if (!block || !isExactHome(block, r0, c0)) return false;
       const n = state.gridSize;
-      return cells.every(({ dr, dc }) => {
+      return block.cells.every(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
         return r >= 0 && c >= 0 && r < n && c < n && state.board[r * n + c] === null;
       });
     }
 
-    function isExactHome(block, r0, c0) {
-      return block.homeR === r0 && block.homeC === c0;
-    }
-
     function hasAnyValidMove() {
-      const n = state.gridSize;
       const activeBlocks = state.tray.filter(Boolean);
       if (!activeBlocks.length) return true;
-      for (const block of activeBlocks) {
-        for (let r = 0; r < n; r++) {
-          for (let c = 0; c < n; c++) {
-            if (canPlace(block.cells, r, c)) return true;
-          }
-        }
-      }
-      return false;
+      return activeBlocks.some(block => canPlaceExactHome(block, block.homeR, block.homeC));
     }
 
     function clearGhost() {
-      document.querySelectorAll(".cell.ghost-ok, .cell.ghost-bad, .cell.home-hint").forEach(el => {
-        el.classList.remove("ghost-ok", "ghost-bad", "home-hint");
+      document.querySelectorAll(".cell.ghost-bad, .cell.home-hint").forEach(el => {
+        el.classList.remove("ghost-bad", "home-hint");
       });
     }
 
@@ -573,45 +580,55 @@
       clearGhost();
       if (!block || r0 === null || c0 === null) return;
       const n = state.gridSize;
-      const ok = canPlace(block.cells, r0, c0);
-      const exact = ok && isExactHome(block, r0, c0);
+      const exact = canPlaceExactHome(block, r0, c0);
 
       block.cells.forEach(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
         if (r >= 0 && c >= 0 && r < n && c < n) {
           const el = document.querySelector(`.cell[data-idx="${r * n + c}"]`);
-          if (el) el.classList.add(ok ? "ghost-ok" : "ghost-bad");
+          if (el) el.classList.add(exact ? "home-hint" : "ghost-bad");
         }
       });
+    }
 
-      if (exact) {
-        for (let rr = Math.max(0, r0 - 1); rr <= Math.min(n - 1, r0 + 2); rr++) {
-          for (let cc = Math.max(0, c0 - 1); cc <= Math.min(n - 1, c0 + 2); cc++) {
-            const el = document.querySelector(`.cell[data-idx="${rr * n + cc}"]`);
-            if (el) el.classList.add("home-hint");
-          }
+    function flashReject(block, r0, c0) {
+      const n = state.gridSize;
+      block.cells.forEach(({ dr, dc }) => {
+        const r = r0 + dr, c = c0 + dc;
+        if (r >= 0 && c >= 0 && r < n && c < n) {
+          const el = document.querySelector(`.cell[data-idx="${r * n + c}"]`);
+          if (!el) return;
+          el.classList.remove("reject-flash");
+          void el.offsetWidth;
+          el.classList.add("reject-flash");
+          setTimeout(() => el.classList.remove("reject-flash"), 280);
         }
-      }
+      });
     }
 
     function placeBlock(trayIdx, r0, c0) {
       const block = state.tray[trayIdx];
-      if (!block || !canPlace(block.cells, r0, c0)) return false;
+      if (!block) return false;
+
+      if (!canPlaceExactHome(block, r0, c0)) {
+        flashReject(block, r0, c0);
+        return false;
+      }
 
       const n = state.gridSize;
-      const exact = isExactHome(block, r0, c0);
       block.cells.forEach(({ dr, dc, r, c }) => {
         state.board[(r0 + dr) * n + (c0 + dc)] = {
           levelId: block.levelId,
           r,
           c,
-          matched: exact
+          matched: true
         };
       });
 
       state.tray[trayIdx] = null;
       state.selectedTrayIdx = null;
-      state.score += block.cells.length * 10 + (exact ? 35 : 0);
+      state.score += block.cells.length * 10 + 50;
+      state.tokens += 5;
 
       const clearRows = [], clearCols = [];
       for (let r = 0; r < n; r++) {
@@ -676,7 +693,7 @@
       dragLayer.innerHTML = "";
       const preview = document.createElement("div");
       preview.className = "drag-preview";
-      preview.appendChild(buildPieceGrid(block, 46));
+      preview.appendChild(buildPieceGrid(block, 38));
       preview.style.left = `${e.clientX}px`;
       preview.style.top = `${e.clientY}px`;
       dragLayer.appendChild(preview);
@@ -714,7 +731,7 @@
       el.style.backgroundPosition = `${xPct}% ${yPct}%`;
     }
 
-    function buildPieceGrid(block, cellPx = 24) {
+    function buildPieceGrid(block, cellPx = 20) {
       const maxR = Math.max(...block.cells.map(x => x.dr)) + 1;
       const maxC = Math.max(...block.cells.map(x => x.dc)) + 1;
       const grid = document.createElement("div");
@@ -803,7 +820,11 @@
         const slot = document.createElement("div");
         slot.className = "tray-slot" + (state.selectedTrayIdx === idx ? " selected" : "");
         if (block) {
-          slot.appendChild(buildPieceGrid(block, 24));
+          slot.appendChild(buildPieceGrid(block, 20));
+          const hint = document.createElement("span");
+          hint.className = "tray-hint";
+          hint.textContent = `Eser #${block.levelId} · (${block.homeR + 1},${block.homeC + 1})`;
+          slot.appendChild(hint);
           slot.addEventListener("pointerdown", (e) => beginDrag(idx, e));
           slot.addEventListener("click", () => {
             state.selectedTrayIdx = idx;
@@ -872,7 +893,7 @@
       if (state.screen === "game") {
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
-        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
+        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · 12×12 · Hedef: ${lvl.id * 250} puan`;
         bindArtFallback(document.getElementById("boardUnderlay"), lvl.id, () => {
           applyBoardAspect(lvl.id);
           renderBoardOnly();
@@ -910,7 +931,7 @@
       renderAll();
     });
     document.getElementById("btnClearBoard").addEventListener("click", () => {
-      state.board = Array(64).fill(null);
+      state.board = Array(CELL_COUNT).fill(null);
       state.statusMode = null;
       saveState();
       renderAll();
@@ -984,7 +1005,7 @@
       state.tokens = 100;
       state.unlockedLevel = 1;
       state.completed = [];
-      state.board = Array(64).fill(null);
+      state.board = Array(CELL_COUNT).fill(null);
       refillTray();
       addLog("İlerleme sıfırlandı.");
       saveState();
@@ -1000,7 +1021,7 @@
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      version: "v65"
+      version: "v65-12x12"
     });
   </script>
 </body>
