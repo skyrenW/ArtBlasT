@@ -75,23 +75,23 @@
       background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(192, 132, 252, 0.45); font-size: 14px;
     }
 
-    .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
+    .container { max-width: 1220px; margin: 0 auto; padding: 20px; }
     .start-card {
-      max-width: 880px; margin: 28px auto; padding: 28px; border-radius: 22px;
+      max-width: 960px; margin: 28px auto; padding: 28px; border-radius: 22px;
       background: var(--panel); border: 1px solid var(--line); text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
     .start-card h1 { margin: 0 0 8px; font-size: 32px; }
     .start-card p { margin: 0 0 20px; color: var(--muted); }
-    .preview-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
-    @media (max-width: 680px) { .preview-3 { grid-template-columns: 1fr; } }
+    .preview-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; align-items: end; }
+    @media (max-width: 720px) { .preview-3 { grid-template-columns: 1fr; } }
     .preview-item {
       padding: 12px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .preview-thumb {
-      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px;
-      border: 1px solid rgba(216, 180, 254, 0.28); display: block;
+      width: 100%; height: auto; max-height: 240px; object-fit: contain; border-radius: 12px;
+      border: 1px solid rgba(216, 180, 254, 0.28); display: block; background: #0b0718;
     }
     .nick-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .nick-row input {
@@ -99,14 +99,14 @@
       background: var(--bg); min-width: 240px;
     }
 
-    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
+    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; align-items: start; }
     .level-card {
       padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
       display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: 0.15s ease;
     }
     .level-card:hover:not(.locked) { border-color: var(--accent-2); transform: translateY(-2px); }
     .level-card.locked { opacity: 0.55; cursor: not-allowed; }
-    .level-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; }
+    .level-thumb { width: 100%; height: auto; max-height: 210px; object-fit: contain; border-radius: 12px; display: block; background: #0b0718; }
     .level-meta { font-size: 12px; color: var(--muted); }
     .tag {
       font-size: 11px; padding: 3px 8px; border-radius: 999px; width: fit-content;
@@ -114,41 +114,52 @@
     }
     .tag.done { background: rgba(192, 132, 252, 0.32); color: #fff; }
 
-    .game-layout { display: grid; grid-template-columns: minmax(300px, 1fr) 340px; gap: 20px; align-items: start; }
-    @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } }
+    .game-layout { display: grid; grid-template-columns: minmax(320px, 1fr) 330px; gap: 20px; align-items: start; }
+    @media (max-width: 920px) { .game-layout { grid-template-columns: 1fr; } }
 
     .board-card, .side-card {
       background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
     }
     .board-wrap {
-      position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 520px; margin: 0 auto;
-      background: #17102f; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+      position: relative; width: 100%; max-width: 560px; margin: 0 auto;
+      background: #0d081d; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
     }
     .board-underlay {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0.38; pointer-events: none;
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
+      opacity: 0.24; pointer-events: none;
     }
     .board-grid {
       position: relative; z-index: 2; width: 100%; height: 100%;
       display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
     }
     .cell {
-      border: 1px solid rgba(216, 180, 254, 0.18); display: grid; place-items: center; padding: 3px;
-      position: relative;
-      background: rgba(7, 5, 15, 0.58);
-      transition: background 0.2s ease;
+      border: 1px solid rgba(216, 180, 254, 0.16); display: grid; place-items: center; padding: 2px;
+      position: relative; background: rgba(7, 5, 15, 0.42); transition: box-shadow 0.12s ease, background 0.12s ease;
     }
-    .cell.revealed {
-      background: transparent;
-      box-shadow: inset 0 0 0 1px rgba(245, 242, 255, 0.24);
+    .cell.home-hint {
+      box-shadow: inset 0 0 0 2px rgba(250, 204, 21, 0.78), 0 0 14px rgba(192, 132, 252, 0.6);
+      background: rgba(168, 85, 247, 0.24);
+      z-index: 3;
     }
-    .cell.ghost-ok { background: rgba(168, 85, 247, 0.38); box-shadow: inset 0 0 0 2px #d8b4fe; }
-    .cell.ghost-bad { background: rgba(244, 63, 94, 0.32); box-shadow: inset 0 0 0 2px #fda4af; }
-    .cell-cap {
-      width: 100%; height: 100%; border-radius: 999px;
-      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(12,6,28,0.45) 100%);
-      border: 1.5px solid rgba(233, 213, 255, 0.45);
-      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.14), 0 3px 6px rgba(0,0,0,0.28);
+    .cell.ghost-ok {
+      background: rgba(168, 85, 247, 0.34);
+      box-shadow: inset 0 0 0 2px #e9d5ff, 0 0 16px rgba(192, 132, 252, 0.75);
+    }
+    .cell.ghost-bad {
+      background: rgba(244, 63, 94, 0.28);
+      box-shadow: inset 0 0 0 2px #fda4af;
+    }
+
+    .art-piece {
+      width: 100%; height: 100%; border-radius: 6px;
+      background-repeat: no-repeat;
+      background-size: 800% 800%;
+      border: 1.5px solid rgba(245, 242, 255, 0.42);
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.45);
+    }
+    .art-piece.placed-ok {
+      border-color: rgba(250, 204, 21, 0.95);
+      box-shadow: 0 0 14px rgba(250, 204, 21, 0.7), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
     }
 
     .status-banner {
@@ -159,20 +170,16 @@
 
     .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .tray-slot {
-      min-height: 112px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+      min-height: 118px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
       display: grid; place-items: center; padding: 10px; touch-action: none; user-select: none; cursor: grab;
     }
-    .tray-slot.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.35); }
-    .shape-grid { display: grid; gap: 4px; }
-    .shape-cell { width: 22px; height: 22px; border-radius: 999px; }
-    .shape-cell.filled {
-      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(12,6,28,0.45) 100%);
-      border: 1.5px solid rgba(233, 213, 255, 0.45);
-    }
+    .tray-slot.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.45); }
+    .shape-grid { display: grid; gap: 3px; }
+    .shape-cell { width: 24px; height: 24px; border-radius: 5px; }
 
     #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
-    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; }
-    .drag-preview .shape-cell { width: 42px; height: 42px; }
+    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 14px rgba(192, 132, 252, 0.85)); }
+    .drag-preview .shape-cell { width: 46px; height: 46px; }
 
     .value-box {
       margin-top: 14px; padding: 12px; border-radius: 12px;
@@ -241,7 +248,7 @@
   <main class="container">
     <section class="start-card" id="startScreen">
       <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Rumuzunu yaz, 0 puanla başla; kapak bloklarıyla satır ve sütunları tamamlayıp alttaki resmi aç.</p>
+      <p>Resim parçalarını doğru yerine oturt; doğru konum bulunduğunda etrafı parlar.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -271,7 +278,7 @@
             </div>
           </div>
 
-          <div class="board-wrap">
+          <div class="board-wrap" id="boardWrap">
             <img class="board-underlay" id="boardUnderlay" alt="" />
             <div class="board-grid" id="boardGrid"></div>
           </div>
@@ -291,8 +298,8 @@
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Blok yerleştirme: <strong>+10 × parça puan</strong></div>
-            <div>✦ Satır/sütun temizleme: <strong>resim açılır, +100 puan, +5 jeton</strong></div>
+            <div>✦ Doğru yerine oturan parça: <strong>altın parıltı + bonus puan</strong></div>
+            <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
             <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
@@ -375,19 +382,19 @@
       { id: 1, title: "Yıldızlı Gece", category: "Van Gogh · 1889", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
       { id: 2, title: "İnci Küpeli Kız", category: "Vermeer · 1665", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
       { id: 3, title: "Mona Lisa", category: "Da Vinci · 1503", color: "#a855f7", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
-      { id: 4, title: "Mor Metal Kapak", category: "Metal · Alüminyum", color: "#a855f7", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
-      { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
-      { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
-      { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
-      { id: 8, title: "Eflatun Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#9333ea", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
-      { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
-      { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
-      { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
-      { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
-      { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
-      { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
-      { id: 15, title: "Leylak Kutu Kapağı", category: "Sınıflı · PP", color: "#c084fc", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
-      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
+      { id: 4, title: "Atina Okulu", category: "Raphael · 1511", color: "#9333ea", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
+      { id: 5, title: "Kırmızı Cübbeli Figür", category: "Klasik Sanat · Eser #5", color: "#ef4444", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
+      { id: 6, title: "Kanagawa'nın Büyük Dalgası", category: "Hokusai · 1831", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
+      { id: 7, title: "İnsanın Oğlu", category: "Magritte · 1964", color: "#64748b", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
+      { id: 8, title: "Belleğin Azmi", category: "Dalí · 1931", color: "#d97706", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
+      { id: 9, title: "Frida Portresi", category: "Modern Sanat · Eser #9", color: "#111827", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
+      { id: 10, title: "Ayçiçekleri", category: "Van Gogh · 1888", color: "#eab308", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
+      { id: 11, title: "Melankoli / Kucaklaşma", category: "Mavi Dönem · Eser #11", color: "#0284c7", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
+      { id: 12, title: "Kırmızı, Sarı ve Mavi Kompozisyon", category: "Mondrian · 1930", color: "#dc2626", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
+      { id: 13, title: "Gece Devriyesi", category: "Rembrandt · 1642", color: "#78350f", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
+      { id: 14, title: "Çığlık", category: "Munch · 1893", color: "#f97316", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
+      { id: 15, title: "Doğum Günü", category: "Chagall · 1915", color: "#ec4899", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
+      { id: 16, title: "TÜBİTAK Karma Koleksiyon", category: "Final · Geri Dönüşüm", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
     ];
 
     const CAP_LEVELS = LEVEL_META.map(lvl => ({
@@ -395,22 +402,39 @@
       sources: [`./${lvl.id}.jpeg`, `./${lvl.id}.jpg`, FALLBACK_ART]
     }));
 
-    function bindArtFallback(imgEl, levelId) {
+    const RESOLVED_ART = {};
+    function bindArtFallback(imgEl, levelId, onReady) {
       const lvl = CAP_LEVELS.find(x => x.id === levelId) || CAP_LEVELS[0];
       const list = lvl.sources;
       let idx = 0;
-      imgEl.dataset.artIdx = "0";
       imgEl.src = list[0];
+      imgEl.onload = () => {
+        const ratio = (imgEl.naturalWidth || 4) / (imgEl.naturalHeight || 3);
+        RESOLVED_ART[levelId] = { src: imgEl.currentSrc || imgEl.src, ratio };
+        if (onReady) onReady(RESOLVED_ART[levelId]);
+      };
       imgEl.onerror = () => {
         idx += 1;
         if (idx < list.length) {
-          imgEl.dataset.artIdx = String(idx);
           imgEl.src = list[idx];
         } else {
           imgEl.onerror = null;
           imgEl.src = FALLBACK_ART;
+          RESOLVED_ART[levelId] = { src: FALLBACK_ART, ratio: 1.6 };
+          if (onReady) onReady(RESOLVED_ART[levelId]);
         }
       };
+    }
+
+    function getArtSrc(levelId) {
+      return RESOLVED_ART[levelId]?.src || `./${levelId}.jpeg`;
+    }
+
+    function applyBoardAspect(levelId) {
+      const wrap = document.getElementById("boardWrap");
+      const ratio = RESOLVED_ART[levelId]?.ratio || 1;
+      const clamped = Math.max(0.72, Math.min(1.38, ratio));
+      wrap.style.aspectRatio = String(clamped);
     }
 
     const BLOCK_SHAPES = [
@@ -437,10 +461,9 @@
       activeLevelId: 1,
       gridSize: 8,
       board: Array(64).fill(null),
-      revealed: Array(64).fill(false),
       tray: [],
       selectedTrayIdx: null,
-      statusMode: null, // null | "no_moves" | "cleared"
+      statusMode: null,
       config: { announcement: "", maintenance: false },
       adminSession: { authenticated: false },
       logs: []
@@ -456,7 +479,6 @@
           config: Object.assign({}, state.config, raw.config || {}),
           adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
           board: Array.isArray(raw.board) && raw.board.length === 64 ? raw.board : Array(64).fill(null),
-          revealed: Array.isArray(raw.revealed) && raw.revealed.length === 64 ? raw.revealed : Array(64).fill(false),
           tray: Array.isArray(raw.tray) ? raw.tray : [],
           logs: Array.isArray(raw.logs) ? raw.logs : []
         });
@@ -472,12 +494,24 @@
       return Boolean(state.adminSession?.authenticated);
     }
 
+    function createPuzzlePiece(levelId) {
+      const n = state.gridSize;
+      const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
+      const maxR = Math.max(...shape.map(x => x[0]));
+      const maxC = Math.max(...shape.map(x => x[1]));
+      const homeR = Math.floor(Math.random() * (n - maxR));
+      const homeC = Math.floor(Math.random() * (n - maxC));
+      return {
+        levelId,
+        homeR,
+        homeC,
+        cells: shape.map(([dr, dc]) => ({ dr, dc, r: homeR + dr, c: homeC + dc }))
+      };
+    }
+
     function refillTray() {
-      const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
-      state.tray = Array.from({ length: 3 }, () => ({
-        cells: BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)],
-        color: lvl.color
-      }));
+      const lvlId = state.activeLevelId;
+      state.tray = Array.from({ length: 3 }, () => createPuzzlePiece(lvlId));
       state.selectedTrayIdx = null;
       state.statusMode = null;
     }
@@ -497,7 +531,6 @@
       if (id > state.unlockedLevel) return;
       state.activeLevelId = id;
       state.board = Array(64).fill(null);
-      state.revealed = Array(64).fill(false);
       refillTray();
       state.screen = "game";
       saveState();
@@ -506,10 +539,14 @@
 
     function canPlace(cells, r0, c0) {
       const n = state.gridSize;
-      return cells.every(([dr, dc]) => {
+      return cells.every(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
         return r >= 0 && c >= 0 && r < n && c < n && state.board[r * n + c] === null;
       });
+    }
+
+    function isExactHome(block, r0, c0) {
+      return block.homeR === r0 && block.homeC === c0;
     }
 
     function hasAnyValidMove() {
@@ -527,23 +564,34 @@
     }
 
     function clearGhost() {
-      document.querySelectorAll(".cell.ghost-ok, .cell.ghost-bad").forEach(el => {
-        el.classList.remove("ghost-ok", "ghost-bad");
+      document.querySelectorAll(".cell.ghost-ok, .cell.ghost-bad, .cell.home-hint").forEach(el => {
+        el.classList.remove("ghost-ok", "ghost-bad", "home-hint");
       });
     }
 
-    function showGhost(cells, r0, c0) {
+    function showGhost(block, r0, c0) {
       clearGhost();
-      if (r0 === null || c0 === null) return;
-      const ok = canPlace(cells, r0, c0);
+      if (!block || r0 === null || c0 === null) return;
       const n = state.gridSize;
-      cells.forEach(([dr, dc]) => {
+      const ok = canPlace(block.cells, r0, c0);
+      const exact = ok && isExactHome(block, r0, c0);
+
+      block.cells.forEach(({ dr, dc }) => {
         const r = r0 + dr, c = c0 + dc;
         if (r >= 0 && c >= 0 && r < n && c < n) {
           const el = document.querySelector(`.cell[data-idx="${r * n + c}"]`);
           if (el) el.classList.add(ok ? "ghost-ok" : "ghost-bad");
         }
       });
+
+      if (exact) {
+        for (let rr = Math.max(0, r0 - 1); rr <= Math.min(n - 1, r0 + 2); rr++) {
+          for (let cc = Math.max(0, c0 - 1); cc <= Math.min(n - 1, c0 + 2); cc++) {
+            const el = document.querySelector(`.cell[data-idx="${rr * n + cc}"]`);
+            if (el) el.classList.add("home-hint");
+          }
+        }
+      }
     }
 
     function placeBlock(trayIdx, r0, c0) {
@@ -551,12 +599,19 @@
       if (!block || !canPlace(block.cells, r0, c0)) return false;
 
       const n = state.gridSize;
-      block.cells.forEach(([dr, dc]) => {
-        state.board[(r0 + dr) * n + (c0 + dc)] = block.color;
+      const exact = isExactHome(block, r0, c0);
+      block.cells.forEach(({ dr, dc, r, c }) => {
+        state.board[(r0 + dr) * n + (c0 + dc)] = {
+          levelId: block.levelId,
+          r,
+          c,
+          matched: exact
+        };
       });
+
       state.tray[trayIdx] = null;
       state.selectedTrayIdx = null;
-      state.score += block.cells.length * 10;
+      state.score += block.cells.length * 10 + (exact ? 35 : 0);
 
       const clearRows = [], clearCols = [];
       for (let r = 0; r < n; r++) {
@@ -565,20 +620,8 @@
       for (let c = 0; c < n; c++) {
         if (Array.from({ length: n }, (_, r) => state.board[r * n + c]).every(Boolean)) clearCols.push(c);
       }
-      clearRows.forEach(r => {
-        for (let c = 0; c < n; c++) {
-          const idx = r * n + c;
-          state.board[idx] = null;
-          state.revealed[idx] = true;
-        }
-      });
-      clearCols.forEach(c => {
-        for (let r = 0; r < n; r++) {
-          const idx = r * n + c;
-          state.board[idx] = null;
-          state.revealed[idx] = true;
-        }
-      });
+      clearRows.forEach(r => { for (let c = 0; c < n; c++) state.board[r * n + c] = null; });
+      clearCols.forEach(c => { for (let r = 0; r < n; r++) state.board[r * n + c] = null; });
 
       const clearedCount = clearRows.length + clearCols.length;
       if (clearedCount > 0) {
@@ -633,7 +676,7 @@
       dragLayer.innerHTML = "";
       const preview = document.createElement("div");
       preview.className = "drag-preview";
-      preview.appendChild(buildShapeGrid(block.cells, block.color, 42));
+      preview.appendChild(buildPieceGrid(block, 46));
       preview.style.left = `${e.clientX}px`;
       preview.style.top = `${e.clientY}px`;
       dragLayer.appendChild(preview);
@@ -647,7 +690,7 @@
       dragState.preview.style.left = `${e.clientX}px`;
       dragState.preview.style.top = `${e.clientY}px`;
       const hit = hitTestBoardCell(e.clientX, e.clientY);
-      if (hit) showGhost(dragState.block.cells, hit.r, hit.c);
+      if (hit) showGhost(dragState.block, hit.r, hit.c);
       else clearGhost();
     });
 
@@ -663,20 +706,32 @@
     document.addEventListener("pointerup", endDrag);
     document.addEventListener("pointercancel", endDrag);
 
-    function buildShapeGrid(cells, color, cellPx = 22) {
-      const maxR = Math.max(...cells.map(x => x[0])) + 1;
-      const maxC = Math.max(...cells.map(x => x[1])) + 1;
+    function applyPieceStyle(el, levelId, r, c) {
+      const n = state.gridSize;
+      const xPct = n > 1 ? (c / (n - 1)) * 100 : 0;
+      const yPct = n > 1 ? (r / (n - 1)) * 100 : 0;
+      el.style.backgroundImage = `url("${getArtSrc(levelId)}")`;
+      el.style.backgroundPosition = `${xPct}% ${yPct}%`;
+    }
+
+    function buildPieceGrid(block, cellPx = 24) {
+      const maxR = Math.max(...block.cells.map(x => x.dr)) + 1;
+      const maxC = Math.max(...block.cells.map(x => x.dc)) + 1;
       const grid = document.createElement("div");
       grid.className = "shape-grid";
       grid.style.gridTemplateColumns = `repeat(${maxC}, ${cellPx}px)`;
       grid.style.gridTemplateRows = `repeat(${maxR}, ${cellPx}px)`;
 
-      const set = new Set(cells.map(([r, c]) => `${r},${c}`));
-      for (let r = 0; r < maxR; r++) {
-        for (let c = 0; c < maxC; c++) {
+      const map = new Map(block.cells.map(cell => [`${cell.dr},${cell.dc}`, cell]));
+      for (let dr = 0; dr < maxR; dr++) {
+        for (let dc = 0; dc < maxC; dc++) {
           const d = document.createElement("div");
-          d.className = "shape-cell" + (set.has(`${r},${c}`) ? " filled" : "");
-          if (set.has(`${r},${c}`)) d.style.setProperty("--c", color);
+          d.className = "shape-cell";
+          const cell = map.get(`${dr},${dc}`);
+          if (cell) {
+            d.classList.add("art-piece");
+            applyPieceStyle(d, block.levelId, cell.r, cell.c);
+          }
           grid.appendChild(d);
         }
       }
@@ -721,15 +776,15 @@
     function renderBoardOnly() {
       const grid = document.getElementById("boardGrid");
       grid.innerHTML = "";
-      state.board.forEach((color, idx) => {
+      state.board.forEach((piece, idx) => {
         const cell = document.createElement("div");
-        cell.className = "cell" + (state.revealed[idx] ? " revealed" : "");
+        cell.className = "cell";
         cell.dataset.idx = idx;
-        if (color) {
-          const cap = document.createElement("div");
-          cap.className = "cell-cap";
-          cap.style.setProperty("--c", color);
-          cell.appendChild(cap);
+        if (piece) {
+          const el = document.createElement("div");
+          el.className = "art-piece" + (piece.matched ? " placed-ok" : "");
+          applyPieceStyle(el, piece.levelId, piece.r, piece.c);
+          cell.appendChild(el);
         }
         cell.addEventListener("click", () => {
           if (state.selectedTrayIdx === null) return;
@@ -748,7 +803,7 @@
         const slot = document.createElement("div");
         slot.className = "tray-slot" + (state.selectedTrayIdx === idx ? " selected" : "");
         if (block) {
-          slot.appendChild(buildShapeGrid(block.cells, block.color, 22));
+          slot.appendChild(buildPieceGrid(block, 24));
           slot.addEventListener("pointerdown", (e) => beginDrag(idx, e));
           slot.addEventListener("click", () => {
             state.selectedTrayIdx = idx;
@@ -818,7 +873,12 @@
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
         document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
-        bindArtFallback(document.getElementById("boardUnderlay"), lvl.id);
+        bindArtFallback(document.getElementById("boardUnderlay"), lvl.id, () => {
+          applyBoardAspect(lvl.id);
+          renderBoardOnly();
+          renderTrayOnly();
+        });
+        applyBoardAspect(lvl.id);
         document.getElementById("valueTitle").textContent = `✿ ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
@@ -925,7 +985,6 @@
       state.unlockedLevel = 1;
       state.completed = [];
       state.board = Array(64).fill(null);
-      state.revealed = Array(64).fill(false);
       refillTray();
       addLog("İlerleme sıfırlandı.");
       saveState();
