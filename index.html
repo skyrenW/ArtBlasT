@@ -175,14 +175,13 @@
 
     .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
     .tray-slot {
-      min-height: 128px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
-      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px; touch-action: none; user-select: none; cursor: grab;
+      min-height: 120px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+      display: flex; align-items: center; justify-content: center;
+      padding: 12px; touch-action: none; user-select: none; cursor: grab;
     }
     .tray-slot.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45); }
-    .tray-hint { font-size: 11px; color: var(--muted); }
     .shape-grid { display: grid; gap: 2.5px; }
-    .shape-cell { width: 20px; height: 20px; border-radius: 4px; }
+    .shape-cell { width: 22px; height: 22px; border-radius: 4px; }
 
     #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
     .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.65)); }
@@ -239,7 +238,7 @@
     <div class="brand">
       <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · Dinamik Grid</span>
+      <span class="brand-badge">✦ v65 · Tek Tablo Parçaları</span>
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">◈ Oyuncu</span>
@@ -255,7 +254,7 @@
   <main class="container">
     <section class="start-card" id="startScreen">
       <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Her tablonun boyutuna göre ayarlanan ızgarada parçaları kendi yerine oturt; sadece doğru yerde ışık yanar.</p>
+      <p>Seçtiğin tablonun parçalarını kendi yerine oturt; sadece doğru yerde altın ışık yanar ve oturur.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -467,7 +466,7 @@
       [[0, 0], [1, 0], [2, 0]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_dyn_state";
+    const STORAGE_KEY = "artblast_v65_single_art_state";
     const ADMIN_HANDLE = "kaanorl_";
     const ADMIN_PASS = "kaanorl_2026";
 
@@ -537,7 +536,7 @@
     function createPuzzlePiece() {
       const cols = state.gridCols;
       const rows = state.gridRows;
-      const artLevelId = CAP_LEVELS[Math.floor(Math.random() * CAP_LEVELS.length)].id;
+      const artLevelId = state.activeLevelId;
       const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
       const maxR = Math.max(...shape.map(x => x[0]));
       const maxC = Math.max(...shape.map(x => x[1]));
@@ -650,7 +649,7 @@
       const cols = state.gridCols, rows = state.gridRows;
       block.cells.forEach(({ dr, dc, r, c }) => {
         state.board[(r0 + dr) * cols + (c0 + dc)] = {
-          levelId: block.levelId,
+          levelId: state.activeLevelId,
           r,
           c,
           cols,
@@ -765,7 +764,7 @@
       el.style.backgroundPosition = `${xPct}% ${yPct}%`;
     }
 
-    function buildPieceGrid(block, cellPx = 20) {
+    function buildPieceGrid(block, cellPx = 22) {
       const maxR = Math.max(...block.cells.map(x => x.dr)) + 1;
       const maxC = Math.max(...block.cells.map(x => x.dc)) + 1;
       const grid = document.createElement("div");
@@ -781,7 +780,7 @@
           const cell = map.get(`${dr},${dc}`);
           if (cell) {
             d.classList.add("art-piece");
-            applyPieceStyle(d, block.levelId, cell.r, cell.c, state.gridCols, state.gridRows);
+            applyPieceStyle(d, state.activeLevelId, cell.r, cell.c, state.gridCols, state.gridRows);
           }
           grid.appendChild(d);
         }
@@ -835,7 +834,7 @@
         if (piece) {
           const el = document.createElement("div");
           el.className = "art-piece" + (piece.matched ? " placed-ok" : "");
-          applyPieceStyle(el, piece.levelId, piece.r, piece.c, piece.cols || cols, piece.rows || state.gridRows);
+          applyPieceStyle(el, piece.levelId || state.activeLevelId, piece.r, piece.c, piece.cols || cols, piece.rows || state.gridRows);
           cell.appendChild(el);
         }
         cell.addEventListener("click", () => {
@@ -855,11 +854,7 @@
         const slot = document.createElement("div");
         slot.className = "tray-slot" + (state.selectedTrayIdx === idx ? " selected" : "");
         if (block) {
-          slot.appendChild(buildPieceGrid(block, 20));
-          const hint = document.createElement("span");
-          hint.className = "tray-hint";
-          hint.textContent = `Eser #${block.levelId} · (${block.homeR + 1},${block.homeC + 1})`;
-          slot.appendChild(hint);
+          slot.appendChild(buildPieceGrid(block, 22));
           slot.addEventListener("pointerdown", (e) => beginDrag(idx, e));
           slot.addEventListener("click", () => {
             state.selectedTrayIdx = idx;
@@ -1059,7 +1054,7 @@
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      version: "v65-dyn"
+      version: "v65-single-art"
     });
   </script>
 </body>
