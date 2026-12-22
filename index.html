@@ -31,11 +31,10 @@
     button, input, select, textarea { font: inherit; color: inherit; }
     .hidden { display: none !important; }
 
-    .ico {
-      font-family: "Segoe UI Symbol", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
-      display: inline-block;
-      line-height: 1;
-    }
+    .ico-svg { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
+    .ico-coin { color: #fbbf24; }
+    .ico-star { color: #facc15; }
+    .ico-shield { color: #e9d5ff; }
 
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -78,7 +77,7 @@
 
     .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
     .start-card {
-      max-width: 860px; margin: 28px auto; padding: 28px; border-radius: 22px;
+      max-width: 880px; margin: 28px auto; padding: 28px; border-radius: 22px;
       background: var(--panel); border: 1px solid var(--line); text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
@@ -181,7 +180,7 @@
     .tab-btn.active { background: linear-gradient(135deg, #9333ea, #c084fc); color: #fff; font-weight: 700; border-color: transparent; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field input, .field textarea {
-      padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
+      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
     }
     .log-list { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
     .log-row { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
@@ -196,18 +195,31 @@
   </style>
 </head>
 <body>
+  <svg class="hidden" aria-hidden="true">
+    <symbol id="icon-coin" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="9.5" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="2"/>
+      <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+    </symbol>
+    <symbol id="icon-star" viewBox="0 0 24 24">
+      <path fill="currentColor" d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.2l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z"/>
+    </symbol>
+    <symbol id="icon-shield" viewBox="0 0 24 24">
+      <path fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="2" d="M12 3l8 3.5v5.5c0 5.2-3.4 9.1-8 10.8-4.6-1.7-8-5.6-8-10.8V6.5L12 3z"/>
+    </symbol>
+  </svg>
+
   <header class="topbar">
     <div class="brand">
-      <span class="ico">♻</span>
+      <span>♻</span>
       <span>ArtBlasT</span>
-      <span class="brand-badge"><span class="ico">✦</span> v65 · Mor Tema</span>
+      <span class="brand-badge">✦ v65 · Mor Tema</span>
     </div>
     <div class="stats">
-      <span class="pill" id="hudNick"><span class="ico">◈</span> Oyuncu</span>
-      <span class="pill" id="hudScore"><span class="ico">★</span> Puan: 0</span>
-      <span class="pill" id="hudTokens"><span class="ico">◉</span> Jeton: 100</span>
-      <button class="btn" id="btnToSelect"><span class="ico">▤</span> Bölümler</button>
-      <button class="btn warn" id="btnOpenAdmin"><span class="ico">⛨</span> Admin</button>
+      <span class="pill" id="hudNick">◈ Oyuncu</span>
+      <span class="pill" id="hudScore"><svg class="ico-svg ico-star"><use href="#icon-star"/></svg> Puan: 0</span>
+      <span class="pill" id="hudTokens"><svg class="ico-svg ico-coin"><use href="#icon-coin"/></svg> Jeton: 100</span>
+      <button class="btn" id="btnToSelect">▤ Bölümler</button>
+      <button class="btn warn" id="btnOpenAdmin"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin</button>
     </div>
   </header>
 
@@ -215,19 +227,19 @@
 
   <main class="container">
     <section class="start-card" id="startScreen">
-      <h1><span class="ico">✦</span> Geri Dönüşüm Bulmacası</h1>
+      <h1>✦ Geri Dönüşüm Bulmacası</h1>
       <p>Rumuzunu yaz, 0 puanla başla; kapak bloklarıyla satır ve sütunları tamamlayıp değer rozetleri kazan.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
-        <button class="btn primary" id="btnStartGame"><span class="ico">▶</span> Oyuna Başla</button>
+        <button class="btn primary" id="btnStartGame">▶ Oyuna Başla</button>
       </div>
     </section>
 
     <section class="hidden" id="selectScreen">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;"><span class="ico">▤</span> 16 Bölüm (Sıralı Kilit)</h2>
-        <span class="pill" id="progressSummary"><span class="ico">★</span> 0 / 16 Tamamlandı</span>
+        <h2 style="margin:0;">▤ 16 Bölüm (Sıralı Kilit)</h2>
+        <span class="pill" id="progressSummary"><svg class="ico-svg ico-star"><use href="#icon-star"/></svg> 0 / 16 Tamamlandı</span>
       </div>
       <div class="levels-grid" id="levelsGrid"></div>
     </section>
@@ -237,12 +249,12 @@
         <div class="board-card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
             <div>
-              <strong id="activeLevelTitle">Mavi PET Kapak</strong>
-              <div class="level-meta" id="activeLevelMeta">Plastik · #1 · Hedef: 250 puan</div>
+              <strong id="activeLevelTitle">Yıldızlı Gece</strong>
+              <div class="level-meta" id="activeLevelMeta">Sanat · #1 · Hedef: 250 puan</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="btnRefill"><span class="ico">↻</span> Yeni Blok (10)</button>
-              <button class="btn" id="btnClearBoard"><span class="ico">⌫</span> Temizle</button>
+              <button class="btn" id="btnRefill">↻ Yeni Blok (10)</button>
+              <button class="btn" id="btnClearBoard">⌫ Temizle</button>
             </div>
           </div>
 
@@ -255,15 +267,15 @@
         </div>
 
         <aside class="side-card">
-          <h3 style="margin:0 0 8px;"><span class="ico">✿</span> Değerler Eğitimi &amp; Ödül</h3>
+          <h3 style="margin:0 0 8px;">✿ Değerler Eğitimi &amp; Ödül</h3>
           <div class="value-box">
             <h4 id="valueTitle">Sorumluluk</h4>
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div><span class="ico">✦</span> Blok yerleştirme: <strong>+10 × parça puan</strong></div>
-            <div><span class="ico">✦</span> Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
-            <div><span class="ico">✦</span> Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
+            <div>✦ Blok yerleştirme: <strong>+10 × parça puan</strong></div>
+            <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
+            <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
         </aside>
@@ -274,19 +286,15 @@
   <div id="dragLayer"></div>
 
   <div class="modal-backdrop hidden" id="adminAuthModal">
-    <div class="modal" style="max-width:440px;">
+    <div class="modal" style="max-width:420px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;"><span class="ico">⛨</span> Admin Girişi</h3>
+        <h3 style="margin:0;"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Girişi</h3>
         <button class="btn" id="btnCloseAdminAuth">✕</button>
       </div>
-      <p class="level-meta" style="margin-top:0;">Bu panel yalnızca yetkili admin hesabı içindir.</p>
+      <p class="level-meta" style="margin-top:0;">Sadece admin şifreni gir.</p>
       <div class="field">
-        <label>Admin E-posta</label>
-        <input type="email" id="authEmailInput" placeholder="arif.kaan.oral2010@gmail.com" />
-      </div>
-      <div class="field">
-        <label>Admin Kullanıcı Adı</label>
-        <input type="text" id="authNickInput" placeholder="kaanorl_" />
+        <label>Admin Şifresi</label>
+        <input type="password" id="authPassInput" placeholder="Şifren..." autocomplete="current-password" />
       </div>
       <button class="btn primary" id="btnVerifyAdmin">✓ Giriş Yap</button>
     </div>
@@ -295,7 +303,7 @@
   <div class="modal-backdrop hidden" id="adminModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;"><span class="ico">⛨</span> Admin Paneli (kaanorl_)</h3>
+        <h3 style="margin:0;"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Paneli (kaanorl_)</h3>
         <div style="display:flex; gap:8px;">
           <button class="btn" id="btnLogoutAdmin">⏏ Çıkış</button>
           <button class="btn" id="btnCloseAdmin">✕</button>
@@ -334,101 +342,46 @@
 
   <div class="hidden" id="maintenanceScreen">
     <div class="maint-card">
-      <h2><span class="ico">⚙</span> Bakım Modu Aktif</h2>
-      <p style="color:var(--muted);">Sistem şu an güncelleniyor. Yetkili admin oturumu açıksa panelden kapatabilirsin.</p>
-      <button class="btn warn" id="btnMaintAdminOpen"><span class="ico">⛨</span> Admin Girişi</button>
+      <h2>⚙ Bakım Modu Aktif</h2>
+      <p style="color:var(--muted);">Sistem şu an güncelleniyor. Admin şifresiyle giriş yapıp kapatabilirsin.</p>
+      <button class="btn warn" id="btnMaintAdminOpen"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Girişi</button>
     </div>
   </div>
 
   <script>
-    const ART_URL_CACHE = {};
-    function makeLevelArtUrl(lvl) {
-      if (ART_URL_CACHE[lvl.id]) return ART_URL_CACHE[lvl.id];
-      const canvas = document.createElement("canvas");
-      canvas.width = 640;
-      canvas.height = 400;
-      const ctx = canvas.getContext("2d");
-
-      const grad = ctx.createLinearGradient(0, 0, 640, 400);
-      grad.addColorStop(0, "#120926");
-      grad.addColorStop(0.52, lvl.color);
-      grad.addColorStop(1, "#07050f");
-      ctx.fillStyle = grad;
-      ctx.fillRect(0, 0, 640, 400);
-
-      // Yumuşak ışık halkaları ve geometrik geri dönüşüm motifi
-      const glow = ctx.createRadialGradient(485, 130, 14, 485, 130, 175);
-      glow.addColorStop(0, "rgba(255,255,255,0.34)");
-      glow.addColorStop(0.55, "rgba(192,132,252,0.14)");
-      glow.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, 640, 400);
-
-      ctx.save();
-      ctx.translate(485, 132);
-      ctx.rotate((lvl.id * 22 * Math.PI) / 180);
-      ctx.strokeStyle = "rgba(255,255,255,0.72)";
-      ctx.lineWidth = 8;
-      ctx.beginPath();
-      ctx.arc(0, 0, 74, 0, Math.PI * 2);
-      ctx.stroke();
-
-      ctx.lineWidth = 7;
-      ctx.lineJoin = "round";
-      ctx.beginPath();
-      ctx.moveTo(0, -44);
-      ctx.lineTo(40, 26);
-      ctx.lineTo(-40, 26);
-      ctx.closePath();
-      ctx.stroke();
-      ctx.restore();
-
-      // Üst rozet
-      ctx.fillStyle = "rgba(7,5,15,0.68)";
-      ctx.beginPath();
-      ctx.roundRect(28, 28, 138, 38, 19);
-      ctx.fill();
-      ctx.fillStyle = "#f5f2ff";
-      ctx.font = "700 17px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`BÖLÜM #${lvl.id}`, 50, 53);
-
-      // Alt metin bandı
-      const band = ctx.createLinearGradient(0, 240, 0, 400);
-      band.addColorStop(0, "rgba(7,5,15,0)");
-      band.addColorStop(1, "rgba(7,5,15,0.92)");
-      ctx.fillStyle = band;
-      ctx.fillRect(0, 240, 640, 160);
-
-      ctx.fillStyle = "#ffffff";
-      ctx.font = "700 34px 'Space Grotesk', sans-serif";
-      ctx.fillText(lvl.title, 28, 336);
-
-      ctx.fillStyle = "#e9d5ff";
-      ctx.font = "600 19px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`${lvl.category} · ${lvl.valueTitle}`, 28, 370);
-
-      const url = canvas.toDataURL("image/png");
-      ART_URL_CACHE[lvl.id] = url;
-      return url;
-    }
+    const FALLBACK_ART = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
+      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#1c1438"/></svg>`
+    );
 
     const CAP_LEVELS = [
-      { id: 1, title: "Mavi PET Kapak", category: "Plastik · #1", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
-      { id: 2, title: "Yeşil Cam Kapağı", category: "Cam · Geri Kazanım", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
-      { id: 3, title: "Kırmızı Şişe Kapağı", category: "HDPE · Ayırma", color: "#ef4444", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
-      { id: 4, title: "Mor Metal Kapak", category: "Metal · Alüminyum", color: "#a855f7", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
-      { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
-      { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
-      { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
-      { id: 8, title: "Eflatun Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#9333ea", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
-      { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
-      { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
-      { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
-      { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
-      { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
-      { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
-      { id: 15, title: "Leylak Kutu Kapağı", category: "Sınıflı · PP", color: "#c084fc", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
-      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
+      {
+        id: 1, title: "Yıldızlı Gece", category: "Van Gogh · 1889", color: "#3b82f6",
+        art: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/640px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
+        valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur."
+      },
+      {
+        id: 2, title: "İnci Küpeli Kız", category: "Vermeer · 1665", color: "#10b981",
+        art: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/640px-1665_Girl_with_a_Pearl_Earring.jpg",
+        valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma."
+      },
+      {
+        id: 3, title: "Mona Lisa", category: "Da Vinci · 1503", color: "#a855f7",
+        art: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/640px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
+        valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır."
+      },
+      { id: 4, title: "Mor Metal Kapak", category: "Metal · Alüminyum", color: "#a855f7", art: FALLBACK_ART, valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
+      { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", art: FALLBACK_ART, valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
+      { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", art: FALLBACK_ART, valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
+      { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", art: FALLBACK_ART, valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
+      { id: 8, title: "Eflatun Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#9333ea", art: FALLBACK_ART, valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
+      { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", art: FALLBACK_ART, valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
+      { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", art: FALLBACK_ART, valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
+      { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", art: FALLBACK_ART, valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
+      { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", art: FALLBACK_ART, valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
+      { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", art: FALLBACK_ART, valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
+      { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", art: FALLBACK_ART, valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
+      { id: 15, title: "Leylak Kutu Kapağı", category: "Sınıflı · PP", color: "#c084fc", art: FALLBACK_ART, valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
+      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#8b5cf6", art: FALLBACK_ART, valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
     ];
 
     const BLOCK_SHAPES = [
@@ -442,8 +395,8 @@
     ];
 
     const STORAGE_KEY = "artblast_v65_purple_state";
-    const ADMIN_EMAIL = "arif.kaan.oral2010@gmail.com";
     const ADMIN_HANDLE = "kaanorl_";
+    const ADMIN_PASS = "kaanorl_2026";
 
     const state = {
       screen: "start",
@@ -458,7 +411,7 @@
       tray: [],
       selectedTrayIdx: null,
       config: { announcement: "", maintenance: false },
-      adminSession: { authenticated: false, email: "", handle: "" },
+      adminSession: { authenticated: false },
       logs: []
     };
 
@@ -484,9 +437,7 @@
     }
 
     function isAdminAuthenticated() {
-      return Boolean(state.adminSession?.authenticated) &&
-        (state.adminSession.email || "").trim().toLowerCase() === ADMIN_EMAIL &&
-        (state.adminSession.handle || "").trim() === ADMIN_HANDLE;
+      return Boolean(state.adminSession?.authenticated);
     }
 
     function refillTray() {
@@ -672,7 +623,7 @@
       CAP_LEVELS.slice(0, 3).forEach(lvl => {
         const div = document.createElement("div");
         div.className = "preview-item";
-        div.innerHTML = `<img class="preview-thumb" src="${makeLevelArtUrl(lvl)}" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta"><span class="ico">✦</span> ${lvl.valueTitle}</span>`;
+        div.innerHTML = `<img class="preview-thumb" src="${lvl.art}" alt="${lvl.title}" onerror="this.src='${FALLBACK_ART}'" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
         wrap.appendChild(div);
       });
     }
@@ -686,7 +637,7 @@
         const card = document.createElement("div");
         card.className = "level-card" + (locked ? " locked" : "");
         card.innerHTML = `
-          <img class="level-thumb" src="${makeLevelArtUrl(lvl)}" alt="${lvl.title}" />
+          <img class="level-thumb" src="${lvl.art}" alt="${lvl.title}" onerror="this.src='${FALLBACK_ART}'" />
           <div>
             <strong>${lvl.id}. ${lvl.title}</strong>
             <div class="level-meta">${lvl.category}</div>
@@ -696,7 +647,7 @@
         if (!locked) card.addEventListener("click", () => openLevel(lvl.id));
         grid.appendChild(card);
       });
-      document.getElementById("progressSummary").innerHTML = `<span class="ico">★</span> ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
+      document.getElementById("progressSummary").innerHTML = `<svg class="ico-svg ico-star"><use href="#icon-star"/></svg> ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
     }
 
     function renderBoardOnly() {
@@ -749,15 +700,15 @@
 
       const ann = document.getElementById("announcementBar");
       if (state.config.announcement) {
-        ann.innerHTML = `<span class="ico">◈</span> Duyuru: ${state.config.announcement}`;
+        ann.textContent = `◈ Duyuru: ${state.config.announcement}`;
         ann.classList.remove("hidden");
       } else {
         ann.classList.add("hidden");
       }
 
-      document.getElementById("hudNick").innerHTML = `<span class="ico">◈</span> ${state.nick}`;
-      document.getElementById("hudScore").innerHTML = `<span class="ico">★</span> Puan: ${state.score}`;
-      document.getElementById("hudTokens").innerHTML = `<span class="ico">◉</span> Jeton: ${state.tokens}`;
+      document.getElementById("hudNick").textContent = `◈ ${state.nick}`;
+      document.getElementById("hudScore").innerHTML = `<svg class="ico-svg ico-star"><use href="#icon-star"/></svg> Puan: ${state.score}`;
+      document.getElementById("hudTokens").innerHTML = `<svg class="ico-svg ico-coin"><use href="#icon-coin"/></svg> Jeton: ${state.tokens}`;
 
       document.getElementById("startScreen").classList.toggle("hidden", state.screen !== "start");
       document.getElementById("selectScreen").classList.toggle("hidden", state.screen !== "select");
@@ -769,7 +720,9 @@
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
         document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
-        document.getElementById("boardUnderlay").src = makeLevelArtUrl(lvl);
+        const underlay = document.getElementById("boardUnderlay");
+        underlay.onerror = () => { underlay.src = FALLBACK_ART; };
+        underlay.src = lvl.art;
         document.getElementById("valueTitle").textContent = `✿ ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
@@ -812,8 +765,7 @@
         document.getElementById("adminModal").classList.remove("hidden");
         return;
       }
-      document.getElementById("authEmailInput").value = "";
-      document.getElementById("authNickInput").value = "";
+      document.getElementById("authPassInput").value = "";
       document.getElementById("adminAuthModal").classList.remove("hidden");
     }
 
@@ -824,13 +776,12 @@
     });
 
     document.getElementById("btnVerifyAdmin").addEventListener("click", () => {
-      const email = document.getElementById("authEmailInput").value.trim().toLowerCase();
-      const handle = document.getElementById("authNickInput").value.trim();
-      if (email !== ADMIN_EMAIL || handle !== ADMIN_HANDLE) {
-        return alert("Yetkisiz giriş! Sadece Kaan Oral (kaanorl_) giriş yapabilir.");
+      const pass = document.getElementById("authPassInput").value;
+      if (pass !== ADMIN_PASS) {
+        return alert("Şifre hatalı.");
       }
-      state.adminSession = { authenticated: true, email, handle };
-      addLog(`Admin oturumu açıldı (${handle}).`);
+      state.adminSession = { authenticated: true };
+      addLog(`Admin oturumu açıldı (${ADMIN_HANDLE}).`);
       saveState();
       document.getElementById("adminAuthModal").classList.add("hidden");
       openAdminFlow();
@@ -838,7 +789,7 @@
     });
 
     document.getElementById("btnLogoutAdmin").addEventListener("click", () => {
-      state.adminSession = { authenticated: false, email: "", handle: "" };
+      state.adminSession = { authenticated: false };
       addLog("Admin oturumu kapatıldı.");
       saveState();
       document.getElementById("adminModal").classList.add("hidden");
@@ -891,7 +842,6 @@
       author: "Kaan Oral",
       handle: "skyren_w",
       adminNick: "kaanorl_",
-      adminEmail: "arif.kaan.oral2010@gmail.com",
       version: "v65"
     });
   </script>
