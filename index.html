@@ -126,22 +126,35 @@
     }
     .board-underlay {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0.28; pointer-events: none;
+      opacity: 0.38; pointer-events: none;
     }
     .board-grid {
       position: relative; z-index: 2; width: 100%; height: 100%;
       display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
     }
     .cell {
-      border: 1px solid rgba(216, 180, 254, 0.16); display: grid; place-items: center; padding: 3px;
+      border: 1px solid rgba(216, 180, 254, 0.18); display: grid; place-items: center; padding: 3px;
+      position: relative;
+      background: rgba(7, 5, 15, 0.58);
+      transition: background 0.2s ease;
     }
-    .cell.ghost-ok { background: rgba(168, 85, 247, 0.32); box-shadow: inset 0 0 0 2px #d8b4fe; }
-    .cell.ghost-bad { background: rgba(244, 63, 94, 0.26); box-shadow: inset 0 0 0 2px #fda4af; }
+    .cell.revealed {
+      background: transparent;
+      box-shadow: inset 0 0 0 1px rgba(245, 242, 255, 0.24);
+    }
+    .cell.ghost-ok { background: rgba(168, 85, 247, 0.38); box-shadow: inset 0 0 0 2px #d8b4fe; }
+    .cell.ghost-bad { background: rgba(244, 63, 94, 0.32); box-shadow: inset 0 0 0 2px #fda4af; }
     .cell-cap {
       width: 100%; height: 100%; border-radius: 999px;
       background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(12,6,28,0.45) 100%);
       border: 1.5px solid rgba(233, 213, 255, 0.45);
       box-shadow: inset 0 0 0 3px rgba(255,255,255,0.14), 0 3px 6px rgba(0,0,0,0.28);
+    }
+
+    .status-banner {
+      margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13px;
+      background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.45);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
 
     .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
@@ -228,7 +241,7 @@
   <main class="container">
     <section class="start-card" id="startScreen">
       <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Rumuzunu yaz, 0 puanla başla; kapak bloklarıyla satır ve sütunları tamamlayıp değer rozetleri kazan.</p>
+      <p>Rumuzunu yaz, 0 puanla başla; kapak bloklarıyla satır ve sütunları tamamlayıp alttaki resmi aç.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
@@ -250,7 +263,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
             <div>
               <strong id="activeLevelTitle">Yıldızlı Gece</strong>
-              <div class="level-meta" id="activeLevelMeta">Sanat · #1 · Hedef: 250 puan</div>
+              <div class="level-meta" id="activeLevelMeta">Van Gogh · 1889 · Hedef: 250 puan</div>
             </div>
             <div style="display:flex; gap:8px;">
               <button class="btn" id="btnRefill">↻ Yeni Blok (10)</button>
@@ -261,6 +274,11 @@
           <div class="board-wrap">
             <img class="board-underlay" id="boardUnderlay" alt="" />
             <div class="board-grid" id="boardGrid"></div>
+          </div>
+
+          <div class="status-banner hidden" id="gameStatusBanner">
+            <span id="gameStatusText"></span>
+            <button class="btn primary" id="btnNextOrRefill"></button>
           </div>
 
           <div class="tray" id="trayGrid"></div>
@@ -274,7 +292,7 @@
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
             <div>✦ Blok yerleştirme: <strong>+10 × parça puan</strong></div>
-            <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
+            <div>✦ Satır/sütun temizleme: <strong>resim açılır, +100 puan, +5 jeton</strong></div>
             <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
@@ -350,39 +368,50 @@
 
   <script>
     const FALLBACK_ART = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#1c1438"/></svg>`
+      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#090616"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/></svg>`
     );
 
-    const CAP_LEVELS = [
-      {
-        id: 1, title: "Yıldızlı Gece", category: "Van Gogh · 1889", color: "#3b82f6",
-        art: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ea/Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg/640px-Van_Gogh_-_Starry_Night_-_Google_Art_Project.jpg",
-        valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur."
-      },
-      {
-        id: 2, title: "İnci Küpeli Kız", category: "Vermeer · 1665", color: "#10b981",
-        art: "https://upload.wikimedia.org/wikipedia/commons/thumb/0/0f/1665_Girl_with_a_Pearl_Earring.jpg/640px-1665_Girl_with_a_Pearl_Earring.jpg",
-        valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma."
-      },
-      {
-        id: 3, title: "Mona Lisa", category: "Da Vinci · 1503", color: "#a855f7",
-        art: "https://upload.wikimedia.org/wikipedia/commons/thumb/e/ec/Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg/640px-Mona_Lisa%2C_by_Leonardo_da_Vinci%2C_from_C2RMF_retouched.jpg",
-        valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır."
-      },
-      { id: 4, title: "Mor Metal Kapak", category: "Metal · Alüminyum", color: "#a855f7", art: FALLBACK_ART, valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
-      { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", art: FALLBACK_ART, valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
-      { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", art: FALLBACK_ART, valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
-      { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", art: FALLBACK_ART, valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
-      { id: 8, title: "Eflatun Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#9333ea", art: FALLBACK_ART, valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
-      { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", art: FALLBACK_ART, valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
-      { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", art: FALLBACK_ART, valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
-      { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", art: FALLBACK_ART, valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
-      { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", art: FALLBACK_ART, valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
-      { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", art: FALLBACK_ART, valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
-      { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", art: FALLBACK_ART, valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
-      { id: 15, title: "Leylak Kutu Kapağı", category: "Sınıflı · PP", color: "#c084fc", art: FALLBACK_ART, valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
-      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#8b5cf6", art: FALLBACK_ART, valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
+    const LEVEL_META = [
+      { id: 1, title: "Yıldızlı Gece", category: "Van Gogh · 1889", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
+      { id: 2, title: "İnci Küpeli Kız", category: "Vermeer · 1665", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
+      { id: 3, title: "Mona Lisa", category: "Da Vinci · 1503", color: "#a855f7", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
+      { id: 4, title: "Mor Metal Kapak", category: "Metal · Alüminyum", color: "#a855f7", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
+      { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
+      { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
+      { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
+      { id: 8, title: "Eflatun Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#9333ea", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
+      { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
+      { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
+      { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
+      { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
+      { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
+      { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
+      { id: 15, title: "Leylak Kutu Kapağı", category: "Sınıflı · PP", color: "#c084fc", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
+      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
     ];
+
+    const CAP_LEVELS = LEVEL_META.map(lvl => ({
+      ...lvl,
+      sources: [`./${lvl.id}.jpeg`, `./${lvl.id}.jpg`, FALLBACK_ART]
+    }));
+
+    function bindArtFallback(imgEl, levelId) {
+      const lvl = CAP_LEVELS.find(x => x.id === levelId) || CAP_LEVELS[0];
+      const list = lvl.sources;
+      let idx = 0;
+      imgEl.dataset.artIdx = "0";
+      imgEl.src = list[0];
+      imgEl.onerror = () => {
+        idx += 1;
+        if (idx < list.length) {
+          imgEl.dataset.artIdx = String(idx);
+          imgEl.src = list[idx];
+        } else {
+          imgEl.onerror = null;
+          imgEl.src = FALLBACK_ART;
+        }
+      };
+    }
 
     const BLOCK_SHAPES = [
       [[0, 0]],
@@ -408,8 +437,10 @@
       activeLevelId: 1,
       gridSize: 8,
       board: Array(64).fill(null),
+      revealed: Array(64).fill(false),
       tray: [],
       selectedTrayIdx: null,
+      statusMode: null, // null | "no_moves" | "cleared"
       config: { announcement: "", maintenance: false },
       adminSession: { authenticated: false },
       logs: []
@@ -425,6 +456,7 @@
           config: Object.assign({}, state.config, raw.config || {}),
           adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
           board: Array.isArray(raw.board) && raw.board.length === 64 ? raw.board : Array(64).fill(null),
+          revealed: Array.isArray(raw.revealed) && raw.revealed.length === 64 ? raw.revealed : Array(64).fill(false),
           tray: Array.isArray(raw.tray) ? raw.tray : [],
           logs: Array.isArray(raw.logs) ? raw.logs : []
         });
@@ -447,6 +479,7 @@
         color: lvl.color
       }));
       state.selectedTrayIdx = null;
+      state.statusMode = null;
     }
 
     function startGame() {
@@ -464,6 +497,7 @@
       if (id > state.unlockedLevel) return;
       state.activeLevelId = id;
       state.board = Array(64).fill(null);
+      state.revealed = Array(64).fill(false);
       refillTray();
       state.screen = "game";
       saveState();
@@ -476,6 +510,20 @@
         const r = r0 + dr, c = c0 + dc;
         return r >= 0 && c >= 0 && r < n && c < n && state.board[r * n + c] === null;
       });
+    }
+
+    function hasAnyValidMove() {
+      const n = state.gridSize;
+      const activeBlocks = state.tray.filter(Boolean);
+      if (!activeBlocks.length) return true;
+      for (const block of activeBlocks) {
+        for (let r = 0; r < n; r++) {
+          for (let c = 0; c < n; c++) {
+            if (canPlace(block.cells, r, c)) return true;
+          }
+        }
+      }
+      return false;
     }
 
     function clearGhost() {
@@ -507,6 +555,7 @@
         state.board[(r0 + dr) * n + (c0 + dc)] = block.color;
       });
       state.tray[trayIdx] = null;
+      state.selectedTrayIdx = null;
       state.score += block.cells.length * 10;
 
       const clearRows = [], clearCols = [];
@@ -516,8 +565,20 @@
       for (let c = 0; c < n; c++) {
         if (Array.from({ length: n }, (_, r) => state.board[r * n + c]).every(Boolean)) clearCols.push(c);
       }
-      clearRows.forEach(r => { for (let c = 0; c < n; c++) state.board[r * n + c] = null; });
-      clearCols.forEach(c => { for (let r = 0; r < n; r++) state.board[r * n + c] = null; });
+      clearRows.forEach(r => {
+        for (let c = 0; c < n; c++) {
+          const idx = r * n + c;
+          state.board[idx] = null;
+          state.revealed[idx] = true;
+        }
+      });
+      clearCols.forEach(c => {
+        for (let r = 0; r < n; r++) {
+          const idx = r * n + c;
+          state.board[idx] = null;
+          state.revealed[idx] = true;
+        }
+      });
 
       const clearedCount = clearRows.length + clearCols.length;
       if (clearedCount > 0) {
@@ -537,6 +598,11 @@
         if (state.unlockedLevel < CAP_LEVELS.length && state.activeLevelId === state.unlockedLevel) {
           state.unlockedLevel += 1;
         }
+        state.statusMode = "cleared";
+      } else if (!hasAnyValidMove()) {
+        state.statusMode = "no_moves";
+      } else {
+        state.statusMode = null;
       }
 
       saveState();
@@ -623,7 +689,8 @@
       CAP_LEVELS.slice(0, 3).forEach(lvl => {
         const div = document.createElement("div");
         div.className = "preview-item";
-        div.innerHTML = `<img class="preview-thumb" src="${lvl.art}" alt="${lvl.title}" onerror="this.src='${FALLBACK_ART}'" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
+        div.innerHTML = `<img class="preview-thumb" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
+        bindArtFallback(div.querySelector("img"), lvl.id);
         wrap.appendChild(div);
       });
     }
@@ -637,13 +704,14 @@
         const card = document.createElement("div");
         card.className = "level-card" + (locked ? " locked" : "");
         card.innerHTML = `
-          <img class="level-thumb" src="${lvl.art}" alt="${lvl.title}" onerror="this.src='${FALLBACK_ART}'" />
+          <img class="level-thumb" alt="${lvl.title}" />
           <div>
             <strong>${lvl.id}. ${lvl.title}</strong>
             <div class="level-meta">${lvl.category}</div>
           </div>
           <span class="tag ${done ? "done" : ""}">${done ? "★ Tamamlandı" : locked ? "⊗ Kilitli" : "✦ " + lvl.valueTitle}</span>
         `;
+        bindArtFallback(card.querySelector("img"), lvl.id);
         if (!locked) card.addEventListener("click", () => openLevel(lvl.id));
         grid.appendChild(card);
       });
@@ -655,7 +723,7 @@
       grid.innerHTML = "";
       state.board.forEach((color, idx) => {
         const cell = document.createElement("div");
-        cell.className = "cell";
+        cell.className = "cell" + (state.revealed[idx] ? " revealed" : "");
         cell.dataset.idx = idx;
         if (color) {
           const cap = document.createElement("div");
@@ -693,6 +761,36 @@
       });
     }
 
+    function renderStatusBanner() {
+      const banner = document.getElementById("gameStatusBanner");
+      const text = document.getElementById("gameStatusText");
+      const btn = document.getElementById("btnNextOrRefill");
+      if (state.screen !== "game" || !state.statusMode) {
+        banner.classList.add("hidden");
+        return;
+      }
+      banner.classList.remove("hidden");
+      if (state.statusMode === "cleared") {
+        const nextId = Math.min(CAP_LEVELS.length, state.activeLevelId + 1);
+        text.textContent = `★ Bölüm ${state.activeLevelId} hedefi tamamlandı!`;
+        btn.textContent = state.activeLevelId < CAP_LEVELS.length ? `▶ Bölüm ${nextId}` : "▤ Bölümler";
+        btn.onclick = () => {
+          if (state.activeLevelId < CAP_LEVELS.length) openLevel(nextId);
+          else { state.screen = "select"; renderAll(); }
+        };
+      } else {
+        text.textContent = "⊗ Tahtada kalan bloklar için geçerli yer kalmadı.";
+        btn.textContent = "↻ Yeni Blok (10)";
+        btn.onclick = () => {
+          if (state.tokens < 10) { state.screen = "select"; renderAll(); return; }
+          state.tokens -= 10;
+          refillTray();
+          saveState();
+          renderAll();
+        };
+      }
+    }
+
     function renderAll() {
       const maintEl = document.getElementById("maintenanceScreen");
       const showMaint = Boolean(state.config.maintenance) && !isAdminAuthenticated();
@@ -720,9 +818,7 @@
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
         document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
-        const underlay = document.getElementById("boardUnderlay");
-        underlay.onerror = () => { underlay.src = FALLBACK_ART; };
-        underlay.src = lvl.art;
+        bindArtFallback(document.getElementById("boardUnderlay"), lvl.id);
         document.getElementById("valueTitle").textContent = `✿ ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
@@ -730,6 +826,7 @@
           : `<span class="level-meta">Henüz rozet kazanılmadı.</span>`;
         renderBoardOnly();
         renderTrayOnly();
+        renderStatusBanner();
       }
 
       document.getElementById("playerSummaryBox").textContent =
@@ -754,8 +851,9 @@
     });
     document.getElementById("btnClearBoard").addEventListener("click", () => {
       state.board = Array(64).fill(null);
+      state.statusMode = null;
       saveState();
-      renderBoardOnly();
+      renderAll();
     });
 
     function openAdminFlow() {
@@ -827,6 +925,7 @@
       state.unlockedLevel = 1;
       state.completed = [];
       state.board = Array(64).fill(null);
+      state.revealed = Array(64).fill(false);
       refillTray();
       addLog("İlerleme sıfırlandı.");
       saveState();
