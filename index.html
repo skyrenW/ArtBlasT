@@ -27,6 +27,13 @@
       font-family: var(--ui-font), var(--emoji-font);
     }
     .emoji { font-family: var(--emoji-font); }
+    .ico {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+      display: inline-block;
+      vertical-align: middle;
+    }
     body {
       margin: 0;
       min-height: 100vh;
@@ -60,16 +67,46 @@
       box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
     }
     .splash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
-    .splash-preview { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin: 18px 0; }
+
+    /* Kapak (Splash) vitrini — kaliteli galeri kapağı görünümü */
+    .splash-preview {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin: 20px 0;
+    }
     .preview-tile {
-      height: 106px; border-radius: 12px; background-size: cover; background-position: center;
-      position: relative; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
+      aspect-ratio: 4 / 3;
+      height: auto;
+      border-radius: 14px;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .preview-tile:hover {
+      transform: translateY(-3px) scale(1.02);
+      border-color: rgba(245, 185, 66, 0.7);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
     }
     .preview-tile::after {
-      content: attr(data-label); position: absolute; inset: auto 0 0 0; padding: 5px 8px;
-      font-size: 11.5px; font-weight: 600; background: linear-gradient(transparent, rgba(0, 0, 0, 0.85));
-      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+      content: attr(data-label);
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 20px 10px 8px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.01em;
+      color: #f8fafc;
+      background: linear-gradient(transparent, rgba(5, 9, 18, 0.92));
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
+
     .nick-row { display: flex; gap: 8px; margin-bottom: 8px; }
     .nick-row input {
       flex: 1; height: 42px; border-radius: 11px; border: 1px solid rgba(255, 255, 255, 0.14);
@@ -84,13 +121,30 @@
     .levels-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; margin-top: 16px;
     }
+    /* Galeri kart kapakları */
     .lv-card {
-      background: var(--card); border-radius: 15px; overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.08); cursor: pointer; transition: transform .15s ease, border-color .15s ease;
+      background: linear-gradient(180deg, rgba(22, 33, 58, 0.96), rgba(14, 21, 39, 0.98));
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
+      cursor: pointer;
+      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-    .lv-card:hover:not(.locked) { transform: translateY(-2px); border-color: var(--accent); }
+    .lv-card:hover:not(.locked) {
+      transform: translateY(-3px);
+      border-color: var(--accent);
+      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
+    }
     .lv-card.locked { cursor: not-allowed; }
-    .lv-thumb { height: 144px; background-size: cover; background-position: center; position: relative; background-color: #0d1526; }
+    .lv-thumb {
+      aspect-ratio: 4 / 3;
+      height: auto;
+      background-size: cover;
+      background-position: center;
+      position: relative;
+      background-color: #0d1526;
+    }
     .lv-num, .lv-grid-tag, .lv-done, .lv-lock {
       position: absolute; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
       background: rgba(7, 12, 24, 0.82); z-index: 2;
@@ -100,24 +154,55 @@
     .lv-done { bottom: 8px; right: 8px; background: #16a34a; color: #fff; }
     .lv-lock {
       inset: 0; border-radius: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
-      background: rgba(7, 12, 24, 0.34); backdrop-filter: blur(1.5px);
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.18), rgba(7, 12, 24, 0.5));
+      backdrop-filter: blur(1.2px);
+      color: #f8fafc;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
     .lv-body { padding: 11px 13px; }
     .lv-title { font-weight: 700; font-size: 14px; }
     .lv-artist { color: var(--muted); font-size: 12px; margin-top: 2px; }
 
-    .game-layout { display: grid; grid-template-columns: minmax(290px, 540px) 1fr; gap: 20px; align-items: start; }
-    .board-wrap {
-      position: relative; width: 100%; aspect-ratio: 1 / 1; background: #060a14;
-      border-radius: 16px; overflow: hidden; border: 1px solid rgba(255, 255, 255, 0.12);
+    /* Oyun tahtası — tam kare ve kaymasız hücreler */
+    .game-layout {
+      display: grid;
+      grid-template-columns: minmax(280px, 520px) 1fr;
+      gap: 20px;
+      align-items: start;
     }
-    #board, #gridOverlay, #ghost { position: absolute; inset: 0; width: 100%; height: 100%; }
+    .board-wrap {
+      position: relative;
+      width: 100%;
+      max-width: 520px;
+      aspect-ratio: 1 / 1;
+      background: #060a14;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
+      margin: 0 auto;
+    }
+    #board, #gridOverlay, #ghost {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+    }
     #ghost { background-size: cover; background-position: center; opacity: 0.22; pointer-events: none; }
     #gridOverlay { display: grid; pointer-events: none; }
-    .g-cell { border: 1px solid rgba(255, 255, 255, 0.08); }
+    .g-cell {
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-sizing: border-box;
+    }
     .g-cell.hi-probe { background: rgba(56, 189, 248, 0.25); outline: 1px solid #38bdf8; }
     .g-cell.hi-target { background: var(--accent-soft); outline: 1px solid var(--accent); }
-    .cap { position: absolute; background-repeat: no-repeat; border-radius: 4px; pointer-events: none; }
+    .cap {
+      position: absolute;
+      background-repeat: no-repeat;
+      border-radius: 3px;
+      pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    }
     .board.done #ghost { opacity: 1; transition: opacity .35s ease; }
 
     .tray-panel { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 14px; }
@@ -159,6 +244,38 @@
     <symbol id="ico-lock" viewBox="0 0 24 24" fill="currentColor">
       <path d="M17 9h-1V7a4 4 0 0 0-8 0v2H7a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-9a2 2 0 0 0-2-2zm-7-2a2 2 0 0 1 4 0v2h-4V7z"/>
     </symbol>
+    <symbol id="ico-coin" viewBox="0 0 24 24" fill="none">
+      <circle cx="12" cy="12" r="9.5" fill="#f5b942" stroke="#fde68a" stroke-width="1.5"/>
+      <circle cx="12" cy="12" r="6" stroke="#92400e" stroke-width="1.2" opacity="0.65"/>
+      <path d="M12 7.5v9M9.8 10.2c0-1 1-1.7 2.2-1.7s2.2.7 2.2 1.7c0 1.8-4.4 1.2-4.4 3.2 0 1 1 1.7 2.2 1.7s2.2-.7 2.2-1.7" stroke="#78350f" stroke-width="1.5" stroke-linecap="round"/>
+    </symbol>
+    <symbol id="ico-star" viewBox="0 0 24 24" fill="#fbbf24">
+      <path d="M12 2.4l2.9 5.88 6.49.94-4.7 4.58 1.11 6.46L12 17.2l-5.8 3.06 1.11-6.46-4.7-4.58 6.49-.94L12 2.4z"/>
+    </symbol>
+    <symbol id="ico-gallery" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="4" width="18" height="16" rx="2.5"/>
+      <circle cx="8.5" cy="9.5" r="1.7" fill="currentColor" stroke="none"/>
+      <path d="M21 16l-5-5-4.5 4.5L8.5 12.5 3 18"/>
+    </symbol>
+    <symbol id="ico-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5z"/>
+    </symbol>
+    <symbol id="ico-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M6 9H4a2 2 0 0 1-2-2V5h4M18 9h2a2 2 0 0 0 2-2V5h-4M6 4h12v5a6 6 0 0 1-12 0V4zM12 15v4M8 21h8"/>
+    </symbol>
+    <symbol id="ico-gift" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="3" y="8" width="18" height="4" rx="1"/>
+      <path d="M5 12v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8M12 8v13"/>
+      <path d="M12 8H8.5a2 2 0 1 1 0-4C11 4 12 8 12 8zM12 8h3.5a2 2 0 1 0 0-4C13 4 12 8 12 8z"/>
+    </symbol>
+    <symbol id="ico-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v16H6.5A2.5 2.5 0 0 0 4 21.5v-16z"/>
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+    </symbol>
+    <symbol id="ico-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M12 3l7.5 3v6c0 4.8-3.2 8-7.5 9-4.3-1-7.5-4.2-7.5-9V6L12 3z"/>
+      <path d="M9.5 12l1.8 1.8 3.7-3.8"/>
+    </symbol>
   </svg>
 
   <section id="splash">
@@ -168,7 +285,10 @@
           <h1 style="margin:0;font-size:28px"><span class="emoji">🎨</span> ArtBlast</h1>
           <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">Mozaik parçalarını birleştir, puan, jeton ve rozet kazan.</p>
         </div>
-        <div class="pill num"><span class="emoji">🪙</span> <span id="splashCoins">0</span></div>
+        <div class="pill num">
+          <svg class="ico" viewBox="0 0 24 24"><use href="#ico-coin"/></svg>
+          <span id="splashCoins">0</span>
+        </div>
       </div>
       <div id="splashPreview" class="splash-preview"></div>
       <div class="nick-row">
@@ -178,9 +298,9 @@
       <div id="nickStatus" style="font-size:12px;color:var(--muted);margin-bottom:16px">Sıralamada görünür</div>
       <div class="topbar-actions">
         <button type="button" class="btn-primary" id="btnStart"><span class="emoji">▶</span> Oyuna Başla</button>
-        <button type="button" class="btn-ghost" id="btnOpenLbSplash"><span class="emoji">🏆</span> Sıralama</button>
-        <button type="button" class="btn-ghost" id="btnOpenTutSplash"><span class="emoji">📖</span> Nasıl Oynanır?</button>
-        <button type="button" class="btn-ghost" id="btnOpenAdminSplash"><span class="emoji">🔐</span> Admin</button>
+        <button type="button" class="btn-ghost" id="btnOpenLbSplash"><svg class="ico"><use href="#ico-trophy"/></svg> Sıralama</button>
+        <button type="button" class="btn-ghost" id="btnOpenTutSplash"><svg class="ico"><use href="#ico-book"/></svg> Nasıl Oynanır?</button>
+        <button type="button" class="btn-ghost" id="btnOpenAdminSplash"><svg class="ico"><use href="#ico-shield"/></svg> Admin</button>
       </div>
     </div>
   </section>
@@ -188,24 +308,24 @@
   <section id="menu" class="hidden">
     <header class="topbar">
       <div>
-        <strong><span class="emoji">🖼️</span> Galeri · <span id="menuNick">Misafir</span></strong>
+        <strong><svg class="ico"><use href="#ico-gallery"/></svg> Galeri · <span id="menuNick">Misafir</span></strong>
         <div style="font-size:12px;color:var(--muted)">
           Puan <span id="menuScore" class="num">0</span> · Jeton <span id="menuCoins" class="num">0</span> · Sıralı koleksiyon
         </div>
       </div>
       <div class="topbar-actions">
-        <button type="button" class="btn-ghost" id="btnBackSplash"><span class="emoji">🏠</span> Kapak</button>
-        <button type="button" class="btn-ghost" id="btnOpenLb"><span class="emoji">🏆</span> Sıralama</button>
-        <button type="button" class="btn-ghost" id="btnOpenRewards"><span class="emoji">🎁</span> Ödüller <span id="rwCountPill" class="num">0/3</span></button>
-        <button type="button" class="btn-ghost" id="btnOpenTut"><span class="emoji">📖</span> Rehber</button>
-        <button type="button" class="btn-ghost" id="btnOpenAdmin"><span class="emoji">🔐</span> Admin</button>
+        <button type="button" class="btn-ghost" id="btnBackSplash"><svg class="ico"><use href="#ico-home"/></svg> Kapak</button>
+        <button type="button" class="btn-ghost" id="btnOpenLb"><svg class="ico"><use href="#ico-trophy"/></svg> Sıralama</button>
+        <button type="button" class="btn-ghost" id="btnOpenRewards"><svg class="ico"><use href="#ico-gift"/></svg> Ödüller <span id="rwCountPill" class="num">0/3</span></button>
+        <button type="button" class="btn-ghost" id="btnOpenTut"><svg class="ico"><use href="#ico-book"/></svg> Rehber</button>
+        <button type="button" class="btn-ghost" id="btnOpenAdmin"><svg class="ico"><use href="#ico-shield"/></svg> Admin</button>
       </div>
     </header>
     <main class="wrap">
       <div class="info-strip">
         <div class="info-box"><strong><span class="emoji">👁️</span> Görsel Dikkat</strong><span>Renk geçişlerini ve dokuları eşleştir.</span></div>
         <div class="info-box"><strong><span class="emoji">🔓</span> Sıralı İlerleme</strong><span>Her eser tamamlandıkça sıradaki açılır.</span></div>
-        <div class="info-box"><strong><span class="emoji">🏆</span> Ödül &amp; Sıralama</strong><span>En yüksek puanlar ve rozetler listelenir.</span></div>
+        <div class="info-box"><strong><svg class="ico"><use href="#ico-trophy"/></svg> Ödül &amp; Sıralama</strong><span>En yüksek puanlar ve rozetler listelenir.</span></div>
       </div>
       <div id="levelsGrid" class="levels-grid"></div>
     </main>
@@ -218,9 +338,9 @@
         <div id="hudMeta" style="font-size:12px;color:var(--muted)">ESER · 10×10</div>
       </div>
       <div class="topbar-actions">
-        <span class="pill num"><span class="emoji">🪙</span> <span id="hudCoins">0</span></span>
-        <span class="pill num"><span class="emoji">⭐</span> <span id="hudScore">0</span></span>
-        <button type="button" class="btn-ghost" id="btnBackMenu"><span class="emoji">🖼️</span> Galeri</button>
+        <span class="pill num"><svg class="ico"><use href="#ico-coin"/></svg> <span id="hudCoins">0</span></span>
+        <span class="pill num"><svg class="ico"><use href="#ico-star"/></svg> <span id="hudScore">0</span></span>
+        <button type="button" class="btn-ghost" id="btnBackMenu"><svg class="ico"><use href="#ico-gallery"/></svg> Galeri</button>
       </div>
     </header>
     <main class="wrap game-layout">
@@ -252,7 +372,7 @@
 
   <div id="tutorialModal" class="modal hidden">
     <div class="modal-card">
-      <h2><span class="emoji">📖</span> Nasıl Oynanır?</h2>
+      <h2><svg class="ico"><use href="#ico-book"/></svg> Nasıl Oynanır?</h2>
       <p style="color:var(--muted);line-height:1.6">
         1. Sağdaki tepsiden bir mozaik parçasını sürükle veya seç.<br/>
         2. Tahtadaki doğru hedef alana bırak (yakın hedeflerde mıknatıs vurgusu çıkar).<br/>
@@ -264,7 +384,7 @@
 
   <div id="leaderboardModal" class="modal hidden">
     <div class="modal-card">
-      <h2><span class="emoji">🏆</span> Sıralama</h2>
+      <h2><svg class="ico"><use href="#ico-trophy"/></svg> Sıralama</h2>
       <div id="leaderboardList" style="margin:12px 0"></div>
       <button type="button" class="btn-ghost" id="btnCloseLb" style="width:100%">Kapat</button>
     </div>
@@ -272,7 +392,7 @@
 
   <div id="rewardsModal" class="modal hidden">
     <div class="modal-card">
-      <h2><span class="emoji">🎁</span> Ödüller</h2>
+      <h2><svg class="ico"><use href="#ico-gift"/></svg> Ödüller</h2>
       <div id="rewardsList" style="margin:12px 0"></div>
       <button type="button" class="btn-ghost" id="btnCloseRewards" style="width:100%">Kapat</button>
     </div>
@@ -284,7 +404,7 @@
       <p id="winSummary" style="color:var(--muted);line-height:1.6"></p>
       <div style="display:flex;gap:8px;margin-top:14px">
         <button type="button" class="btn-primary" id="btnNextLevel" style="flex:1"><span class="emoji">▶</span> Sonraki Eser</button>
-        <button type="button" class="btn-ghost" id="btnWinMenu" style="flex:1"><span class="emoji">🖼️</span> Galeri</button>
+        <button type="button" class="btn-ghost" id="btnWinMenu" style="flex:1"><svg class="ico"><use href="#ico-gallery"/></svg> Galeri</button>
       </div>
     </div>
   </div>
@@ -298,7 +418,7 @@
 
   <div id="adminModal" class="modal hidden">
     <div class="modal-card">
-      <h2><span class="emoji">🔐</span> Admin Paneli</h2>
+      <h2><svg class="ico"><use href="#ico-shield"/></svg> Admin Paneli</h2>
       <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px">
         <div style="display:flex;justify-content:space-between;align-items:center;height:40px;border-radius:10px;padding:0 12px;background:rgba(255,255,255,0.06);">
           <span style="opacity:.8;">Admin Name</span>
@@ -332,9 +452,9 @@
   <div id="liveBanner" class="hidden" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9990;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.95);border:1px solid rgba(245,185,66,.5);color:#f8dc95;font-size:12.5px;"></div>
 
   <script>
-    const VER = 'v=61';
-    const STORAGE_KEY = 'artblast_v61';
-    const LB_KEY = 'artblast_lb_v61';
+    const VER = 'v=62';
+    const STORAGE_KEY = 'artblast_v62';
+    const LB_KEY = 'artblast_lb_v62';
     const SNAP_TOLERANCE = 1.6;
     const SUPABASE_URL = 'https://cshumbnnxytfymwlyfcu.supabase.co';
     const SUPABASE_KEY = '';
@@ -366,7 +486,7 @@
     ];
 
     const resolvedSrcCache = {};
-    const sb = (window.supabase && SUPABASE_URL && SUPABASE_KEY && !SUPABASE_KEY.startsWith('sb_publishable_') === false ? false : Boolean(SUPABASE_KEY))
+    const sb = (window.supabase && SUPABASE_URL && SUPABASE_KEY)
       ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
       : null;
 
@@ -519,7 +639,7 @@
             <div class="lv-num num">${idx + 1}</div>
             <div class="lv-grid-tag num">${gridSize}×${gridSize}</div>
             ${state.completed[idx] ? '<div class="lv-done">Tamamlandı</div>' : ''}
-            ${unlocked ? '' : '<div class="lv-lock"><svg style="width:15px;height:15px"><use href="#ico-lock"/></svg>Kilitli</div>'}
+            ${unlocked ? '' : '<div class="lv-lock"><svg class="ico"><use href="#ico-lock"/></svg>Kilitli</div>'}
           </div>
           <div class="lv-body">
             <div class="lv-title">${p.title}</div>
@@ -821,10 +941,12 @@
       const ghost = document.getElementById('ghost');
       ghost.style.backgroundImage = `url('${artUrlFor(idx, 0)}')`;
       attachImageFallback(ghost, idx);
-      buildOverlay();
-      refillTray();
-      renderBoard();
-      updateHud();
+      requestAnimationFrame(() => {
+        buildOverlay();
+        refillTray();
+        renderBoard();
+        updateHud();
+      });
     }
 
     document.getElementById('btnHint').addEventListener('click', () => {
