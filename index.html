@@ -17,8 +17,8 @@
       --text: #eef2ff;
       --muted: #9fb0d3;
       --accent: #f5b942;
-      --accent-soft: rgba(245, 185, 66, 0.22);
-      --accent-glow: rgba(245, 185, 66, 0.72);
+      --accent-soft: rgba(245, 185, 66, 0.24);
+      --accent-glow: rgba(245, 185, 66, 0.78);
       --ui-font: "Poppins", system-ui, -apple-system, "Segoe UI", sans-serif;
       --emoji-font: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif;
     }
@@ -62,13 +62,13 @@
 
     #splash { min-height: 100vh; display: grid; place-items: center; padding: 22px; }
     .splash-card {
-      width: 100%; max-width: 640px; padding: 28px; border-radius: 22px;
-      background: rgba(19, 29, 53, 0.95); border: 1px solid rgba(255, 255, 255, 0.1);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      width: 100%; max-width: 660px; padding: 28px; border-radius: 22px;
+      background: rgba(19, 29, 53, 0.95); border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.48);
     }
     .splash-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
 
-    /* Kapak (Splash) vitrini — kaliteli galeri kapağı görünümü */
+    /* Gerçekçi kapak vitrini */
     .splash-preview {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
@@ -77,31 +77,29 @@
     }
     .preview-tile {
       aspect-ratio: 4 / 3;
-      height: auto;
       border-radius: 14px;
       background-size: cover;
       background-position: center;
       position: relative;
       overflow: hidden;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
       transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
     }
     .preview-tile:hover {
       transform: translateY(-3px) scale(1.02);
-      border-color: rgba(245, 185, 66, 0.7);
-      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.55);
+      border-color: rgba(245, 185, 66, 0.78);
+      box-shadow: 0 16px 34px rgba(0, 0, 0, 0.58);
     }
     .preview-tile::after {
       content: attr(data-label);
       position: absolute;
       inset: auto 0 0 0;
-      padding: 20px 10px 8px;
+      padding: 22px 10px 8px;
       font-size: 12px;
       font-weight: 700;
-      letter-spacing: 0.01em;
       color: #f8fafc;
-      background: linear-gradient(transparent, rgba(5, 9, 18, 0.92));
+      background: linear-gradient(transparent, rgba(5, 9, 18, 0.94));
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -121,91 +119,63 @@
     .levels-grid {
       display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr)); gap: 14px; margin-top: 16px;
     }
-    /* Galeri kart kapakları */
     .lv-card {
       background: linear-gradient(180deg, rgba(22, 33, 58, 0.96), rgba(14, 21, 39, 0.98));
-      border-radius: 16px;
-      overflow: hidden;
+      border-radius: 16px; overflow: hidden;
       border: 1px solid rgba(255, 255, 255, 0.1);
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.3);
-      cursor: pointer;
-      transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
+      cursor: pointer; transition: transform .18s ease, border-color .18s ease, box-shadow .18s ease;
     }
-    .lv-card:hover:not(.locked) {
-      transform: translateY(-3px);
-      border-color: var(--accent);
-      box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42);
-    }
+    .lv-card:hover:not(.locked) { transform: translateY(-3px); border-color: var(--accent); box-shadow: 0 16px 30px rgba(0, 0, 0, 0.42); }
     .lv-card.locked { cursor: not-allowed; }
-    .lv-thumb {
-      aspect-ratio: 4 / 3;
-      height: auto;
-      background-size: cover;
-      background-position: center;
-      position: relative;
-      background-color: #0d1526;
-    }
+    .lv-thumb { aspect-ratio: 4 / 3; background-size: cover; background-position: center; position: relative; background-color: #0d1526; }
     .lv-num, .lv-grid-tag, .lv-done, .lv-lock {
       position: absolute; padding: 3px 9px; border-radius: 999px; font-size: 12px; font-weight: 600;
-      background: rgba(7, 12, 24, 0.82); z-index: 2;
+      background: rgba(7, 12, 24, 0.84); z-index: 2;
     }
     .lv-num { top: 8px; left: 8px; }
     .lv-grid-tag { top: 8px; right: 8px; }
     .lv-done { bottom: 8px; right: 8px; background: #16a34a; color: #fff; }
     .lv-lock {
       inset: 0; border-radius: 0; display: flex; align-items: center; justify-content: center; gap: 6px;
-      background: linear-gradient(180deg, rgba(7, 12, 24, 0.18), rgba(7, 12, 24, 0.5));
-      backdrop-filter: blur(1.2px);
-      color: #f8fafc;
-      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
+      background: linear-gradient(180deg, rgba(7, 12, 24, 0.16), rgba(7, 12, 24, 0.48));
+      backdrop-filter: blur(1.2px); color: #f8fafc; text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8);
     }
     .lv-body { padding: 11px 13px; }
     .lv-title { font-weight: 700; font-size: 14px; }
     .lv-artist { color: var(--muted); font-size: 12px; margin-top: 2px; }
 
-    /* Oyun tahtası — tam kare ve kaymasız hücreler */
-    .game-layout {
-      display: grid;
-      grid-template-columns: minmax(280px, 520px) 1fr;
-      gap: 20px;
-      align-items: start;
-    }
+    /* Oyun tahtası — gerçekçi kapak altlığı + kaymasız ızgara */
+    .game-layout { display: grid; grid-template-columns: minmax(280px, 520px) 1fr; gap: 20px; align-items: start; }
     .board-wrap {
-      position: relative;
-      width: 100%;
-      max-width: 520px;
-      aspect-ratio: 1 / 1;
-      background: #060a14;
-      border-radius: 16px;
-      overflow: hidden;
-      border: 1.5px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48);
-      margin: 0 auto;
+      position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1; background: #060a14;
+      border-radius: 16px; overflow: hidden; border: 1.5px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.48); margin: 0 auto;
     }
-    #board, #gridOverlay, #ghost {
-      position: absolute;
-      inset: 0;
-      width: 100%;
-      height: 100%;
+    #board, #gridOverlay, #ghost { position: absolute; inset: 0; width: 100%; height: 100%; }
+    #ghost {
+      background-size: cover; background-position: center;
+      opacity: 0.34; filter: saturate(0.88) contrast(1.06); pointer-events: none;
+      transition: opacity .35s ease, filter .35s ease;
     }
-    #ghost { background-size: cover; background-position: center; opacity: 0.22; pointer-events: none; }
     #gridOverlay { display: grid; pointer-events: none; }
-    .g-cell {
-      border: 1px solid rgba(255, 255, 255, 0.09);
-      box-sizing: border-box;
-    }
-    .g-cell.hi-probe { background: rgba(56, 189, 248, 0.25); outline: 1px solid #38bdf8; }
-    .g-cell.hi-target { background: var(--accent-soft); outline: 1px solid var(--accent); }
+    .g-cell { border: 1px solid rgba(255, 255, 255, 0.09); box-sizing: border-box; }
+    .g-cell.hi-target { background: var(--accent-soft); outline: 2px solid var(--accent); box-shadow: inset 0 0 14px var(--accent-glow); }
+    .g-cell.hi-reject { background: rgba(239, 68, 68, 0.24); outline: 1.5px solid #ef4444; }
     .cap {
-      position: absolute;
-      background-repeat: no-repeat;
-      border-radius: 3px;
-      pointer-events: none;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+      position: absolute; background-repeat: no-repeat; border-radius: 3px; pointer-events: none;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.18), 0 4px 12px rgba(0, 0, 0, 0.35);
     }
-    .board.done #ghost { opacity: 1; transition: opacity .35s ease; }
+    .board.done #ghost { opacity: 1; filter: none; }
+    .board-wrap.shake { animation: boardShake .26s ease; }
+    @keyframes boardShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-6px); }
+      75% { transform: translateX(6px); }
+    }
 
     .tray-panel { background: var(--card); border: 1px solid rgba(255, 255, 255, 0.08); border-radius: 16px; padding: 14px; }
+    .tray-hint { font-size: 12px; color: var(--muted); margin-top: 4px; }
     .tray { display: grid; grid-template-columns: repeat(auto-fill, minmax(84px, 1fr)); gap: 10px; margin-top: 10px; }
     .piece-slot {
       min-height: 84px; border-radius: 12px; padding: 6px; background: rgba(7, 12, 24, 0.65);
@@ -283,7 +253,7 @@
       <div class="splash-head">
         <div>
           <h1 style="margin:0;font-size:28px"><span class="emoji">🎨</span> ArtBlast</h1>
-          <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">Mozaik parçalarını birleştir, puan, jeton ve rozet kazan.</p>
+          <p style="margin:6px 0 0;color:var(--muted);font-size:13.5px">Mozaik parçalarını gerçek konumuna yerleştir, puan, jeton ve rozet kazan.</p>
         </div>
         <div class="pill num">
           <svg class="ico" viewBox="0 0 24 24"><use href="#ico-coin"/></svg>
@@ -323,7 +293,7 @@
     </header>
     <main class="wrap">
       <div class="info-strip">
-        <div class="info-box"><strong><span class="emoji">👁️</span> Görsel Dikkat</strong><span>Renk geçişlerini ve dokuları eşleştir.</span></div>
+        <div class="info-box"><strong><span class="emoji">👁️</span> Görsel Dikkat</strong><span>Her parça yalnızca kendi gerçek yerine oturur.</span></div>
         <div class="info-box"><strong><span class="emoji">🔓</span> Sıralı İlerleme</strong><span>Her eser tamamlandıkça sıradaki açılır.</span></div>
         <div class="info-box"><strong><svg class="ico"><use href="#ico-trophy"/></svg> Ödül &amp; Sıralama</strong><span>En yüksek puanlar ve rozetler listelenir.</span></div>
       </div>
@@ -345,7 +315,7 @@
     </header>
     <main class="wrap game-layout">
       <div>
-        <div class="board-wrap">
+        <div id="boardWrap" class="board-wrap">
           <div id="ghost"></div>
           <div id="gridOverlay"></div>
           <div id="board" class="board"></div>
@@ -363,6 +333,7 @@
           <strong><span class="emoji">🧩</span> Parçalar</strong>
           <span id="trayCount" class="num" style="font-size:12px;color:var(--muted)">0</span>
         </div>
+        <div class="tray-hint">Parçayı yalnızca tablodaki doğru yerine bırak; yanlış yer kabul edilmez.</div>
         <div id="tray" class="tray"></div>
       </div>
     </main>
@@ -375,8 +346,8 @@
       <h2><svg class="ico"><use href="#ico-book"/></svg> Nasıl Oynanır?</h2>
       <p style="color:var(--muted);line-height:1.6">
         1. Sağdaki tepsiden bir mozaik parçasını sürükle veya seç.<br/>
-        2. Tahtadaki doğru hedef alana bırak (yakın hedeflerde mıknatıs vurgusu çıkar).<br/>
-        3. Tüm parçalar tamamlanınca puan, jeton ve bir sonraki eserin kilidi açılır.
+        2. Tahtadaki <strong>kendi gerçek hedefine</strong> bırak (sadece doğru hedef vurgulanır).<br/>
+        3. Tüm parçalar yerine oturunca tablo netleşir, puan/jeton ve yeni eser kilidi açılır.
       </p>
       <button type="button" class="btn-primary" id="btnCloseTut" style="width:100%">Anladım</button>
     </div>
@@ -452,10 +423,10 @@
   <div id="liveBanner" class="hidden" style="position:fixed;bottom:12px;left:50%;transform:translateX(-50%);z-index:9990;padding:8px 14px;border-radius:999px;background:rgba(15,23,42,.95);border:1px solid rgba(245,185,66,.5);color:#f8dc95;font-size:12.5px;"></div>
 
   <script>
-    const VER = 'v=62';
-    const STORAGE_KEY = 'artblast_v62';
-    const LB_KEY = 'artblast_lb_v62';
-    const SNAP_TOLERANCE = 1.6;
+    const VER = 'v=63';
+    const STORAGE_KEY = 'artblast_v63';
+    const LB_KEY = 'artblast_lb_v63';
+    const SNAP_TOLERANCE = 1.15;
     const SUPABASE_URL = 'https://cshumbnnxytfymwlyfcu.supabase.co';
     const SUPABASE_KEY = '';
     const ADMIN_EMAIL = 'arif.kaan.oral2010@gmail.com';
@@ -567,8 +538,8 @@
     function applyTheme(p = {}) {
       const r = document.documentElement.style;
       r.setProperty('--accent', p.accent || '#f5b942');
-      r.setProperty('--accent-soft', p.soft || 'rgba(245,185,66,0.22)');
-      r.setProperty('--accent-glow', p.glow || 'rgba(245,185,66,0.75)');
+      r.setProperty('--accent-soft', p.soft || 'rgba(245,185,66,0.24)');
+      r.setProperty('--accent-glow', p.glow || 'rgba(245,185,66,0.78)');
     }
 
     function updateHud() {
@@ -606,6 +577,24 @@
       } catch {}
     }
 
+    function triggerRejectFeedback() {
+      beep(190, 0.11);
+      const wrap = document.getElementById('boardWrap');
+      wrap.classList.remove('shake');
+      void wrap.offsetWidth;
+      wrap.classList.add('shake');
+      const ov = document.getElementById('gridOverlay').children;
+      if (drag && drag.piece) {
+        drag.piece.cells.forEach(cell => {
+          const el = ov[(drag.piece.targetR + cell.dr) * G + (drag.piece.targetC + cell.dc)];
+          if (el) {
+            el.classList.add('hi-reject');
+            setTimeout(() => el.classList.remove('hi-reject'), 280);
+          }
+        });
+      }
+    }
+
     function renderSplashPreview() {
       updateHud();
       const wrap = document.getElementById('splashPreview');
@@ -617,6 +606,7 @@
         d.dataset.label = p.title;
         d.style.backgroundImage = `url('${artUrlFor(idx, 0)}')`;
         attachImageFallback(d, idx);
+        d.addEventListener('click', () => startLevel(idx));
         wrap.appendChild(d);
       });
       document.getElementById('nickInput').value = state.nickname || '';
@@ -747,8 +737,8 @@
     }
 
     function clearHighlights() {
-      document.querySelectorAll('#gridOverlay .g-cell.hi-probe, #gridOverlay .g-cell.hi-target')
-        .forEach(el => el.classList.remove('hi-probe', 'hi-target'));
+      document.querySelectorAll('#gridOverlay .g-cell.hi-target, #gridOverlay .g-cell.hi-reject')
+        .forEach(el => el.classList.remove('hi-target', 'hi-reject'));
     }
 
     function getDropOrigin(clientX, clientY, piece) {
@@ -768,7 +758,7 @@
       });
     }
 
-    function isNearTarget(r, c, piece) {
+    function isExactTarget(r, c, piece) {
       return Math.abs(r - piece.targetR) + Math.abs(c - piece.targetC) <= SNAP_TOLERANCE;
     }
 
@@ -850,15 +840,10 @@
       const { r, c } = getDropOrigin(lastPointer.x, lastPointer.y - liftY, drag.piece);
       const ov = document.getElementById('gridOverlay').children;
       const p = drag.piece;
-      if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
+      if (isExactTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
         p.cells.forEach(cell => {
           const el = ov[(p.targetR + cell.dr) * G + (p.targetC + cell.dc)];
           if (el) el.classList.add('hi-target');
-        });
-      } else if (canPlaceAt(r, c, p)) {
-        p.cells.forEach(cell => {
-          const el = ov[(r + cell.dr) * G + (c + cell.dc)];
-          if (el) el.classList.add('hi-probe');
         });
       }
     }
@@ -901,10 +886,10 @@
       const liftY = isTouch ? 42 : 0;
       const { r, c } = getDropOrigin(clientX, clientY - liftY, currentDrag.piece);
       const p = currentDrag.piece;
-      if (isNearTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
+      if (isExactTarget(r, c, p) && canPlaceAt(p.targetR, p.targetC, p)) {
         placePiece(p, p.targetR, p.targetC);
-      } else if (canPlaceAt(r, c, p)) {
-        placePiece(p, r, c);
+      } else if (currentDrag.moved) {
+        triggerRejectFeedback();
       }
       cancelDragNow();
     }
@@ -914,10 +899,10 @@
       const piece = tray[selectedIdx];
       if (!piece || piece.used) return;
       const { r, c } = getDropOrigin(e.clientX, e.clientY, piece);
-      if (isNearTarget(r, c, piece) && canPlaceAt(piece.targetR, piece.targetC, piece)) {
+      if (isExactTarget(r, c, piece) && canPlaceAt(piece.targetR, piece.targetC, piece)) {
         placePiece(piece, piece.targetR, piece.targetC);
-      } else if (canPlaceAt(r, c, piece)) {
-        placePiece(piece, r, c);
+      } else {
+        triggerRejectFeedback();
       }
     });
 
@@ -953,12 +938,7 @@
       const cost = Number(liveConfig.hint_cost) || 25;
       if (state.coins < cost) return alert(`İpucu için ${cost} jeton gerekli.`);
       const piece = tray.find(x => !x.used);
-      if (!piece) return;
-      const r = canPlaceAt(piece.targetR, piece.targetC, piece) ? piece.targetR : (() => {
-        for (let rr = 0; rr < G; rr++) for (let cc = 0; cc < G; cc++) if (canPlaceAt(rr, cc, piece)) { piece.targetR = rr; piece.targetC = cc; return rr; }
-        return -1;
-      })();
-      if (r < 0) return;
+      if (!piece || !canPlaceAt(piece.targetR, piece.targetC, piece)) return;
       state.coins -= cost;
       placePiece(piece, piece.targetR, piece.targetC);
     });
@@ -989,7 +969,7 @@
 
     document.getElementById('btnCheck').addEventListener('click', () => {
       const left = board.flat().filter(x => !x).length;
-      alert(left === 0 ? 'Tüm kareler dolu!' : `Kalan boş kare: ${left}`);
+      alert(left === 0 ? 'Tüm kareler doğru şekilde doldu!' : `Kalan boş kare: ${left}`);
     });
 
     document.getElementById('btnSaveNick').addEventListener('click', () => {
