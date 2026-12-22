@@ -17,7 +17,6 @@
       --line: rgba(168, 85, 247, 0.26);
       --accent: #a855f7;
       --accent-2: #c084fc;
-      --warn: #e879f9;
       --danger: #f43f5e;
     }
 
@@ -48,11 +47,13 @@
       display: inline-flex; align-items: center; gap: 6px;
       padding: 7px 13px; border-radius: 999px;
       background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; font-weight: 600;
+      white-space: nowrap;
     }
     .btn {
       display: inline-flex; align-items: center; gap: 6px;
       padding: 8px 14px; border-radius: 11px; border: 1px solid var(--line);
       background: var(--panel-2); cursor: pointer; transition: 0.15s ease; font-weight: 600;
+      white-space: nowrap;
     }
     .btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
     .btn.primary {
@@ -71,7 +72,7 @@
 
     .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
     .start-card {
-      max-width: 780px; margin: 28px auto; padding: 28px; border-radius: 22px;
+      max-width: 820px; margin: 28px auto; padding: 28px; border-radius: 22px;
       background: var(--panel); border: 1px solid var(--line); text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
@@ -85,7 +86,7 @@
     }
     .preview-thumb {
       width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px;
-      border: 1px solid rgba(216, 180, 254, 0.25);
+      border: 1px solid rgba(216, 180, 254, 0.25); display: block;
     }
     .nick-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .nick-row input {
@@ -100,7 +101,7 @@
     }
     .level-card:hover:not(.locked) { border-color: var(--accent-2); transform: translateY(-2px); }
     .level-card.locked { opacity: 0.55; cursor: not-allowed; }
-    .level-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
+    .level-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; display: block; }
     .level-meta { font-size: 12px; color: var(--muted); }
     .tag {
       font-size: 11px; padding: 3px 8px; border-radius: 999px; width: fit-content;
@@ -120,7 +121,7 @@
     }
     .board-underlay {
       position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
-      opacity: 0.28; pointer-events: none; filter: saturate(1.1) brightness(1.05);
+      opacity: 0.28; pointer-events: none;
     }
     .board-grid {
       position: relative; z-index: 2; width: 100%; height: 100%;
@@ -196,8 +197,8 @@
     </div>
     <div class="stats">
       <span class="pill" id="hudNick">👤 Oyuncu</span>
-      <span class="pill" id="hudScore">⭐ 0</span>
-      <span class="pill" id="hudTokens">🪙 100</span>
+      <span class="pill" id="hudScore">🏆 Puan: 0</span>
+      <span class="pill" id="hudTokens">🪙 Jeton: 100</span>
       <button class="btn" id="btnToSelect">🗂️ Bölümler</button>
       <button class="btn warn" id="btnOpenAdmin">🛡️ Admin</button>
     </div>
@@ -233,7 +234,7 @@
               <div class="level-meta" id="activeLevelMeta">Plastik · #1 · Hedef: 250 puan</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="btnRefill">🔄 Yeni Blok (10 🪙)</button>
+              <button class="btn" id="btnRefill">🔄 Yeni Blok (10 Jeton)</button>
               <button class="btn" id="btnClearBoard">🧹 Temizle</button>
             </div>
           </div>
@@ -253,9 +254,9 @@
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Blok yerleştirme: <strong>+10 × parça ⭐</strong></div>
-            <div>✦ Satır/sütun temizleme: <strong>+100 ⭐, +5 🪙</strong></div>
-            <div>✦ Bölüm hedefi: <strong>+25 🪙</strong> ve sonraki kilit açılır</div>
+            <div>✦ Blok yerleştirme: <strong>+10 × parça puan</strong></div>
+            <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
+            <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
         </aside>
@@ -333,38 +334,30 @@
   </div>
 
   <script>
-    const ART_THUMB_CACHE = {};
-    function makeLevelArtDataUrl(lvl) {
-      if (ART_THUMB_CACHE[lvl.id]) return ART_THUMB_CACHE[lvl.id];
-      const c = document.createElement("canvas");
-      c.width = 480; c.height = 300;
-      const ctx = c.getContext("2d");
-
-      const g = ctx.createLinearGradient(0, 0, 480, 300);
-      g.addColorStop(0, "#1a0d36");
-      g.addColorStop(0.55, lvl.color);
-      g.addColorStop(1, "#0b0718");
-      ctx.fillStyle = g;
-      ctx.fillRect(0, 0, 480, 300);
-
-      ctx.globalAlpha = 0.22;
-      ctx.fillStyle = "#f5f2ff";
-      for (let i = 0; i < 6; i++) {
-        ctx.beginPath();
-        ctx.arc(70 + i * 72, 150 + Math.sin(i + lvl.id) * 42, 46, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-
-      ctx.fillStyle = "rgba(255,255,255,0.92)";
-      ctx.font = "700 28px 'Space Grotesk', sans-serif";
-      ctx.fillText(`#${lvl.id} ${lvl.title}`, 26, 240);
-      ctx.fillStyle = "rgba(245,242,255,0.8)";
-      ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
-      ctx.fillText(`${lvl.category} · ${lvl.valueTitle}`, 26, 270);
-
-      const url = c.toDataURL("image/png");
-      ART_THUMB_CACHE[lvl.id] = url;
+    const ART_URL_CACHE = {};
+    function makeLevelArtUrl(lvl) {
+      if (ART_URL_CACHE[lvl.id]) return ART_URL_CACHE[lvl.id];
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
+          <defs>
+            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#1a0d36"/>
+              <stop offset="55%" stop-color="${lvl.color}"/>
+              <stop offset="100%" stop-color="#0b0718"/>
+            </linearGradient>
+          </defs>
+          <rect width="480" height="300" rx="20" fill="url(#bg)"/>
+          <circle cx="385" cy="92" r="78" fill="rgba(255,255,255,0.12)"/>
+          <circle cx="385" cy="92" r="54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-dasharray="28 14"/>
+          <path d="M385 52 L416 105 L354 105 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
+          <rect x="24" y="24" width="112" height="32" rx="16" fill="rgba(7,5,15,0.55)"/>
+          <text x="80" y="45" fill="#f5f2ff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">BÖLÜM #${lvl.id}</text>
+          <text x="26" y="228" fill="#ffffff" font-size="27" font-weight="700" font-family="Space Grotesk, sans-serif">${lvl.title}</text>
+          <text x="26" y="258" fill="rgba(245,242,255,0.86)" font-size="15" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${lvl.category} · ${lvl.valueTitle}</text>
+        </svg>
+      `.trim();
+      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      ART_URL_CACHE[lvl.id] = url;
       return url;
     }
 
@@ -628,7 +621,7 @@
       CAP_LEVELS.slice(0, 3).forEach(lvl => {
         const div = document.createElement("div");
         div.className = "preview-item";
-        div.innerHTML = `<img class="preview-thumb" src="${makeLevelArtDataUrl(lvl)}" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
+        div.innerHTML = `<img class="preview-thumb" src="${makeLevelArtUrl(lvl)}" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
         wrap.appendChild(div);
       });
     }
@@ -642,7 +635,7 @@
         const card = document.createElement("div");
         card.className = "level-card" + (locked ? " locked" : "");
         card.innerHTML = `
-          <img class="level-thumb" src="${makeLevelArtDataUrl(lvl)}" alt="${lvl.title}" />
+          <img class="level-thumb" src="${makeLevelArtUrl(lvl)}" alt="${lvl.title}" />
           <div>
             <strong>${lvl.id}. ${lvl.title}</strong>
             <div class="level-meta">${lvl.category}</div>
@@ -712,8 +705,8 @@
       }
 
       document.getElementById("hudNick").textContent = `👤 ${state.nick}`;
-      document.getElementById("hudScore").textContent = `⭐ ${state.score}`;
-      document.getElementById("hudTokens").textContent = `🪙 ${state.tokens}`;
+      document.getElementById("hudScore").textContent = `🏆 Puan: ${state.score}`;
+      document.getElementById("hudTokens").textContent = `🪙 Jeton: ${state.tokens}`;
 
       document.getElementById("startScreen").classList.toggle("hidden", state.screen !== "start");
       document.getElementById("selectScreen").classList.toggle("hidden", state.screen !== "select");
@@ -724,8 +717,8 @@
       if (state.screen === "game") {
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
-        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} ⭐`;
-        document.getElementById("boardUnderlay").src = makeLevelArtDataUrl(lvl);
+        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
+        document.getElementById("boardUnderlay").src = makeLevelArtUrl(lvl);
         document.getElementById("valueTitle").textContent = `🌱 ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
@@ -736,7 +729,7 @@
       }
 
       document.getElementById("playerSummaryBox").textContent =
-        `${state.nick} — ⭐ ${state.score}, 🪙 ${state.tokens}, Açık Bölüm: ${state.unlockedLevel}/16, Admin: ${isAdminAuthenticated() ? ADMIN_HANDLE : "Kapalı"}`;
+        `${state.nick} — Puan: ${state.score}, Jeton: ${state.tokens}, Açık Bölüm: ${state.unlockedLevel}/16, Admin: ${isAdminAuthenticated() ? ADMIN_HANDLE : "Kapalı"}`;
       document.getElementById("adminLogsBox").innerHTML = state.logs.length
         ? state.logs.map(l => `<div class="log-row">${l}</div>`).join("")
         : `<div class="log-row">Henüz kayıt yok.</div>`;
