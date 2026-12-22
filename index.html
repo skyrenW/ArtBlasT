@@ -3,1237 +3,423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArtBlasT v66 — Geri Dönüşüm Bulmacası</title>
+  <title>ArtBlasT</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#9333ea" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #07050f;
-      --panel: #120d24;
-      --panel-2: #1c1438;
-      --text: #f5f2ff;
-      --muted: #b6a8dc;
-      --line: rgba(168, 85, 247, 0.28);
+      --bg: #0b0d12;
+      --panel: #141822;
+      --panel-2: #1c2230;
+      --text: #f3f5fa;
+      --muted: #a4aec2;
       --accent: #a855f7;
-      --accent-2: #c084fc;
-      --gold: #facc15;
+      --accent-2: #7c3aed;
+      --border: rgba(255, 255, 255, 0.12);
     }
-
     * { box-sizing: border-box; }
     html, body {
-      margin: 0; padding: 0; min-height: 100%;
-      background: radial-gradient(circle at 20% 0%, #26104a 0%, var(--bg) 60%);
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: radial-gradient(circle at top, #1a1528 0%, var(--bg) 60%);
       color: var(--text);
-      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+      font-family: "Inter", system-ui, -apple-system, sans-serif;
     }
-    h1, h2, h3, h4, .brand { font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif; }
-    button, input, select, textarea { font: inherit; color: inherit; }
     .hidden { display: none !important; }
 
-    .ico-svg { width: 15px; height: 15px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
-    .ico-coin { color: #fbbf24; }
-    .ico-star { color: #facc15; }
-    .ico-shield { color: #e9d5ff; }
-
-    .topbar {
-      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; background: rgba(18, 13, 36, 0.92); border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
-    }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.3px; }
-    .brand-badge {
-      padding: 4px 10px; border-radius: 999px;
-      background: rgba(168, 85, 247, 0.22); color: #e9d5ff; font-size: 12px;
-      border: 1px solid rgba(192, 132, 252, 0.38);
-    }
-    .stats { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
-    .pill {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 7px 13px; border-radius: 999px;
-      background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; font-weight: 600;
-      white-space: nowrap;
-    }
+    /* Genel butonlar */
     .btn {
-      display: inline-flex; align-items: center; gap: 6px;
-      padding: 8px 14px; border-radius: 11px; border: 1px solid var(--line);
-      background: var(--panel-2); cursor: pointer; transition: 0.15s ease; font-weight: 600;
-      white-space: nowrap;
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--panel-2);
+      color: var(--text);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.15s ease, background 0.15s ease, opacity 0.15s ease;
     }
-    .btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
+    .btn:hover:not(:disabled) { transform: translateY(-1px); background: #262e40; }
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
     .btn.primary {
-      background: linear-gradient(135deg, #9333ea, #c084fc);
-      color: #fff; border-color: transparent; font-weight: 700;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      border-color: transparent;
+      color: #fff;
     }
     .btn.warn {
-      background: rgba(168, 85, 247, 0.18);
-      border-color: rgba(192, 132, 252, 0.5); color: #f3e8ff;
+      background: rgba(245, 158, 11, 0.14);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fde68a;
     }
+    .ico-svg { width: 16px; height: 16px; fill: currentColor; }
 
-    .bb-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .bb-btn {
-      position: relative;
-      width: 58px; height: 48px;
-      border-radius: 14px;
-      border: 1.5px solid rgba(192, 132, 252, 0.32);
-      background: #141225;
-      display: grid; place-items: center;
-      cursor: pointer;
-      transition: transform 0.14s ease, border-color 0.14s ease;
-    }
-    .bb-btn:hover { transform: translateY(-1px); border-color: rgba(245, 242, 255, 0.65); }
-    .bb-btn svg { width: 22px; height: 22px; }
-    .bb-btn.undo { color: #e2e8f0; border-color: rgba(148, 163, 184, 0.35); background: #161829; }
-    .bb-btn.refill { color: #fb7185; border-color: rgba(251, 113, 133, 0.45); background: #26121c; }
-    .bb-btn.hint { color: #facc15; border-color: rgba(250, 204, 21, 0.48); background: #261e0c; }
-    .bb-btn.clear { color: #c084fc; border-color: rgba(192, 132, 252, 0.48); background: #1c1333; }
-    .bb-badge {
-      position: absolute; top: -8px; right: -6px;
-      min-width: 22px; height: 22px; padding: 0 5px;
-      border-radius: 999px;
-      background: #0b0814;
-      border: 1.5px solid rgba(250, 204, 21, 0.65);
-      color: #fde047;
-      font-size: 11px; font-weight: 800;
-      display: grid; place-items: center;
-      line-height: 1;
-    }
-
-    .announcement {
-      margin: 14px 20px 0; padding: 10px 14px; border-radius: 12px;
-      background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(192, 132, 252, 0.45); font-size: 14px;
-    }
-
-    .container { max-width: 1240px; margin: 0 auto; padding: 20px; }
-    .start-card {
-      max-width: 960px; margin: 28px auto; padding: 28px; border-radius: 22px;
-      background: var(--panel); border: 1px solid var(--line); text-align: center;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
-    }
-    .start-card h1 { margin: 0 0 8px; font-size: 32px; }
-    .start-card p { margin: 0 0 20px; color: var(--muted); }
-    .preview-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; align-items: end; }
-    @media (max-width: 720px) { .preview-3 { grid-template-columns: 1fr; } }
-    .preview-item {
-      padding: 12px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line);
-      display: flex; flex-direction: column; align-items: center; gap: 8px;
-    }
-    .preview-thumb {
-      width: 100%; height: auto; max-height: 240px; object-fit: contain; border-radius: 12px;
-      border: 1px solid rgba(216, 180, 254, 0.28); display: block; background: #0b0718;
-    }
-    .nick-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
-    .nick-row input {
-      padding: 10px 14px; border-radius: 11px; border: 1px solid var(--line);
-      background: var(--bg); min-width: 240px;
-    }
-
-    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(235px, 1fr)); gap: 14px; align-items: start; }
-    .level-card {
-      padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
-      display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: 0.15s ease;
-    }
-    .level-card:hover:not(.locked) { border-color: var(--accent-2); transform: translateY(-2px); }
-    .level-card.locked { opacity: 0.55; cursor: not-allowed; }
-    .level-thumb { width: 100%; height: auto; max-height: 210px; object-fit: contain; border-radius: 12px; display: block; background: #0b0718; }
-    .level-meta { font-size: 12px; color: var(--muted); }
-    .tag {
-      font-size: 11px; padding: 3px 8px; border-radius: 999px; width: fit-content;
-      background: rgba(168, 85, 247, 0.18); color: #e9d5ff;
-    }
-    .tag.done { background: rgba(192, 132, 252, 0.32); color: #fff; }
-
-    .game-layout { display: grid; grid-template-columns: minmax(340px, 1fr) 330px; gap: 20px; align-items: start; }
-    @media (max-width: 920px) { .game-layout { grid-template-columns: 1fr; } }
-
-    .board-card, .side-card {
-      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px;
-    }
-    .board-wrap {
-      position: relative; width: 100%; max-width: 640px; margin: 0 auto;
-      background: #0d081d; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
-    }
-    .board-underlay {
-      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: fill;
-      opacity: 0.28; pointer-events: none;
-    }
-    .board-grid {
-      position: relative; z-index: 2; width: 100%; height: 100%;
-      display: grid;
-    }
-    .cell {
-      border: 1px solid rgba(216, 180, 254, 0.15); display: grid; place-items: center; padding: 1.5px;
-      position: relative; background: rgba(7, 5, 15, 0.36); transition: box-shadow 0.14s ease, background 0.14s ease;
-    }
-    .cell.home-hint {
-      background: rgba(250, 204, 21, 0.28);
-      box-shadow: inset 0 0 0 2px var(--gold), 0 0 18px rgba(250, 204, 21, 0.95);
-      z-index: 3;
-    }
-
-    .cap-piece {
-      position: relative;
-      width: 94%; height: 94%;
-      border-radius: 50%;
-      overflow: hidden;
-      background-repeat: no-repeat;
-      border: 2px solid rgba(226, 232, 240, 0.72);
-      box-shadow:
-        0 3px 8px rgba(0, 0, 0, 0.55),
-        inset 0 0 0 2.5px rgba(255, 255, 255, 0.25),
-        inset 0 3px 6px rgba(255, 255, 255, 0.38),
-        inset 0 -4px 7px rgba(0, 0, 0, 0.55);
-    }
-    .cap-piece::before {
-      content: "";
-      position: absolute;
-      inset: 19%;
-      border-radius: 50%;
-      border: 1.5px dashed rgba(255, 255, 255, 0.42);
-      pointer-events: none;
-    }
-    .cap-piece::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      border-radius: 50%;
-      background: radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.38), transparent 58%);
-      pointer-events: none;
-    }
-    .cap-piece.placed-ok {
-      border-color: var(--gold);
-      box-shadow:
-        0 0 14px rgba(250, 204, 21, 0.92),
-        inset 0 0 0 2.5px rgba(254, 240, 138, 0.65),
-        inset 0 -4px 7px rgba(0, 0, 0, 0.5);
-    }
-
-    .status-banner {
-      margin-top: 10px; padding: 9px 12px; border-radius: 10px; font-size: 13px;
-      background: rgba(168, 85, 247, 0.18); border: 1px solid rgba(192, 132, 252, 0.45);
-      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-    }
-
-    .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
-    .tray-slot {
-      min-height: 120px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
-      display: flex; align-items: center; justify-content: center;
-      padding: 12px; touch-action: none; user-select: none; cursor: grab;
-    }
-    .tray-slot.selected { border-color: var(--gold); box-shadow: 0 0 0 2px rgba(250, 204, 21, 0.45); }
-    .shape-grid { display: grid; gap: 3px; }
-    .shape-cell { width: 24px; height: 24px; }
-
-    #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
-    .drag-preview { position: fixed; transform: translate(-50%, -50%); pointer-events: none; filter: drop-shadow(0 0 12px rgba(0, 0, 0, 0.65)); }
-    .drag-preview .shape-cell { width: 40px; height: 40px; }
-
-    .value-box {
-      margin-top: 14px; padding: 12px; border-radius: 12px;
-      background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(192, 132, 252, 0.36);
-    }
-    .value-box h4 { margin: 0 0 4px; color: #e9d5ff; font-size: 14px; }
-    .value-box p { margin: 0; font-size: 13px; color: var(--text); }
-
-    .lb-box { margin-top: 14px; display: flex; flex-direction: column; gap: 6px; }
-    .lb-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px;
-      padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line);
-      font-size: 12px;
-    }
-    .lb-section { margin-top: 24px; background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
-
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(7, 5, 15, 0.78);
-      display: grid; place-items: center; z-index: 260; padding: 16px;
-    }
-    .modal {
-      width: 100%; max-width: 680px; max-height: 86vh; overflow: auto;
-      background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
-    }
-    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn.active { background: linear-gradient(135deg, #9333ea, #c084fc); color: #fff; font-weight: 700; border-color: transparent; }
-    .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
-    .field input, .field textarea {
-      padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
-    }
-    .log-list { display: flex; flex-direction: column; gap: 8px; font-size: 13px; }
-    .log-row { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
-
+    /* Bakım ekranı */
     #maintenanceScreen {
-      position: fixed; inset: 0; z-index: 200; background: #07050f;
-      display: grid; place-items: center; padding: 20px; text-align: center;
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: radial-gradient(circle at 50% 20%, rgba(168, 85, 247, 0.16), rgba(9, 11, 16, 0.96) 65%);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
     }
     .maint-card {
-      max-width: 460px; padding: 28px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
+      width: 100%;
+      max-width: 500px;
+      background: rgba(20, 24, 34, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 36px 28px;
+      text-align: center;
+      box-shadow: 0 28px 80px rgba(0, 0, 0, 0.65);
+    }
+    .maint-kicker {
+      font-size: 12px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #c4b5fd;
+      margin-bottom: 10px;
+    }
+    .maint-title {
+      margin: 0;
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: clamp(32px, 5vw, 44px);
+      line-height: 1.08;
+      font-weight: 700;
+      color: #fff;
+    }
+    .maint-divider {
+      width: 64px;
+      height: 1px;
+      margin: 18px auto;
+      background: linear-gradient(90deg, transparent, rgba(196, 181, 253, 0.8), transparent);
+    }
+    .maint-sub {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.6;
+    }
+    .maint-announcement {
+      margin: 0 0 22px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(168, 85, 247, 0.12);
+      border: 1px solid rgba(168, 85, 247, 0.35);
+      color: #ede9fe;
+      font-size: 14px;
+    }
+    .maint-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    /* Admin modal */
+    #adminModalBackdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 260;
+      background: rgba(0, 0, 0, 0.72);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-card {
+      width: 100%;
+      max-width: 380px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+    }
+    .modal-card h3 { margin: 0 0 12px; font-size: 18px; }
+    .modal-card input {
+      width: 100%;
+      padding: 11px 13px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--text);
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+
+    /* Ana uygulama kabuğu */
+    #appShell {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+    .brand {
+      font-family: "Cormorant Garamond", Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      margin: 0;
+    }
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
     }
   </style>
 </head>
 <body>
   <svg class="hidden" aria-hidden="true">
-    <symbol id="icon-coin" viewBox="0 0 24 24">
-      <circle cx="12" cy="12" r="9.5" fill="currentColor" opacity="0.22" stroke="currentColor" stroke-width="2"/>
-      <circle cx="12" cy="12" r="5.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
-    </symbol>
-    <symbol id="icon-star" viewBox="0 0 24 24">
-      <path fill="currentColor" d="M12 2.8l2.85 5.77 6.37.93-4.61 4.49 1.09 6.35L12 17.2l-5.7 3 1.09-6.35L2.78 9.5l6.37-.93L12 2.8z"/>
-    </symbol>
     <symbol id="icon-shield" viewBox="0 0 24 24">
-      <path fill="currentColor" opacity="0.25" stroke="currentColor" stroke-width="2" d="M12 3l8 3.5v5.5c0 5.2-3.4 9.1-8 10.8-4.6-1.7-8-5.6-8-10.8V6.5L12 3z"/>
+      <path d="M12 2l7 3v6c0 5.25-3.4 9.74-7 11-3.6-1.26-7-5.75-7-11V5l7-3z" />
     </symbol>
   </svg>
 
-  <header class="topbar">
-    <div class="brand">
-      <span>♻</span>
-      <span>ArtBlasT</span>
-      <span class="brand-badge">✦ v66 · Kapak Modu</span>
-    </div>
-    <div class="stats">
-      <span class="pill" id="hudNick">◈ Oyuncu</span>
-      <span class="pill" id="hudScore"><svg class="ico-svg ico-star"><use href="#icon-star"/></svg> Puan: 0</span>
-      <span class="pill" id="hudTokens"><svg class="ico-svg ico-coin"><use href="#icon-coin"/></svg> Jeton: 100</span>
-      <button class="btn" id="btnToSelect">▤ Bölümler</button>
-      <button class="btn warn" id="btnOpenAdmin"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin</button>
-    </div>
-  </header>
-
-  <div class="announcement hidden" id="announcementBar"></div>
-
-  <main class="container">
-    <section class="start-card" id="startScreen">
-      <h1>✦ Geri Dönüşüm Bulmacası</h1>
-      <p>Kapakları doğru yerine oturtarak tablonun tamamını doldur; yanlış yerde ışık yanmaz ve oturmaz.</p>
-      <div class="preview-3" id="startPreview3"></div>
-      <div class="nick-row">
-        <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
-        <button class="btn primary" id="btnStartGame">▶ Oyuna Başla</button>
-      </div>
-    </section>
-
-    <section class="hidden" id="selectScreen">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;">▤ 16 Bölüm (Tabloyu Tamamla)</h2>
-        <span class="pill" id="progressSummary"><svg class="ico-svg ico-star"><use href="#icon-star"/></svg> 0 / 16 Tamamlandı</span>
-      </div>
-      <div class="levels-grid" id="levelsGrid"></div>
-
-      <div class="lb-section">
-        <h3 style="margin:0 0 10px;">🏆 Sıralama (Leaderboard)</h3>
-        <div class="lb-box" id="selectLeaderboard"></div>
-      </div>
-    </section>
-
-    <section class="hidden" id="gameScreen">
-      <div class="game-layout">
-        <div class="board-card">
-          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:8px; flex-wrap:wrap;">
-            <div>
-              <strong id="activeLevelTitle">Yıldızlı Gece</strong>
-              <div class="level-meta" id="activeLevelMeta">Vincent van Gogh · Doluluk: 0%</div>
-            </div>
-            <div class="bb-actions">
-              <button class="bb-btn undo" id="btnUndo" title="Geri Al">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 14L4 9l5-5"/><path d="M4 9h10.5a5.5 5.5 0 0 1 0 11H11"/>
-                </svg>
-              </button>
-              <button class="bb-btn refill" id="btnRefill" title="Yeni Kapak Seti (10 Jeton)">
-                <span class="bb-badge" id="refillBadge">10</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/><path d="M16 16h5v5"/>
-                </svg>
-              </button>
-              <button class="bb-btn hint" id="btnHint" title="Doğru Yeri Göster">
-                <span class="bb-badge" id="hintBadge">3</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M9 18h6"/><path d="M10 22h4"/><path d="M15.1 14.3A5 5 0 1 0 8.9 14.3c.7.7 1.1 1.7 1.1 2.7h4c0-1 .4-2 1.1-2.7z"/>
-                </svg>
-              </button>
-              <button class="bb-btn clear" id="btnClearBoard" title="Tahtayı Temizle">
-                <span class="bb-badge" id="clearBadge">0</span>
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M3 6h18"/><path d="M8 6V4h8v2"/><path d="M19 6l-1 14H6L5 6"/>
-                </svg>
-              </button>
-            </div>
-          </div>
-
-          <div class="board-wrap" id="boardWrap">
-            <img class="board-underlay" id="boardUnderlay" alt="" />
-            <div class="board-grid" id="boardGrid"></div>
-          </div>
-
-          <div class="status-banner hidden" id="gameStatusBanner">
-            <span id="gameStatusText"></span>
-            <button class="btn primary" id="btnNextOrRefill"></button>
-          </div>
-
-          <div class="tray" id="trayGrid"></div>
-        </div>
-
-        <aside class="side-card">
-          <h3 style="margin:0 0 8px;">✿ Değerler Eğitimi &amp; Ödül</h3>
-          <div class="value-box">
-            <h4 id="valueTitle">Sorumluluk</h4>
-            <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
-          </div>
-          <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Bölüm bitişi: <strong>tablonun tamamı dolunca</strong></div>
-            <div>✦ Kapak puanı: <strong>+5 puan</strong> · Bitiş: <strong>+15 puan</strong></div>
-            <div>✦ Doğru yere yaklaşınca: <strong>altın ışık yanar</strong></div>
-            <div>✦ Tablo bitince: <strong>+25 jeton</strong> ve sıralama güncellenir</div>
-          </div>
-          <div style="margin-top:16px;" id="badgesList"></div>
-
-          <h4 style="margin:18px 0 6px;">🏆 Sıralama</h4>
-          <div class="lb-box" id="sideLeaderboard"></div>
-        </aside>
-      </div>
-    </section>
-  </main>
-
-  <div id="dragLayer"></div>
-
-  <div class="modal-backdrop hidden" id="adminAuthModal">
-    <div class="modal" style="max-width:420px;">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Girişi</h3>
-        <button class="btn" id="btnCloseAdminAuth">✕</button>
-      </div>
-      <p class="level-meta" style="margin-top:0;">Sadece admin şifreni gir.</p>
-      <div class="field">
-        <label>Admin Şifresi</label>
-        <input type="password" id="authPassInput" placeholder="Şifren..." autocomplete="current-password" />
-      </div>
-      <button class="btn primary" id="btnVerifyAdmin">✓ Giriş Yap</button>
-    </div>
-  </div>
-
-  <div class="modal-backdrop hidden" id="adminModal">
-    <div class="modal">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Paneli (kaanorl_)</h3>
-        <div style="display:flex; gap:8px;">
-          <button class="btn" id="btnLogoutAdmin">⏏ Çıkış</button>
-          <button class="btn" id="btnCloseAdmin">✕</button>
-        </div>
-      </div>
-      <div class="tabs">
-        <button class="btn tab-btn active" data-tab="config">⚙ Genel &amp; Bakım</button>
-        <button class="btn tab-btn" data-tab="players">◈ Oyuncu</button>
-        <button class="btn tab-btn" data-tab="logs">≡ Loglar</button>
-      </div>
-
-      <div id="tabConfig">
-        <div class="field">
-          <label>Canlı Duyuru Metni</label>
-          <input type="text" id="announcementInput" placeholder="Örn. TÜBİTAK geri dönüşüm etkinliği başladı!" />
-        </div>
-        <label style="display:flex; align-items:center; gap:8px; margin-bottom:14px; cursor:pointer;">
-          <input type="checkbox" id="maintenanceToggle" />
-          <span>Bakım Modu Aktif (Aktif admin oturumu bypass eder)</span>
-        </label>
-        <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn primary" id="btnSaveConfig">✓ Kaydet</button>
-          <button class="btn" id="btnResetProgress">↻ İlerlemeyi Sıfırla</button>
-        </div>
-      </div>
-
-      <div class="hidden" id="tabPlayers">
-        <div class="log-row" id="playerSummaryBox"></div>
-      </div>
-
-      <div class="hidden" id="tabLogs">
-        <div class="log-list" id="adminLogsBox"></div>
-      </div>
-    </div>
-  </div>
-
-  <div class="hidden" id="maintenanceScreen">
+  <!-- Bakım Ekranı -->
+  <div class="hidden" id="maintenanceScreen" role="dialog" aria-modal="true" aria-labelledby="maintTitle">
     <div class="maint-card">
-      <h2>⚙ Bakım Modu Aktif</h2>
-      <p style="color:var(--muted);">Sistem şu an güncelleniyor. Admin şifresiyle giriş yapıp kapatabilirsin.</p>
-      <button class="btn warn" id="btnMaintAdminOpen"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Girişi</button>
+      <div class="maint-kicker">ArtBlasT · Bilgilendirme</div>
+      <h2 class="maint-title" id="maintTitle">Sistem şu anda bakımda</h2>
+      <div class="maint-divider"></div>
+      <p class="maint-sub">
+        Kısa bir güncelleme yapılıyor. Bakım bittiğinde oyun otomatik açılır;
+        ekran hâlâ aynıysa yenilemeyi deneyebilirsin.
+      </p>
+      <p class="maint-announcement hidden" id="maintAnnouncement"></p>
+      <div class="maint-actions">
+        <button class="btn primary" id="btnMaintReload" type="button">↻ Sayfayı Yenile</button>
+        <button class="btn warn" id="btnMaintAdminOpen" type="button">
+          <svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Girişi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin Giriş Modalı -->
+  <div class="hidden" id="adminModalBackdrop">
+    <div class="modal-card">
+      <h3>Admin Girişi</h3>
+      <input id="adminPassInput" type="password" placeholder="Şifre" autocomplete="current-password" />
+      <div class="maint-actions" style="justify-content:flex-end;">
+        <button class="btn" id="btnAdminCancel" type="button">İptal</button>
+        <button class="btn primary" id="btnAdminSubmit" type="button">Giriş</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ana Uygulama -->
+  <div id="appShell">
+    <div class="topbar">
+      <h1 class="brand">ArtBlasT</h1>
+      <button class="btn warn" id="btnOpenAdmin" type="button">
+        <svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin
+      </button>
+    </div>
+    <div class="card">
+      <p style="margin:0; color:var(--muted);">
+        Oyun arayüzü hazır. <code>config.json</code> içinde <code>"maintenance": true</code> yapıldığında tüm cihazlarda bakım ekranı açılır.
+      </p>
     </div>
   </div>
 
   <script>
-    const FALLBACK_ART = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#2e1065"/><stop offset="100%" stop-color="#090616"/></linearGradient></defs><rect width="640" height="400" fill="url(#g)"/></svg>`
-    );
-
-    const PAINTINGS = [
-      { id: 1, title: "Yıldızlı Gece", artist: "Vincent van Gogh", grid: 10 },
-      { id: 2, title: "İnci Küpeli Kız", artist: "Johannes Vermeer", grid: 10 },
-      { id: 3, title: "Mona Lisa", artist: "Leonardo da Vinci", grid: 10 },
-      { id: 4, title: "Çığlık", artist: "Edvard Munch", grid: 10 },
-      { id: 5, title: "Kaplumbağa Terbiyecisi", artist: "Osman Hamdi Bey", grid: 10 },
-      { id: 6, title: "Büyük Dalga", artist: "Katsushika Hokusai", grid: 10 },
-      { id: 7, title: "İnsanın Oğlu", artist: "René Magritte", grid: 10 },
-      { id: 8, title: "Belleğin Azmi", artist: "Salvador Dalí", grid: 10 },
-      { id: 9, title: "Frida Kahlo Portresi", artist: "Frida Kahlo", grid: 10 },
-      { id: 10, title: "Ayçiçekleri", artist: "Vincent van Gogh", grid: 10 },
-      { id: 11, title: "Güvercinli Çocuk", artist: "Pablo Picasso", grid: 10 },
-      { id: 12, title: "Kompozisyon II", artist: "Piet Mondrian", grid: 10 },
-      { id: 13, title: "Nilüferler", artist: "Claude Monet", grid: 10 },
-      { id: 14, title: "Öpücük", artist: "Gustav Klimt", grid: 10 },
-      { id: 15, title: "Salvador Dalí Portresi", artist: "Salvador Dalí", grid: 10 },
-      { id: 16, title: "Yatak Odası", artist: "Vincent van Gogh", grid: 10 }
-    ];
-
-    const VALUES_LIST = [
-      ["Sorumluluk", "Tek bir kapağı ayırmak bile deniz yaşamını korur."],
-      ["Doğa Sevgisi", "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma."],
-      ["Paylaşım", "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır."],
-      ["Tutumluluk", "Geri dönüşüm enerjiden tasarruf sağlar."],
-      ["Bilinç", "Ambalajı ezmeden ve temiz bırakarak sürece destek ol."],
-      ["Güvenlik", "Kimyasal kaplarını ağzı kapalı teslim et."],
-      ["Dayanışma", "Küçük adımlar büyük topluluk projelerine dönüşür."],
-      ["Özen", "Her malzemenin kendi kutusuna gitmesi kaliteyi korur."],
-      ["Sabır", "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır."],
-      ["Saygı", "Gelecek nesillere temiz su bırakmak ortak görevimiz."],
-      ["Dürüstlük", "Atık yağları lavaboya dökmemek en temel kuraldır."],
-      ["Emek", "Toplanan her kapak bir emeğin karşılığıdır."],
-      ["Sadelik", "Tek kullanımlık yerine tekrar kullanılabilir olanı seç."],
-      ["İş Birliği", "Birlikte üretmek bireysel çabadan daha güçlüdür."],
-      ["Düzen", "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır."],
-      ["Vatandaşlık", "Sürdürülebilir yaşam bir proje değil, kültürdür."]
-    ];
-
-    const CAP_LEVELS = PAINTINGS.map((p, idx) => {
-      const [valueTitle, valueText] = VALUES_LIST[idx] || VALUES_LIST[0];
-      return {
-        id: p.id,
-        title: p.title,
-        category: p.artist,
-        grid: p.grid,
-        valueTitle,
-        valueText,
-        sources: [`./${p.id}.jpeg`, `./${p.id}.jpg`, FALLBACK_ART]
-      };
-    });
-
-    function computeGridDims(ratio) {
-      const clamped = Math.max(0.65, Math.min(1.65, ratio || 1));
-      if (clamped >= 1.15) {
-        const cols = 14;
-        const rows = Math.max(9, Math.min(14, Math.round(cols / clamped)));
-        return { cols, rows };
-      }
-      if (clamped <= 0.85) {
-        const rows = 14;
-        const cols = Math.max(9, Math.min(14, Math.round(rows * clamped)));
-        return { cols, rows };
-      }
-      return { cols: 12, rows: 12 };
-    }
-
-    const RESOLVED_ART = {};
-    function bindArtFallback(imgEl, levelId, onReady) {
-      const lvl = CAP_LEVELS.find(x => x.id === levelId) || CAP_LEVELS[0];
-      const list = lvl.sources;
-      let idx = 0;
-      imgEl.src = list[0];
-      imgEl.onload = () => {
-        const w = imgEl.naturalWidth || 4;
-        const h = imgEl.naturalHeight || 3;
-        const ratio = w / h;
-        const dims = computeGridDims(ratio);
-        RESOLVED_ART[levelId] = { src: imgEl.currentSrc || imgEl.src, ratio, w, h, ...dims };
-        if (onReady) onReady(RESOLVED_ART[levelId]);
-      };
-      imgEl.onerror = () => {
-        idx += 1;
-        if (idx < list.length) {
-          imgEl.src = list[idx];
-        } else {
-          imgEl.onerror = null;
-          imgEl.src = FALLBACK_ART;
-          RESOLVED_ART[levelId] = { src: FALLBACK_ART, ratio: 1.6, w: 640, h: 400, cols: 14, rows: 9 };
-          if (onReady) onReady(RESOLVED_ART[levelId]);
-        }
-      };
-    }
-
-    function getArtMeta(levelId) {
-      return RESOLVED_ART[levelId] || { src: `./${levelId}.jpeg`, ratio: 1.2, cols: 12, rows: 12 };
-    }
-
-    const BLOCK_SHAPES = [
-      [[0, 0]],
-      [[0, 0], [0, 1]],
-      [[0, 0], [1, 0]],
-      [[0, 0], [0, 1], [0, 2]],
-      [[0, 0], [1, 0], [1, 1]],
-      [[0, 0], [0, 1], [0, 2], [1, 1]],
-      [[0, 0], [0, 1], [1, 0], [1, 1]],
-      [[0, 0], [1, 0], [2, 0]]
-    ];
-
-    const STORAGE_KEY = "artblast_v66_caps_state";
-    const ADMIN_HANDLE = "kaanorl_";
+    const STORAGE_KEY = "artblast_v66_state";
     const ADMIN_PASS = "kaanorl_2026";
+    const POLL_INTERVAL_MS = 30000;
 
-    const state = {
-      screen: "start",
-      nick: "Oyuncu",
-      score: 0,
-      tokens: 100,
-      hintsLeft: 3,
-      unlockedLevel: 1,
-      completed: [],
-      activeLevelId: 1,
-      gridCols: 12,
-      gridRows: 12,
-      board: Array(144).fill(null),
-      tray: [],
-      selectedTrayIdx: null,
-      statusMode: null,
-      undoStack: [],
-      leaderboard: [
-        { nick: "Kaan", completed: 4, score: 120 },
-        { nick: "Elis", completed: 2, score: 65 }
-      ],
-      config: { announcement: "", maintenance: false },
-      adminSession: { authenticated: false },
-      logs: []
-    };
-
-    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+    const state = loadState();
+    let maintPollTimer = null;
 
     function loadState() {
       try {
-        const raw = JSON.parse(localStorage.getItem(STORAGE_KEY));
-        if (!raw) return;
-        const cols = Number.isInteger(raw.gridCols) ? raw.gridCols : 12;
-        const rows = Number.isInteger(raw.gridRows) ? raw.gridRows : 12;
-        const expectedLen = cols * rows;
-        Object.assign(state, raw, {
-          gridCols: cols,
-          gridRows: rows,
-          hintsLeft: Number.isInteger(raw.hintsLeft) ? raw.hintsLeft : 3,
-          config: Object.assign({}, state.config, raw.config || {}),
-          adminSession: Object.assign({}, state.adminSession, raw.adminSession || {}),
-          board: Array.isArray(raw.board) && raw.board.length === expectedLen ? raw.board : Array(expectedLen).fill(null),
-          tray: Array.isArray(raw.tray) ? raw.tray : [],
-          undoStack: Array.isArray(raw.undoStack) ? raw.undoStack : [],
-          leaderboard: Array.isArray(raw.leaderboard) ? raw.leaderboard : state.leaderboard,
-          logs: Array.isArray(raw.logs) ? raw.logs : []
-        });
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return {
+          adminAuth: Boolean(parsed.adminAuth),
+          config: {
+            maintenance: Boolean(parsed.config?.maintenance),
+            announcement: typeof parsed.config?.announcement === "string" ? parsed.config.announcement : ""
+          }
+        };
+      } catch (_) {
+        return { adminAuth: false, config: { maintenance: false, announcement: "" } };
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       } catch (_) {}
     }
 
-    function syncLeaderboard() {
-      const existing = state.leaderboard.find(x => x.nick.toLowerCase() === state.nick.toLowerCase());
-      if (existing) {
-        existing.completed = Math.max(existing.completed, state.completed.length);
-        existing.score = Math.max(existing.score, state.score);
-      } else {
-        state.leaderboard.push({ nick: state.nick, completed: state.completed.length, score: state.score });
-      }
-      state.leaderboard.sort((a, b) => (b.completed - a.completed) || (b.score - a.score));
-      state.leaderboard = state.leaderboard.slice(0, 10);
-    }
-
-    function renderLeaderboard(containerId) {
-      const el = document.getElementById(containerId);
-      if (!el) return;
-      el.innerHTML = state.leaderboard.map((row, i) =>
-        `<div class="lb-row"><span><strong>#${i + 1}</strong> ${row.nick}</span><span>${row.completed} tablo · ${row.score} puan</span></div>`
-      ).join("");
-    }
-
-    function addLog(text) {
-      state.logs.unshift(`${new Date().toLocaleTimeString("tr-TR")} — ${text}`);
-      state.logs = state.logs.slice(0, 30);
-    }
-
     function isAdminAuthenticated() {
-      return Boolean(state.adminSession?.authenticated);
+      return Boolean(state.adminAuth);
     }
 
-    function applyMaintenanceGuard() {
-      const maintEl = document.getElementById("maintenanceScreen");
-      const isMaint = Boolean(state.config.maintenance);
-      const bypass = isAdminAuthenticated();
-      maintEl.classList.toggle("hidden", !(isMaint && !bypass));
-    }
-
-    function applyBoardDims(cols, rows, ratio) {
-      const wrap = document.getElementById("boardWrap");
-      const grid = document.getElementById("boardGrid");
-      const clamped = Math.max(0.65, Math.min(1.65, ratio || (cols / rows)));
-      wrap.style.aspectRatio = String(clamped);
-      grid.style.gridTemplateColumns = `repeat(${cols}, 1fr)`;
-      grid.style.gridTemplateRows = `repeat(${rows}, 1fr)`;
-      if (state.gridCols !== cols || state.gridRows !== rows) {
-        state.gridCols = cols;
-        state.gridRows = rows;
-        state.board = Array(cols * rows).fill(null);
+    function stopMaintPolling() {
+      if (maintPollTimer) {
+        clearInterval(maintPollTimer);
+        maintPollTimer = null;
       }
-    }
-
-    function getOpenHomeSlot(shape, cols, rows) {
-      const maxR = Math.max(...shape.map(x => x[0]));
-      const maxC = Math.max(...shape.map(x => x[1]));
-      const candidates = [];
-      for (let r = 0; r <= rows - 1 - maxR; r++) {
-        for (let c = 0; c <= cols - 1 - maxC; c++) {
-          const ok = shape.every(([dr, dc]) => state.board[(r + dr) * cols + (c + dc)] === null);
-          if (ok) candidates.push({ r, c });
-        }
-      }
-      if (!candidates.length) return null;
-      return candidates[Math.floor(Math.random() * candidates.length)];
-    }
-
-    function createPuzzlePiece() {
-      const cols = state.gridCols;
-      const rows = state.gridRows;
-      const artLevelId = state.activeLevelId;
-      for (let attempt = 0; attempt < 8; attempt++) {
-        const shape = BLOCK_SHAPES[Math.floor(Math.random() * BLOCK_SHAPES.length)];
-        const slot = getOpenHomeSlot(shape, cols, rows);
-        if (slot) {
-          return {
-            levelId: artLevelId,
-            homeR: slot.r,
-            homeC: slot.c,
-            cells: shape.map(([dr, dc]) => ({ dr, dc, r: slot.r + dr, c: slot.c + dc }))
-          };
-        }
-      }
-      const fallbackSlot = getOpenHomeSlot([[0, 0]], cols, rows) || { r: 0, c: 0 };
-      return {
-        levelId: artLevelId,
-        homeR: fallbackSlot.r,
-        homeC: fallbackSlot.c,
-        cells: [{ dr: 0, dc: 0, r: fallbackSlot.r, c: fallbackSlot.c }]
-      };
-    }
-
-    function refillTray() {
-      state.tray = Array.from({ length: 3 }, () => createPuzzlePiece());
-      state.selectedTrayIdx = null;
-      state.statusMode = null;
-    }
-
-    function startGame() {
-      const val = document.getElementById("nickInput").value.trim();
-      state.nick = val || "Oyuncu";
-      state.score = 0;
-      state.screen = "select";
-      if (!state.tray.length) refillTray();
-      syncLeaderboard();
-      addLog(`${state.nick} oyuna başladı.`);
-      saveState();
-      renderAll();
-    }
-
-    function openLevel(id) {
-      if (id > state.unlockedLevel) return;
-      state.activeLevelId = id;
-      const meta = RESOLVED_ART[id];
-      const cols = meta?.cols || 12;
-      const rows = meta?.rows || 12;
-      state.gridCols = cols;
-      state.gridRows = rows;
-      state.board = Array(cols * rows).fill(null);
-      state.undoStack = [];
-      refillTray();
-      state.screen = "game";
-      saveState();
-      renderAll();
-    }
-
-    function canPlaceAt(block, r0, c0) {
-      if (!block) return false;
-      const cols = state.gridCols, rows = state.gridRows;
-      return block.cells.every(({ dr, dc }) => {
-        const r = r0 + dr, c = c0 + dc;
-        return r >= 0 && c >= 0 && r < rows && c < cols && state.board[r * cols + c] === null;
-      });
-    }
-
-    function resolveSnapTarget(block, r0, c0) {
-      if (!block || r0 === null || c0 === null) return null;
-      const dist = Math.max(Math.abs(block.homeR - r0), Math.abs(block.homeC - c0));
-      if (dist <= 1 && canPlaceAt(block, block.homeR, block.homeC)) {
-        return { r: block.homeR, c: block.homeC };
-      }
-      return null;
-    }
-
-    function clearGhost() {
-      document.querySelectorAll(".cell.home-hint").forEach(el => el.classList.remove("home-hint"));
-    }
-
-    function showGhostForBlock(block, target) {
-      clearGhost();
-      if (!block || !target) return;
-      const cols = state.gridCols, rows = state.gridRows;
-      block.cells.forEach(({ dr, dc }) => {
-        const r = target.r + dr, c = target.c + dc;
-        if (r >= 0 && c >= 0 && r < rows && c < cols) {
-          const el = document.querySelector(`.cell[data-idx="${r * cols + c}"]`);
-          if (el) el.classList.add("home-hint");
-        }
-      });
-    }
-
-    function pushUndoSnapshot() {
-      state.undoStack.push({
-        board: state.board.slice(),
-        tray: JSON.parse(JSON.stringify(state.tray)),
-        score: state.score,
-        tokens: state.tokens,
-        statusMode: state.statusMode
-      });
-      state.undoStack = state.undoStack.slice(-15);
-    }
-
-    function isBoardComplete() {
-      return state.board.length > 0 && state.board.every(cell => cell !== null);
-    }
-
-    function placeBlockAtHome(trayIdx, r0, c0) {
-      const block = state.tray[trayIdx];
-      if (!block) return false;
-      const snap = resolveSnapTarget(block, r0, c0);
-      if (!snap) return false;
-
-      pushUndoSnapshot();
-      const cols = state.gridCols, rows = state.gridRows;
-      block.cells.forEach(({ dr, dc, r, c }) => {
-        state.board[(snap.r + dr) * cols + (snap.c + dc)] = {
-          levelId: state.activeLevelId,
-          r,
-          c,
-          cols,
-          rows,
-          matched: true
-        };
-      });
-
-      state.tray[trayIdx] = null;
-      state.selectedTrayIdx = null;
-      state.score += 5;
-
-      const remaining = state.board.filter(x => x === null).length;
-      if (remaining === 0) {
-        if (!state.completed.includes(state.activeLevelId)) {
-          state.completed.push(state.activeLevelId);
-          state.tokens += 25;
-          state.score += 15;
-          addLog(`${state.nick}, Bölüm ${state.activeLevelId} tablosunu tamamladı (+25 jeton).`);
-        }
-        if (state.unlockedLevel < CAP_LEVELS.length && state.activeLevelId === state.unlockedLevel) {
-          state.unlockedLevel += 1;
-        }
-        state.statusMode = "cleared";
-      } else {
-        const hasAny = state.tray.some(b => b && canPlaceAt(b, b.homeR, b.homeC));
-        if (!hasAny) {
-          state.tray = state.tray.map(b => b ? createPuzzlePiece() : null);
-        }
-        if (state.tray.every(x => x === null)) refillTray();
-        state.statusMode = null;
-      }
-
-      syncLeaderboard();
-      saveState();
-      renderAll();
-      return true;
-    }
-
-    let dragState = null;
-
-    function hitTestBoardCell(clientX, clientY) {
-      const boardEl = document.getElementById("boardGrid");
-      if (!boardEl) return null;
-      const rect = boardEl.getBoundingClientRect();
-      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) return null;
-      const c = Math.floor(((clientX - rect.left) / rect.width) * state.gridCols);
-      const r = Math.floor(((clientY - rect.top) / rect.height) * state.gridRows);
-      return { r, c };
-    }
-
-    function beginDrag(trayIdx, e) {
-      const block = state.tray[trayIdx];
-      if (!block) return;
-      e.preventDefault();
-      state.selectedTrayIdx = trayIdx;
-
-      const dragLayer = document.getElementById("dragLayer");
-      dragLayer.innerHTML = "";
-      const preview = document.createElement("div");
-      preview.className = "drag-preview";
-      preview.appendChild(buildPieceGrid(block, 40));
-      preview.style.left = `${e.clientX}px`;
-      preview.style.top = `${e.clientY}px`;
-      dragLayer.appendChild(preview);
-
-      dragState = { trayIdx, block, preview };
-      renderTrayOnly();
-    }
-
-    document.addEventListener("pointermove", (e) => {
-      if (!dragState) return;
-      dragState.preview.style.left = `${e.clientX}px`;
-      dragState.preview.style.top = `${e.clientY}px`;
-      const hit = hitTestBoardCell(e.clientX, e.clientY);
-      const snap = hit ? resolveSnapTarget(dragState.block, hit.r, hit.c) : null;
-      showGhostForBlock(dragState.block, snap);
-    });
-
-    function endDrag(e) {
-      if (!dragState) return;
-      const hit = hitTestBoardCell(e.clientX, e.clientY);
-      if (hit) {
-        const snap = resolveSnapTarget(dragState.block, hit.r, hit.c);
-        if (snap) placeBlockAtHome(dragState.trayIdx, snap.r, snap.c);
-      }
-      clearGhost();
-      document.getElementById("dragLayer").innerHTML = "";
-      dragState = null;
-    }
-
-    document.addEventListener("pointerup", endDrag);
-    document.addEventListener("pointercancel", endDrag);
-
-    function applyCapStyle(el, levelId, r, c, cols = state.gridCols, rows = state.gridRows) {
-      const meta = getArtMeta(levelId);
-      const xPct = cols > 1 ? (c / (cols - 1)) * 100 : 0;
-      const yPct = rows > 1 ? (r / (rows - 1)) * 100 : 0;
-      el.style.backgroundImage = `url("${meta.src}")`;
-      el.style.backgroundSize = `${cols * 100}% ${rows * 100}%`;
-      el.style.backgroundPosition = `${xPct}% ${yPct}%`;
-    }
-
-    function buildPieceGrid(block, cellPx = 24) {
-      const maxR = Math.max(...block.cells.map(x => x.dr)) + 1;
-      const maxC = Math.max(...block.cells.map(x => x.dc)) + 1;
-      const grid = document.createElement("div");
-      grid.className = "shape-grid";
-      grid.style.gridTemplateColumns = `repeat(${maxC}, ${cellPx}px)`;
-      grid.style.gridTemplateRows = `repeat(${maxR}, ${cellPx}px)`;
-
-      const map = new Map(block.cells.map(cell => [`${cell.dr},${cell.dc}`, cell]));
-      for (let dr = 0; dr < maxR; dr++) {
-        for (let dc = 0; dc < maxC; dc++) {
-          const d = document.createElement("div");
-          d.className = "shape-cell";
-          const cell = map.get(`${dr},${dc}`);
-          if (cell) {
-            const cap = document.createElement("div");
-            cap.className = "cap-piece";
-            applyCapStyle(cap, state.activeLevelId, cell.r, cell.c, state.gridCols, state.gridRows);
-            d.appendChild(cap);
-          }
-          grid.appendChild(d);
-        }
-      }
-      return grid;
-    }
-
-    function renderStartPreview() {
-      const wrap = document.getElementById("startPreview3");
-      wrap.innerHTML = "";
-      CAP_LEVELS.slice(0, 3).forEach(lvl => {
-        const div = document.createElement("div");
-        div.className = "preview-item";
-        div.innerHTML = `<img class="preview-thumb" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
-        bindArtFallback(div.querySelector("img"), lvl.id);
-        wrap.appendChild(div);
-      });
-    }
-
-    function renderLevels() {
-      const grid = document.getElementById("levelsGrid");
-      grid.innerHTML = "";
-      CAP_LEVELS.forEach(lvl => {
-        const locked = lvl.id > state.unlockedLevel;
-        const done = state.completed.includes(lvl.id);
-        const card = document.createElement("div");
-        card.className = "level-card" + (locked ? " locked" : "");
-        card.innerHTML = `
-          <img class="level-thumb" alt="${lvl.title}" />
-          <div>
-            <strong>${lvl.id}. ${lvl.title}</strong>
-            <div class="level-meta">${lvl.category}</div>
-          </div>
-          <span class="tag ${done ? "done" : ""}">${done ? "★ Tamamlandı" : locked ? "⊗ Kilitli" : "✦ " + lvl.valueTitle}</span>
-        `;
-        bindArtFallback(card.querySelector("img"), lvl.id);
-        if (!locked) card.addEventListener("click", () => openLevel(lvl.id));
-        grid.appendChild(card);
-      });
-      document.getElementById("progressSummary").innerHTML = `<svg class="ico-svg ico-star"><use href="#icon-star"/></svg> ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
-      renderLeaderboard("selectLeaderboard");
-    }
-
-    function renderBoardOnly() {
-      const grid = document.getElementById("boardGrid");
-      grid.innerHTML = "";
-      const cols = state.gridCols;
-      state.board.forEach((piece, idx) => {
-        const cell = document.createElement("div");
-        cell.className = "cell";
-        cell.dataset.idx = idx;
-        if (piece) {
-          const cap = document.createElement("div");
-          cap.className = "cap-piece" + (piece.matched ? " placed-ok" : "");
-          applyCapStyle(cap, piece.levelId || state.activeLevelId, piece.r, piece.c, piece.cols || cols, piece.rows || state.gridRows);
-          cell.appendChild(cap);
-        }
-        cell.addEventListener("click", () => {
-          if (state.selectedTrayIdx === null) return;
-          const r = Math.floor(idx / cols);
-          const c = idx % cols;
-          placeBlockAtHome(state.selectedTrayIdx, r, c);
-        });
-        grid.appendChild(cell);
-      });
-    }
-
-    function renderTrayOnly() {
-      const tray = document.getElementById("trayGrid");
-      tray.innerHTML = "";
-      state.tray.forEach((block, idx) => {
-        const slot = document.createElement("div");
-        slot.className = "tray-slot" + (state.selectedTrayIdx === idx ? " selected" : "");
-        if (block) {
-          slot.appendChild(buildPieceGrid(block, 24));
-          slot.addEventListener("pointerdown", (e) => beginDrag(idx, e));
-          slot.addEventListener("click", () => {
-            state.selectedTrayIdx = idx;
-            renderTrayOnly();
-          });
-        } else {
-          slot.innerHTML = `<span class="level-meta">✓ Kullanıldı</span>`;
-        }
-        tray.appendChild(slot);
-      });
-    }
-
-    function updateActionBadges() {
-      const placedCount = state.board.filter(Boolean).length;
-      document.getElementById("refillBadge").textContent = "10";
-      document.getElementById("hintBadge").textContent = String(state.hintsLeft);
-      document.getElementById("clearBadge").textContent = String(placedCount);
-    }
-
-    function renderStatusBanner() {
-      const banner = document.getElementById("gameStatusBanner");
-      const text = document.getElementById("gameStatusText");
-      const btn = document.getElementById("btnNextOrRefill");
-      if (state.screen !== "game" || state.statusMode !== "cleared" || !isBoardComplete()) {
-        banner.classList.add("hidden");
-        return;
-      }
-      banner.classList.remove("hidden");
-      const nextId = Math.min(CAP_LEVELS.length, state.activeLevelId + 1);
-      text.textContent = `★ Bölüm ${state.activeLevelId} tablosu tamamen bitti!`;
-      btn.textContent = state.activeLevelId < CAP_LEVELS.length ? `▶ Bölüm ${nextId}` : "▤ Bölümler";
-      btn.onclick = () => {
-        if (state.activeLevelId < CAP_LEVELS.length) openLevel(nextId);
-        else { state.screen = "select"; renderAll(); }
-      };
     }
 
     function renderAll() {
-      applyMaintenanceGuard();
+      const maintScreen = document.getElementById("maintenanceScreen");
+      const appShell = document.getElementById("appShell");
+      const annEl = document.getElementById("maintAnnouncement");
 
-      const ann = document.getElementById("announcementBar");
-      if (state.config.announcement) {
-        ann.textContent = `◈ Duyuru: ${state.config.announcement}`;
-        ann.classList.remove("hidden");
+      const showMaint = Boolean(state.config.maintenance) && !isAdminAuthenticated();
+      maintScreen.classList.toggle("hidden", !showMaint);
+      appShell.classList.toggle("hidden", showMaint);
+
+      const ann = (state.config.announcement || "").trim();
+      annEl.textContent = ann;
+      annEl.classList.toggle("hidden", !ann);
+
+      if (showMaint) {
+        startMaintPolling();
       } else {
-        ann.classList.add("hidden");
+        stopMaintPolling();
       }
-
-      document.getElementById("hudNick").textContent = `◈ ${state.nick}`;
-      document.getElementById("hudScore").innerHTML = `<svg class="ico-svg ico-star"><use href="#icon-star"/></svg> Puan: ${state.score}`;
-      document.getElementById("hudTokens").innerHTML = `<svg class="ico-svg ico-coin"><use href="#icon-coin"/></svg> Jeton: ${state.tokens}`;
-
-      document.getElementById("startScreen").classList.toggle("hidden", state.screen !== "start");
-      document.getElementById("selectScreen").classList.toggle("hidden", state.screen !== "select");
-      document.getElementById("gameScreen").classList.toggle("hidden", state.screen !== "game");
-
-      if (state.screen === "start") renderStartPreview();
-      if (state.screen === "select") renderLevels();
-      if (state.screen === "game") {
-        const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
-        const meta = RESOLVED_ART[lvl.id];
-        const cols = meta?.cols || state.gridCols;
-        const rows = meta?.rows || state.gridRows;
-        const filled = state.board.filter(Boolean).length;
-        const pct = Math.round((filled / Math.max(1, cols * rows)) * 100);
-        applyBoardDims(cols, rows, meta?.ratio);
-        document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
-        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · ${cols}×${rows} · Doluluk: ${pct}% (${filled}/${cols * rows})`;
-        bindArtFallback(document.getElementById("boardUnderlay"), lvl.id, (info) => {
-          applyBoardDims(info.cols, info.rows, info.ratio);
-          renderBoardOnly();
-          renderTrayOnly();
-        });
-        document.getElementById("valueTitle").textContent = `✿ ${lvl.valueTitle}`;
-        document.getElementById("valueText").textContent = lvl.valueText;
-        document.getElementById("badgesList").innerHTML = state.completed.length
-          ? `<strong>★ Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
-          : `<span class="level-meta">Henüz rozet kazanılmadı.</span>`;
-        updateActionBadges();
-        renderBoardOnly();
-        renderTrayOnly();
-        renderStatusBanner();
-        renderLeaderboard("sideLeaderboard");
-      }
-
-      document.getElementById("playerSummaryBox").textContent =
-        `${state.nick} — Puan: ${state.score}, Jeton: ${state.tokens}, Açık Bölüm: ${state.unlockedLevel}/16, Admin: ${isAdminAuthenticated() ? ADMIN_HANDLE : "Kapalı"}`;
-      document.getElementById("adminLogsBox").innerHTML = state.logs.length
-        ? state.logs.map(l => `<div class="log-row">${l}</div>`).join("")
-        : `<div class="log-row">Henüz kayıt yok.</div>`;
     }
 
-    document.getElementById("btnStartGame").addEventListener("click", startGame);
-    document.getElementById("btnToSelect").addEventListener("click", () => {
-      if (state.screen === "start") state.screen = "select";
-      else state.screen = state.screen === "game" ? "select" : "game";
-      renderAll();
-    });
-
-    document.getElementById("btnUndo").addEventListener("click", () => {
-      const snap = state.undoStack.pop();
-      if (!snap) return;
-      state.board = snap.board;
-      state.tray = snap.tray;
-      state.score = snap.score;
-      state.tokens = snap.tokens;
-      state.statusMode = snap.statusMode;
-      state.selectedTrayIdx = null;
-      saveState();
-      renderAll();
-    });
-
-    document.getElementById("btnRefill").addEventListener("click", () => {
-      if (state.tokens < 10) return alert("Yeterli jeton yok.");
-      pushUndoSnapshot();
-      state.tokens -= 10;
-      refillTray();
-      saveState();
-      renderAll();
-    });
-
-    document.getElementById("btnHint").addEventListener("click", () => {
-      if (state.hintsLeft <= 0) return;
-      const idx = state.selectedTrayIdx !== null && state.tray[state.selectedTrayIdx]
-        ? state.selectedTrayIdx
-        : state.tray.findIndex(Boolean);
-      if (idx < 0) return;
-      const block = state.tray[idx];
-      state.selectedTrayIdx = idx;
-      state.hintsLeft -= 1;
-      showGhostForBlock(block, { r: block.homeR, c: block.homeC });
-      saveState();
-      updateActionBadges();
-    });
-
-    document.getElementById("btnClearBoard").addEventListener("click", () => {
-      pushUndoSnapshot();
-      state.board = Array(state.gridCols * state.gridRows).fill(null);
-      state.statusMode = null;
-      saveState();
-      renderAll();
-    });
-
-    function openAdminFlow() {
-      if (isAdminAuthenticated()) {
-        document.getElementById("announcementInput").value = state.config.announcement || "";
-        document.getElementById("maintenanceToggle").checked = Boolean(state.config.maintenance);
-        document.getElementById("adminModal").classList.remove("hidden");
-        return;
-      }
-      document.getElementById("authPassInput").value = "";
-      document.getElementById("adminAuthModal").classList.remove("hidden");
+    async function fetchRemoteConfig() {
+      const res = await fetch(`./config.json?ts=${Date.now()}`, { cache: "no-store" });
+      if (!res.ok) return null;
+      return res.json();
     }
 
-    document.getElementById("btnOpenAdmin").addEventListener("click", openAdminFlow);
-    document.getElementById("btnMaintAdminOpen").addEventListener("click", openAdminFlow);
-    document.getElementById("btnCloseAdminAuth").addEventListener("click", () => {
-      document.getElementById("adminAuthModal").classList.add("hidden");
+    async function checkMaintenanceOnce({ reloadOnOpen = false } = {}) {
+      try {
+        const remote = await fetchRemoteConfig();
+        if (!remote) return false;
+
+        if (typeof remote.announcement === "string") {
+          state.config.announcement = remote.announcement;
+        }
+
+        if (typeof remote.maintenance === "boolean") {
+          const wasMaint = Boolean(state.config.maintenance);
+          state.config.maintenance = remote.maintenance;
+          saveState();
+
+          if (wasMaint && remote.maintenance === false && !isAdminAuthenticated()) {
+            stopMaintPolling();
+            if (reloadOnOpen) {
+              location.reload();
+              return true;
+            }
+          }
+        }
+
+        renderAll();
+        return !Boolean(state.config.maintenance);
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function startMaintPolling() {
+      if (maintPollTimer) return;
+      maintPollTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (!state.config.maintenance || isAdminAuthenticated()) {
+          stopMaintPolling();
+          return;
+        }
+        checkMaintenanceOnce({ reloadOnOpen: true });
+      }, POLL_INTERVAL_MS);
+    }
+
+    async function syncRemoteConfig() {
+      const isOpen = await checkMaintenanceOnce({ reloadOnOpen: false });
+      if (!isOpen && !isAdminAuthenticated()) {
+        startMaintPolling();
+      }
+    }
+
+    async function refreshServiceWorkers() {
+      if (!("serviceWorker" in navigator)) return;
+      const regs = await navigator.serviceWorker.getRegistrations().catch(() => []);
+      await Promise.all(regs.map((r) => r.update().catch(() => {})));
+    }
+
+    document.addEventListener("visibilitychange", () => {
+      if (!document.hidden && state.config.maintenance && !isAdminAuthenticated()) {
+        checkMaintenanceOnce({ reloadOnOpen: true });
+      }
     });
 
-    document.getElementById("btnVerifyAdmin").addEventListener("click", () => {
-      const pass = document.getElementById("authPassInput").value;
-      if (pass !== ADMIN_PASS) return alert("Şifre hatalı.");
-      state.adminSession = { authenticated: true };
-      addLog(`Admin oturumu açıldı (${ADMIN_HANDLE}).`);
-      saveState();
-      document.getElementById("adminAuthModal").classList.add("hidden");
-      openAdminFlow();
-      renderAll();
+    document.getElementById("btnMaintReload").addEventListener("click", async () => {
+      const btn = document.getElementById("btnMaintReload");
+      const prevText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = "↻ Kontrol ediliyor...";
+
+      try {
+        const remote = await fetchRemoteConfig();
+        if (remote && remote.maintenance === false) {
+          state.config.maintenance = false;
+          if (typeof remote.announcement === "string") {
+            state.config.announcement = remote.announcement;
+          }
+          saveState();
+          stopMaintPolling();
+          location.reload();
+          return;
+        }
+      } catch (_) {}
+
+      await refreshServiceWorkers();
+      location.reload();
+      setTimeout(() => {
+        btn.disabled = false;
+        btn.textContent = prevText;
+      }, 1500);
     });
 
-    document.getElementById("btnLogoutAdmin").addEventListener("click", () => {
-      state.adminSession = { authenticated: false };
-      addLog("Admin oturumu kapatıldı.");
-      saveState();
-      document.getElementById("adminModal").classList.add("hidden");
-      renderAll();
-    });
+    const adminModal = document.getElementById("adminModalBackdrop");
+    const adminInput = document.getElementById("adminPassInput");
 
-    document.getElementById("btnCloseAdmin").addEventListener("click", () => {
-      document.getElementById("adminModal").classList.add("hidden");
-    });
+    function openAdminModal() {
+      adminInput.value = "";
+      adminModal.classList.remove("hidden");
+      adminInput.focus();
+    }
 
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        const tab = btn.dataset.tab;
-        document.getElementById("tabConfig").classList.toggle("hidden", tab !== "config");
-        document.getElementById("tabPlayers").classList.toggle("hidden", tab !== "players");
-        document.getElementById("tabLogs").classList.toggle("hidden", tab !== "logs");
-      });
-    });
+    function closeAdminModal() {
+      adminModal.classList.add("hidden");
+    }
 
-    document.getElementById("btnSaveConfig").addEventListener("click", () => {
-      if (!isAdminAuthenticated()) return;
-      state.config.announcement = document.getElementById("announcementInput").value.trim();
-      state.config.maintenance = document.getElementById("maintenanceToggle").checked;
-      addLog(`Admin ayarı güncellendi (Bakım: ${state.config.maintenance ? "Açık" : "Kapalı"}).`);
-      saveState();
-      renderAll();
-    });
+    document.getElementById("btnMaintAdminOpen").addEventListener("click", openAdminModal);
+    document.getElementById("btnOpenAdmin").addEventListener("click", openAdminModal);
+    document.getElementById("btnAdminCancel").addEventListener("click", closeAdminModal);
 
-    document.getElementById("btnResetProgress").addEventListener("click", () => {
-      if (!isAdminAuthenticated()) return;
-      state.score = 0;
-      state.tokens = 100;
-      state.hintsLeft = 3;
-      state.unlockedLevel = 1;
-      state.completed = [];
-      state.undoStack = [];
-      state.board = Array(state.gridCols * state.gridRows).fill(null);
-      refillTray();
-      addLog("İlerleme sıfırlandı.");
-      saveState();
-      renderAll();
-    });
-
-    loadState();
-    if (!state.tray.length) refillTray();
-    renderAll();
-
-    // İmza: (@skyren_w) | Admin: kaanorl_ | ArtBlasT v66
-    window.ARTBLAST_SIGNATURE = Object.freeze({
-      handle: "skyren_w",
-      adminNick: "kaanorl_",
-      version: "v66-caps"
+    document.getElementById("btnAdminSubmit").addEventListener("click", () => {
+      if (adminInput.value === ADMIN_PASS) {
+        state.adminAuth = true;
+        saveState();
+        closeAdminModal();
+        renderAll();
+      } else {
+        adminInput.value = "";
+        adminInput.placeholder = "Hatalı şifre";
+      }
     });
 
     if ("serviceWorker" in navigator) {
@@ -1241,24 +427,9 @@
         navigator.serviceWorker.register("./sw.js").catch(() => {});
       });
     }
-  async function syncRemoteConfig() {
-  try {
-    const res = await fetch(`./config.json?ts=${Date.now()}`, { cache: "no-store" });
-    if (!res.ok) return;
-    const remote = await res.json();
-    if (typeof remote.maintenance === "boolean") {
-      state.config.maintenance = remote.maintenance;
-    }
-    if (typeof remote.announcement === "string") {
-      state.config.announcement = remote.announcement;
-    }
-    saveState();
-    renderAll();
-  } catch (_) {}
-}
 
-syncRemoteConfig();
-    
+    renderAll();
+    syncRemoteConfig();
   </script>
 </body>
 </html>
