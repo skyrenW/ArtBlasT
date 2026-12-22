@@ -1,21 +1,21 @@
 {
-  "name": "ArtBlasT — Geri Dönüşüm Bulmacası",
+  "name": "ArtBlasT",
   "short_name": "ArtBlasT",
   "description": "Geri dönüşüm kapaklarıyla tablo tamamlama bulmacası.",
-  "start_url": "./",
-  "scope": "./",
+  "start_url": "/ArtBlasT/",
+  "scope": "/ArtBlasT/",
   "display": "standalone",
-  "background_color": "#07050f",
-  "theme_color": "#9333ea",
+  "background_color": "#0b0d12",
+  "theme_color": "#0b0d12",
   "icons": [
     {
-      "src": "./icon-192.png",
+      "src": "/ArtBlasT/icon-192.png",
       "sizes": "192x192",
       "type": "image/png",
-      "purpose": "any maskable"
+      "purpose": "any"
     },
     {
-      "src": "./icon-512.png",
+      "src": "/ArtBlasT/icon-512.png",
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "any maskable"
