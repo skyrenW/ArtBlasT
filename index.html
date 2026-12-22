@@ -14,7 +14,7 @@
       --panel-2: #1c1438;
       --text: #f5f2ff;
       --muted: #b6a8dc;
-      --line: rgba(168, 85, 247, 0.26);
+      --line: rgba(168, 85, 247, 0.28);
       --accent: #a855f7;
       --accent-2: #c084fc;
       --danger: #f43f5e;
@@ -30,6 +30,12 @@
     h1, h2, h3, h4, .brand { font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif; }
     button, input, select, textarea { font: inherit; color: inherit; }
     .hidden { display: none !important; }
+
+    .ico {
+      font-family: "Segoe UI Symbol", "Apple Color Emoji", "Noto Color Emoji", sans-serif;
+      display: inline-block;
+      line-height: 1;
+    }
 
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
@@ -72,21 +78,21 @@
 
     .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
     .start-card {
-      max-width: 820px; margin: 28px auto; padding: 28px; border-radius: 22px;
+      max-width: 860px; margin: 28px auto; padding: 28px; border-radius: 22px;
       background: var(--panel); border: 1px solid var(--line); text-align: center;
       box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
     .start-card h1 { margin: 0 0 8px; font-size: 32px; }
     .start-card p { margin: 0 0 20px; color: var(--muted); }
     .preview-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
-    @media (max-width: 640px) { .preview-3 { grid-template-columns: 1fr; } }
+    @media (max-width: 680px) { .preview-3 { grid-template-columns: 1fr; } }
     .preview-item {
       padding: 12px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
     }
     .preview-thumb {
       width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px;
-      border: 1px solid rgba(216, 180, 254, 0.25); display: block;
+      border: 1px solid rgba(216, 180, 254, 0.28); display: block;
     }
     .nick-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .nick-row input {
@@ -192,15 +198,16 @@
 <body>
   <header class="topbar">
     <div class="brand">
-      <span>♻️ ArtBlasT</span>
-      <span class="brand-badge">✦ v65 · Mor Tema</span>
+      <span class="ico">♻</span>
+      <span>ArtBlasT</span>
+      <span class="brand-badge"><span class="ico">✦</span> v65 · Mor Tema</span>
     </div>
     <div class="stats">
-      <span class="pill" id="hudNick">👤 Oyuncu</span>
-      <span class="pill" id="hudScore">🏆 Puan: 0</span>
-      <span class="pill" id="hudTokens">🪙 Jeton: 100</span>
-      <button class="btn" id="btnToSelect">🗂️ Bölümler</button>
-      <button class="btn warn" id="btnOpenAdmin">🛡️ Admin</button>
+      <span class="pill" id="hudNick"><span class="ico">◈</span> Oyuncu</span>
+      <span class="pill" id="hudScore"><span class="ico">★</span> Puan: 0</span>
+      <span class="pill" id="hudTokens"><span class="ico">◉</span> Jeton: 100</span>
+      <button class="btn" id="btnToSelect"><span class="ico">▤</span> Bölümler</button>
+      <button class="btn warn" id="btnOpenAdmin"><span class="ico">⛨</span> Admin</button>
     </div>
   </header>
 
@@ -208,19 +215,19 @@
 
   <main class="container">
     <section class="start-card" id="startScreen">
-      <h1>✦ Geri Dönüşüm Bulmacası</h1>
+      <h1><span class="ico">✦</span> Geri Dönüşüm Bulmacası</h1>
       <p>Rumuzunu yaz, 0 puanla başla; kapak bloklarıyla satır ve sütunları tamamlayıp değer rozetleri kazan.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
-        <button class="btn primary" id="btnStartGame">▶ Oyuna Başla</button>
+        <button class="btn primary" id="btnStartGame"><span class="ico">▶</span> Oyuna Başla</button>
       </div>
     </section>
 
     <section class="hidden" id="selectScreen">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;">🗂️ 16 Bölüm (Sıralı Kilit)</h2>
-        <span class="pill" id="progressSummary">🏅 0 / 16 Tamamlandı</span>
+        <h2 style="margin:0;"><span class="ico">▤</span> 16 Bölüm (Sıralı Kilit)</h2>
+        <span class="pill" id="progressSummary"><span class="ico">★</span> 0 / 16 Tamamlandı</span>
       </div>
       <div class="levels-grid" id="levelsGrid"></div>
     </section>
@@ -234,8 +241,8 @@
               <div class="level-meta" id="activeLevelMeta">Plastik · #1 · Hedef: 250 puan</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="btnRefill">🔄 Yeni Blok (10 Jeton)</button>
-              <button class="btn" id="btnClearBoard">🧹 Temizle</button>
+              <button class="btn" id="btnRefill"><span class="ico">↻</span> Yeni Blok (10)</button>
+              <button class="btn" id="btnClearBoard"><span class="ico">⌫</span> Temizle</button>
             </div>
           </div>
 
@@ -248,15 +255,15 @@
         </div>
 
         <aside class="side-card">
-          <h3 style="margin:0 0 8px;">🌱 Değerler Eğitimi &amp; Ödül</h3>
+          <h3 style="margin:0 0 8px;"><span class="ico">✿</span> Değerler Eğitimi &amp; Ödül</h3>
           <div class="value-box">
             <h4 id="valueTitle">Sorumluluk</h4>
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
           <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
-            <div>✦ Blok yerleştirme: <strong>+10 × parça puan</strong></div>
-            <div>✦ Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
-            <div>✦ Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
+            <div><span class="ico">✦</span> Blok yerleştirme: <strong>+10 × parça puan</strong></div>
+            <div><span class="ico">✦</span> Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
+            <div><span class="ico">✦</span> Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kilit açılır</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
         </aside>
@@ -269,7 +276,7 @@
   <div class="modal-backdrop hidden" id="adminAuthModal">
     <div class="modal" style="max-width:440px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">🔐 Admin Girişi</h3>
+        <h3 style="margin:0;"><span class="ico">⛨</span> Admin Girişi</h3>
         <button class="btn" id="btnCloseAdminAuth">✕</button>
       </div>
       <p class="level-meta" style="margin-top:0;">Bu panel yalnızca yetkili admin hesabı içindir.</p>
@@ -288,16 +295,16 @@
   <div class="modal-backdrop hidden" id="adminModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">🛡️ Admin Paneli (kaanorl_)</h3>
+        <h3 style="margin:0;"><span class="ico">⛨</span> Admin Paneli (kaanorl_)</h3>
         <div style="display:flex; gap:8px;">
           <button class="btn" id="btnLogoutAdmin">⏏ Çıkış</button>
           <button class="btn" id="btnCloseAdmin">✕</button>
         </div>
       </div>
       <div class="tabs">
-        <button class="btn tab-btn active" data-tab="config">⚙️ Genel &amp; Bakım</button>
-        <button class="btn tab-btn" data-tab="players">👥 Oyuncu</button>
-        <button class="btn tab-btn" data-tab="logs">📜 Loglar</button>
+        <button class="btn tab-btn active" data-tab="config">⚙ Genel &amp; Bakım</button>
+        <button class="btn tab-btn" data-tab="players">◈ Oyuncu</button>
+        <button class="btn tab-btn" data-tab="logs">≡ Loglar</button>
       </div>
 
       <div id="tabConfig">
@@ -310,8 +317,8 @@
           <span>Bakım Modu Aktif (Aktif admin oturumu bypass eder)</span>
         </label>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn primary" id="btnSaveConfig">💾 Kaydet</button>
-          <button class="btn" id="btnResetProgress">♻️ İlerlemeyi Sıfırla</button>
+          <button class="btn primary" id="btnSaveConfig">✓ Kaydet</button>
+          <button class="btn" id="btnResetProgress">↻ İlerlemeyi Sıfırla</button>
         </div>
       </div>
 
@@ -327,9 +334,9 @@
 
   <div class="hidden" id="maintenanceScreen">
     <div class="maint-card">
-      <h2>🛠️ Bakım Modu Aktif</h2>
+      <h2><span class="ico">⚙</span> Bakım Modu Aktif</h2>
       <p style="color:var(--muted);">Sistem şu an güncelleniyor. Yetkili admin oturumu açıksa panelden kapatabilirsin.</p>
-      <button class="btn warn" id="btnMaintAdminOpen">🔐 Admin Girişi</button>
+      <button class="btn warn" id="btnMaintAdminOpen"><span class="ico">⛨</span> Admin Girişi</button>
     </div>
   </div>
 
@@ -337,26 +344,70 @@
     const ART_URL_CACHE = {};
     function makeLevelArtUrl(lvl) {
       if (ART_URL_CACHE[lvl.id]) return ART_URL_CACHE[lvl.id];
-      const svg = `
-        <svg xmlns="http://www.w3.org/2000/svg" width="480" height="300" viewBox="0 0 480 300">
-          <defs>
-            <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#1a0d36"/>
-              <stop offset="55%" stop-color="${lvl.color}"/>
-              <stop offset="100%" stop-color="#0b0718"/>
-            </linearGradient>
-          </defs>
-          <rect width="480" height="300" rx="20" fill="url(#bg)"/>
-          <circle cx="385" cy="92" r="78" fill="rgba(255,255,255,0.12)"/>
-          <circle cx="385" cy="92" r="54" fill="none" stroke="rgba(255,255,255,0.45)" stroke-width="5" stroke-dasharray="28 14"/>
-          <path d="M385 52 L416 105 L354 105 Z" fill="none" stroke="#fff" stroke-width="6" stroke-linejoin="round"/>
-          <rect x="24" y="24" width="112" height="32" rx="16" fill="rgba(7,5,15,0.55)"/>
-          <text x="80" y="45" fill="#f5f2ff" font-size="14" font-weight="700" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif">BÖLÜM #${lvl.id}</text>
-          <text x="26" y="228" fill="#ffffff" font-size="27" font-weight="700" font-family="Space Grotesk, sans-serif">${lvl.title}</text>
-          <text x="26" y="258" fill="rgba(245,242,255,0.86)" font-size="15" font-weight="600" font-family="Plus Jakarta Sans, sans-serif">${lvl.category} · ${lvl.valueTitle}</text>
-        </svg>
-      `.trim();
-      const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+      const canvas = document.createElement("canvas");
+      canvas.width = 640;
+      canvas.height = 400;
+      const ctx = canvas.getContext("2d");
+
+      const grad = ctx.createLinearGradient(0, 0, 640, 400);
+      grad.addColorStop(0, "#120926");
+      grad.addColorStop(0.52, lvl.color);
+      grad.addColorStop(1, "#07050f");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 640, 400);
+
+      // Yumuşak ışık halkaları ve geometrik geri dönüşüm motifi
+      const glow = ctx.createRadialGradient(485, 130, 14, 485, 130, 175);
+      glow.addColorStop(0, "rgba(255,255,255,0.34)");
+      glow.addColorStop(0.55, "rgba(192,132,252,0.14)");
+      glow.addColorStop(1, "rgba(0,0,0,0)");
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, 640, 400);
+
+      ctx.save();
+      ctx.translate(485, 132);
+      ctx.rotate((lvl.id * 22 * Math.PI) / 180);
+      ctx.strokeStyle = "rgba(255,255,255,0.72)";
+      ctx.lineWidth = 8;
+      ctx.beginPath();
+      ctx.arc(0, 0, 74, 0, Math.PI * 2);
+      ctx.stroke();
+
+      ctx.lineWidth = 7;
+      ctx.lineJoin = "round";
+      ctx.beginPath();
+      ctx.moveTo(0, -44);
+      ctx.lineTo(40, 26);
+      ctx.lineTo(-40, 26);
+      ctx.closePath();
+      ctx.stroke();
+      ctx.restore();
+
+      // Üst rozet
+      ctx.fillStyle = "rgba(7,5,15,0.68)";
+      ctx.beginPath();
+      ctx.roundRect(28, 28, 138, 38, 19);
+      ctx.fill();
+      ctx.fillStyle = "#f5f2ff";
+      ctx.font = "700 17px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`BÖLÜM #${lvl.id}`, 50, 53);
+
+      // Alt metin bandı
+      const band = ctx.createLinearGradient(0, 240, 0, 400);
+      band.addColorStop(0, "rgba(7,5,15,0)");
+      band.addColorStop(1, "rgba(7,5,15,0.92)");
+      ctx.fillStyle = band;
+      ctx.fillRect(0, 240, 640, 160);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "700 34px 'Space Grotesk', sans-serif";
+      ctx.fillText(lvl.title, 28, 336);
+
+      ctx.fillStyle = "#e9d5ff";
+      ctx.font = "600 19px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`${lvl.category} · ${lvl.valueTitle}`, 28, 370);
+
+      const url = canvas.toDataURL("image/png");
       ART_URL_CACHE[lvl.id] = url;
       return url;
     }
@@ -621,7 +672,7 @@
       CAP_LEVELS.slice(0, 3).forEach(lvl => {
         const div = document.createElement("div");
         div.className = "preview-item";
-        div.innerHTML = `<img class="preview-thumb" src="${makeLevelArtUrl(lvl)}" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
+        div.innerHTML = `<img class="preview-thumb" src="${makeLevelArtUrl(lvl)}" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta"><span class="ico">✦</span> ${lvl.valueTitle}</span>`;
         wrap.appendChild(div);
       });
     }
@@ -640,12 +691,12 @@
             <strong>${lvl.id}. ${lvl.title}</strong>
             <div class="level-meta">${lvl.category}</div>
           </div>
-          <span class="tag ${done ? "done" : ""}">${done ? "🏅 Tamamlandı" : locked ? "🔒 Kilitli" : "✦ " + lvl.valueTitle}</span>
+          <span class="tag ${done ? "done" : ""}">${done ? "★ Tamamlandı" : locked ? "⊗ Kilitli" : "✦ " + lvl.valueTitle}</span>
         `;
         if (!locked) card.addEventListener("click", () => openLevel(lvl.id));
         grid.appendChild(card);
       });
-      document.getElementById("progressSummary").textContent = `🏅 ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
+      document.getElementById("progressSummary").innerHTML = `<span class="ico">★</span> ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
     }
 
     function renderBoardOnly() {
@@ -698,15 +749,15 @@
 
       const ann = document.getElementById("announcementBar");
       if (state.config.announcement) {
-        ann.textContent = `📢 Duyuru: ${state.config.announcement}`;
+        ann.innerHTML = `<span class="ico">◈</span> Duyuru: ${state.config.announcement}`;
         ann.classList.remove("hidden");
       } else {
         ann.classList.add("hidden");
       }
 
-      document.getElementById("hudNick").textContent = `👤 ${state.nick}`;
-      document.getElementById("hudScore").textContent = `🏆 Puan: ${state.score}`;
-      document.getElementById("hudTokens").textContent = `🪙 Jeton: ${state.tokens}`;
+      document.getElementById("hudNick").innerHTML = `<span class="ico">◈</span> ${state.nick}`;
+      document.getElementById("hudScore").innerHTML = `<span class="ico">★</span> Puan: ${state.score}`;
+      document.getElementById("hudTokens").innerHTML = `<span class="ico">◉</span> Jeton: ${state.tokens}`;
 
       document.getElementById("startScreen").classList.toggle("hidden", state.screen !== "start");
       document.getElementById("selectScreen").classList.toggle("hidden", state.screen !== "select");
@@ -719,10 +770,10 @@
         document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
         document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
         document.getElementById("boardUnderlay").src = makeLevelArtUrl(lvl);
-        document.getElementById("valueTitle").textContent = `🌱 ${lvl.valueTitle}`;
+        document.getElementById("valueTitle").textContent = `✿ ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
-          ? `<strong>🏅 Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
+          ? `<strong>★ Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
           : `<span class="level-meta">Henüz rozet kazanılmadı.</span>`;
         renderBoardOnly();
         renderTrayOnly();
