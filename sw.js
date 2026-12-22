@@ -1,4 +1,4 @@
-const CACHE_NAME = 'artblast-v61';
+const CACHE_NAME = 'artblast-v63';
 const CORE = ['./', './index.html', './manifest.webmanifest'];
 
 self.addEventListener('install', e => {
