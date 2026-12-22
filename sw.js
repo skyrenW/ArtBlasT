@@ -1,4 +1,4 @@
-const CACHE_NAME = "artblast-v66-final";
+const CACHE_NAME = "artblast-v66-maint";
 const CORE = [
   "./",
   "./index.html",
@@ -29,6 +29,13 @@ self.addEventListener("activate", (e) => {
 self.addEventListener("fetch", (e) => {
   const req = e.request;
   if (req.method !== "GET") return;
+
+  if (req.url.includes("config.json")) {
+    e.respondWith(
+      fetch(req, { cache: "no-store" }).catch(() => caches.match(req))
+    );
+    return;
+  }
 
   if (req.mode === "navigate") {
     e.respondWith(
