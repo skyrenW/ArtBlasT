@@ -3,86 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ArtBlasT v65 — Geri Dönüşüm Kapak Bulmacası</title>
+  <title>ArtBlasT v65 — Geri Dönüşüm Bulmacası</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #0b1020;
-      --panel: #131c31;
-      --panel-2: #19243d;
-      --text: #eef4ff;
-      --muted: #9fb0d0;
-      --line: rgba(255, 255, 255, 0.14);
-      --accent: #22c55e;
-      --accent-2: #38bdf8;
-      --warn: #f59e0b;
-      --danger: #ef4444;
+      --bg: #07050f;
+      --panel: #120d24;
+      --panel-2: #1c1438;
+      --text: #f5f2ff;
+      --muted: #b6a8dc;
+      --line: rgba(168, 85, 247, 0.26);
+      --accent: #a855f7;
+      --accent-2: #c084fc;
+      --warn: #e879f9;
+      --danger: #f43f5e;
     }
 
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; min-height: 100%; background: var(--bg); color: var(--text); font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+    html, body {
+      margin: 0; padding: 0; min-height: 100%;
+      background: radial-gradient(circle at 20% 0%, #26104a 0%, var(--bg) 60%);
+      color: var(--text);
+      font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
+    }
+    h1, h2, h3, h4, .brand { font-family: "Space Grotesk", "Plus Jakarta Sans", sans-serif; }
     button, input, select, textarea { font: inherit; color: inherit; }
     .hidden { display: none !important; }
 
     .topbar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px;
-      padding: 14px 20px; background: rgba(19, 28, 49, 0.92); border-bottom: 1px solid var(--line);
-      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(10px);
+      padding: 14px 20px; background: rgba(18, 13, 36, 0.92); border-bottom: 1px solid var(--line);
+      position: sticky; top: 0; z-index: 50; backdrop-filter: blur(12px);
     }
-    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.4px; }
-    .brand-badge { padding: 4px 8px; border-radius: 999px; background: rgba(34, 197, 94, 0.18); color: #86efac; font-size: 12px; }
-    .stats { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-    .pill { padding: 6px 12px; border-radius: 999px; background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: 0.3px; }
+    .brand-badge {
+      padding: 4px 10px; border-radius: 999px;
+      background: rgba(168, 85, 247, 0.22); color: #e9d5ff; font-size: 12px;
+      border: 1px solid rgba(192, 132, 252, 0.38);
+    }
+    .stats { display: flex; flex-wrap: wrap; gap: 9px; align-items: center; }
+    .pill {
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 7px 13px; border-radius: 999px;
+      background: var(--panel-2); border: 1px solid var(--line); font-size: 13px; font-weight: 600;
+    }
     .btn {
-      padding: 8px 14px; border-radius: 10px; border: 1px solid var(--line);
-      background: var(--panel-2); cursor: pointer; transition: 0.15s ease;
+      display: inline-flex; align-items: center; gap: 6px;
+      padding: 8px 14px; border-radius: 11px; border: 1px solid var(--line);
+      background: var(--panel-2); cursor: pointer; transition: 0.15s ease; font-weight: 600;
     }
     .btn:hover { border-color: var(--accent-2); transform: translateY(-1px); }
-    .btn.primary { background: var(--accent); color: #06210f; border-color: transparent; font-weight: 700; }
-    .btn.warn { background: rgba(245, 158, 11, 0.18); border-color: rgba(245, 158, 11, 0.5); color: #fde68a; }
+    .btn.primary {
+      background: linear-gradient(135deg, #9333ea, #c084fc);
+      color: #fff; border-color: transparent; font-weight: 700;
+    }
+    .btn.warn {
+      background: rgba(168, 85, 247, 0.18);
+      border-color: rgba(192, 132, 252, 0.5); color: #f3e8ff;
+    }
 
     .announcement {
       margin: 14px 20px 0; padding: 10px 14px; border-radius: 12px;
-      background: rgba(56, 189, 248, 0.14); border: 1px solid rgba(56, 189, 248, 0.4); font-size: 14px;
+      background: rgba(168, 85, 247, 0.16); border: 1px solid rgba(192, 132, 252, 0.45); font-size: 14px;
     }
 
     .container { max-width: 1180px; margin: 0 auto; padding: 20px; }
     .start-card {
-      max-width: 720px; margin: 28px auto; padding: 28px; border-radius: 20px;
+      max-width: 780px; margin: 28px auto; padding: 28px; border-radius: 22px;
       background: var(--panel); border: 1px solid var(--line); text-align: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.48);
     }
     .start-card h1 { margin: 0 0 8px; font-size: 32px; }
     .start-card p { margin: 0 0 20px; color: var(--muted); }
     .preview-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin: 20px 0 24px; }
+    @media (max-width: 640px) { .preview-3 { grid-template-columns: 1fr; } }
     .preview-item {
-      padding: 14px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
+      padding: 12px; border-radius: 16px; background: var(--panel-2); border: 1px solid var(--line);
       display: flex; flex-direction: column; align-items: center; gap: 8px;
+    }
+    .preview-thumb {
+      width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px;
+      border: 1px solid rgba(216, 180, 254, 0.25);
     }
     .nick-row { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
     .nick-row input {
-      padding: 10px 14px; border-radius: 10px; border: 1px solid var(--line);
+      padding: 10px 14px; border-radius: 11px; border: 1px solid var(--line);
       background: var(--bg); min-width: 240px;
     }
 
-    .cap {
-      width: 56px; height: 56px; border-radius: 999px; position: relative; flex-shrink: 0;
-      background: radial-gradient(circle at 32% 28%, rgba(255,255,255,0.42), var(--c, #22c55e) 58%, rgba(0,0,0,0.28) 100%);
-      border: 2px solid rgba(255,255,255,0.35);
-      box-shadow: inset 0 0 0 4px rgba(255,255,255,0.14), inset 0 0 0 7px rgba(0,0,0,0.18), 0 6px 12px rgba(0,0,0,0.28);
-      display: grid; place-items: center;
-    }
-    .cap::after { content: "♻"; font-size: 18px; color: rgba(255,255,255,0.9); text-shadow: 0 1px 2px rgba(0,0,0,0.35); }
-
-    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 14px; }
+    .levels-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(225px, 1fr)); gap: 14px; }
     .level-card {
-      padding: 16px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
+      padding: 14px; border-radius: 16px; background: var(--panel); border: 1px solid var(--line);
       display: flex; flex-direction: column; gap: 10px; cursor: pointer; transition: 0.15s ease;
     }
-    .level-card:hover:not(.locked) { border-color: var(--accent); transform: translateY(-2px); }
+    .level-card:hover:not(.locked) { border-color: var(--accent-2); transform: translateY(-2px); }
     .level-card.locked { opacity: 0.55; cursor: not-allowed; }
-    .level-top { display: flex; align-items: center; gap: 12px; }
+    .level-thumb { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; border-radius: 12px; }
     .level-meta { font-size: 12px; color: var(--muted); }
-    .tag { font-size: 11px; padding: 3px 8px; border-radius: 999px; width: fit-content; background: rgba(255,255,255,0.08); }
-    .tag.done { background: rgba(34, 197, 94, 0.2); color: #86efac; }
+    .tag {
+      font-size: 11px; padding: 3px 8px; border-radius: 999px; width: fit-content;
+      background: rgba(168, 85, 247, 0.18); color: #e9d5ff;
+    }
+    .tag.done { background: rgba(192, 132, 252, 0.32); color: #fff; }
 
     .game-layout { display: grid; grid-template-columns: minmax(300px, 1fr) 340px; gap: 20px; align-items: start; }
     @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } }
@@ -92,26 +116,26 @@
     }
     .board-wrap {
       position: relative; width: 100%; aspect-ratio: 1 / 1; max-width: 520px; margin: 0 auto;
-      background: #1b2944; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
+      background: #17102f; border-radius: 14px; overflow: hidden; border: 1px solid var(--line);
     }
     .board-underlay {
-      position: absolute; inset: 0; opacity: 0.16; pointer-events: none;
-      display: grid; place-items: center; font-size: 120px; filter: saturate(0.9);
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover;
+      opacity: 0.28; pointer-events: none; filter: saturate(1.1) brightness(1.05);
     }
     .board-grid {
       position: relative; z-index: 2; width: 100%; height: 100%;
       display: grid; grid-template-columns: repeat(8, 1fr); grid-template-rows: repeat(8, 1fr);
     }
     .cell {
-      border: 1px solid rgba(255,255,255,0.12); display: grid; place-items: center; padding: 3px;
+      border: 1px solid rgba(216, 180, 254, 0.16); display: grid; place-items: center; padding: 3px;
     }
-    .cell.ghost-ok { background: rgba(34, 197, 94, 0.25); box-shadow: inset 0 0 0 2px #4ade80; }
-    .cell.ghost-bad { background: rgba(239, 68, 68, 0.22); box-shadow: inset 0 0 0 2px #f87171; }
+    .cell.ghost-ok { background: rgba(168, 85, 247, 0.32); box-shadow: inset 0 0 0 2px #d8b4fe; }
+    .cell.ghost-bad { background: rgba(244, 63, 94, 0.26); box-shadow: inset 0 0 0 2px #fda4af; }
     .cell-cap {
       width: 100%; height: 100%; border-radius: 999px;
-      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(0,0,0,0.28) 100%);
-      border: 1.5px solid rgba(255,255,255,0.35);
-      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.14), 0 3px 6px rgba(0,0,0,0.25);
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(12,6,28,0.45) 100%);
+      border: 1.5px solid rgba(233, 213, 255, 0.45);
+      box-shadow: inset 0 0 0 3px rgba(255,255,255,0.14), 0 3px 6px rgba(0,0,0,0.28);
     }
 
     .tray { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
@@ -119,12 +143,12 @@
       min-height: 112px; border-radius: 14px; background: var(--panel-2); border: 1px solid var(--line);
       display: grid; place-items: center; padding: 10px; touch-action: none; user-select: none; cursor: grab;
     }
-    .tray-slot.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.3); }
+    .tray-slot.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(192, 132, 252, 0.35); }
     .shape-grid { display: grid; gap: 4px; }
     .shape-cell { width: 22px; height: 22px; border-radius: 999px; }
     .shape-cell.filled {
-      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(0,0,0,0.28) 100%);
-      border: 1.5px solid rgba(255,255,255,0.35);
+      background: radial-gradient(circle at 30% 28%, rgba(255,255,255,0.45), var(--c) 60%, rgba(12,6,28,0.45) 100%);
+      border: 1.5px solid rgba(233, 213, 255, 0.45);
     }
 
     #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
@@ -133,13 +157,13 @@
 
     .value-box {
       margin-top: 14px; padding: 12px; border-radius: 12px;
-      background: rgba(34, 197, 94, 0.12); border: 1px solid rgba(74, 222, 128, 0.32);
+      background: rgba(168, 85, 247, 0.14); border: 1px solid rgba(192, 132, 252, 0.36);
     }
-    .value-box h4 { margin: 0 0 4px; color: #86efac; font-size: 14px; }
+    .value-box h4 { margin: 0 0 4px; color: #e9d5ff; font-size: 14px; }
     .value-box p { margin: 0; font-size: 13px; color: var(--text); }
 
     .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(4, 8, 18, 0.72);
+      position: fixed; inset: 0; background: rgba(7, 5, 15, 0.78);
       display: grid; place-items: center; z-index: 120; padding: 16px;
     }
     .modal {
@@ -147,7 +171,7 @@
       background: var(--panel); border: 1px solid var(--line); border-radius: 18px; padding: 20px;
     }
     .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
-    .tab-btn.active { background: var(--accent-2); color: #04131d; font-weight: 700; border-color: transparent; }
+    .tab-btn.active { background: linear-gradient(135deg, #9333ea, #c084fc); color: #fff; font-weight: 700; border-color: transparent; }
     .field { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
     .field input, .field textarea {
       padding: 9px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--bg);
@@ -156,31 +180,26 @@
     .log-row { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
 
     #maintenanceScreen {
-      position: fixed; inset: 0; z-index: 200; background: #090d18;
+      position: fixed; inset: 0; z-index: 200; background: #07050f;
       display: grid; place-items: center; padding: 20px; text-align: center;
     }
     .maint-card {
       max-width: 460px; padding: 28px; border-radius: 20px; background: var(--panel); border: 1px solid var(--line);
-    }
-    .site-footer {
-      max-width: 1180px; margin: 28px auto 24px; padding: 14px 20px;
-      border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
-      justify-content: space-between; gap: 10px; font-size: 13px; color: var(--muted);
     }
   </style>
 </head>
 <body>
   <header class="topbar">
     <div class="brand">
-      <span>ArtBlasT</span>
-      <span class="brand-badge">v65 · Değerler &amp; Kapak</span>
+      <span>♻️ ArtBlasT</span>
+      <span class="brand-badge">✦ v65 · Mor Tema</span>
     </div>
     <div class="stats">
-      <span class="pill" id="hudNick">Rumuz: Oyuncu</span>
-      <span class="pill" id="hudScore">Puan: 0</span>
-      <span class="pill" id="hudTokens">Jeton: 100</span>
-      <button class="btn" id="btnToSelect">Bölümler</button>
-      <button class="btn warn" id="btnOpenAdmin">Admin Paneli</button>
+      <span class="pill" id="hudNick">👤 Oyuncu</span>
+      <span class="pill" id="hudScore">⭐ 0</span>
+      <span class="pill" id="hudTokens">🪙 100</span>
+      <button class="btn" id="btnToSelect">🗂️ Bölümler</button>
+      <button class="btn warn" id="btnOpenAdmin">🛡️ Admin</button>
     </div>
   </header>
 
@@ -188,19 +207,19 @@
 
   <main class="container">
     <section class="start-card" id="startScreen">
-      <h1>Geri Dönüşüm Kapak Dünyası</h1>
-      <p>Rumuzunu yaz, 0 puanla başla; Block Blast kapak bloklarıyla satır ve sütunları tamamlayıp değer rozetleri kazan.</p>
+      <h1>✦ Geri Dönüşüm Bulmacası</h1>
+      <p>Rumuzunu yaz, 0 puanla başla; kapak bloklarıyla satır ve sütunları tamamlayıp değer rozetleri kazan.</p>
       <div class="preview-3" id="startPreview3"></div>
       <div class="nick-row">
         <input type="text" id="nickInput" placeholder="Rumuzun (örn. Kaan)" maxlength="24" />
-        <button class="btn primary" id="btnStartGame">Oyuna Başla</button>
+        <button class="btn primary" id="btnStartGame">▶ Oyuna Başla</button>
       </div>
     </section>
 
     <section class="hidden" id="selectScreen">
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:14px;">
-        <h2 style="margin:0;">16 Kapak Bölümü (Sıralı Kilit)</h2>
-        <span class="pill" id="progressSummary">0 / 16 Tamamlandı</span>
+        <h2 style="margin:0;">🗂️ 16 Bölüm (Sıralı Kilit)</h2>
+        <span class="pill" id="progressSummary">🏅 0 / 16 Tamamlandı</span>
       </div>
       <div class="levels-grid" id="levelsGrid"></div>
     </section>
@@ -214,13 +233,13 @@
               <div class="level-meta" id="activeLevelMeta">Plastik · #1 · Hedef: 250 puan</div>
             </div>
             <div style="display:flex; gap:8px;">
-              <button class="btn" id="btnRefill">Yeni Blok (10 Jeton)</button>
-              <button class="btn" id="btnClearBoard">Temizle</button>
+              <button class="btn" id="btnRefill">🔄 Yeni Blok (10 🪙)</button>
+              <button class="btn" id="btnClearBoard">🧹 Temizle</button>
             </div>
           </div>
 
           <div class="board-wrap">
-            <div class="board-underlay" id="boardUnderlay">♻</div>
+            <img class="board-underlay" id="boardUnderlay" alt="" />
             <div class="board-grid" id="boardGrid"></div>
           </div>
 
@@ -228,15 +247,15 @@
         </div>
 
         <aside class="side-card">
-          <h3 style="margin:0 0 8px;">Değerler Eğitimi &amp; Ödül</h3>
+          <h3 style="margin:0 0 8px;">🌱 Değerler Eğitimi &amp; Ödül</h3>
           <div class="value-box">
             <h4 id="valueTitle">Sorumluluk</h4>
             <p id="valueText">Tek bir kapağı ayırmak bile deniz yaşamını korur.</p>
           </div>
-          <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.6;">
-            <div>• Her blok yerleştirme: <strong>+10 × kapak</strong> puan</div>
-            <div>• Satır/sütun temizleme: <strong>+100 puan, +5 jeton</strong></div>
-            <div>• Bölüm hedefi: <strong>+25 jeton</strong> ve sonraki kapak açılır</div>
+          <div style="margin-top:14px; font-size:13px; color:var(--muted); line-height:1.65;">
+            <div>✦ Blok yerleştirme: <strong>+10 × parça ⭐</strong></div>
+            <div>✦ Satır/sütun temizleme: <strong>+100 ⭐, +5 🪙</strong></div>
+            <div>✦ Bölüm hedefi: <strong>+25 🪙</strong> ve sonraki kilit açılır</div>
           </div>
           <div style="margin-top:16px;" id="badgesList"></div>
         </aside>
@@ -244,18 +263,13 @@
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div><strong>ArtBlasT v65</strong> · Hazırlayan: <strong>Kaan Oral</strong></div>
-    <div>Handle: <code>@skyren_w</code> · Admin: <code>kaanorl_</code></div>
-  </footer>
-
   <div id="dragLayer"></div>
 
   <div class="modal-backdrop hidden" id="adminAuthModal">
     <div class="modal" style="max-width:440px;">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">Admin Girişi</h3>
-        <button class="btn" id="btnCloseAdminAuth">Kapat</button>
+        <h3 style="margin:0;">🔐 Admin Girişi</h3>
+        <button class="btn" id="btnCloseAdminAuth">✕</button>
       </div>
       <p class="level-meta" style="margin-top:0;">Bu panel yalnızca yetkili admin hesabı içindir.</p>
       <div class="field">
@@ -266,23 +280,23 @@
         <label>Admin Kullanıcı Adı</label>
         <input type="text" id="authNickInput" placeholder="kaanorl_" />
       </div>
-      <button class="btn primary" id="btnVerifyAdmin">Giriş Yap</button>
+      <button class="btn primary" id="btnVerifyAdmin">✓ Giriş Yap</button>
     </div>
   </div>
 
   <div class="modal-backdrop hidden" id="adminModal">
     <div class="modal">
       <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
-        <h3 style="margin:0;">Admin Paneli (kaanorl_)</h3>
+        <h3 style="margin:0;">🛡️ Admin Paneli (kaanorl_)</h3>
         <div style="display:flex; gap:8px;">
-          <button class="btn" id="btnLogoutAdmin">Çıkış</button>
-          <button class="btn" id="btnCloseAdmin">Kapat</button>
+          <button class="btn" id="btnLogoutAdmin">⏏ Çıkış</button>
+          <button class="btn" id="btnCloseAdmin">✕</button>
         </div>
       </div>
       <div class="tabs">
-        <button class="btn tab-btn active" data-tab="config">Genel &amp; Bakım</button>
-        <button class="btn tab-btn" data-tab="players">Oyuncu Durumu</button>
-        <button class="btn tab-btn" data-tab="logs">Denetim Logları</button>
+        <button class="btn tab-btn active" data-tab="config">⚙️ Genel &amp; Bakım</button>
+        <button class="btn tab-btn" data-tab="players">👥 Oyuncu</button>
+        <button class="btn tab-btn" data-tab="logs">📜 Loglar</button>
       </div>
 
       <div id="tabConfig">
@@ -295,8 +309,8 @@
           <span>Bakım Modu Aktif (Aktif admin oturumu bypass eder)</span>
         </label>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
-          <button class="btn primary" id="btnSaveConfig">Kaydet</button>
-          <button class="btn" id="btnResetProgress">İlerlemeyi Sıfırla</button>
+          <button class="btn primary" id="btnSaveConfig">💾 Kaydet</button>
+          <button class="btn" id="btnResetProgress">♻️ İlerlemeyi Sıfırla</button>
         </div>
       </div>
 
@@ -312,30 +326,65 @@
 
   <div class="hidden" id="maintenanceScreen">
     <div class="maint-card">
-      <h2>Bakım Modu Aktif</h2>
+      <h2>🛠️ Bakım Modu Aktif</h2>
       <p style="color:var(--muted);">Sistem şu an güncelleniyor. Yetkili admin oturumu açıksa panelden kapatabilirsin.</p>
-      <button class="btn warn" id="btnMaintAdminOpen">Admin Girişi</button>
+      <button class="btn warn" id="btnMaintAdminOpen">🔐 Admin Girişi</button>
     </div>
   </div>
 
   <script>
+    const ART_THUMB_CACHE = {};
+    function makeLevelArtDataUrl(lvl) {
+      if (ART_THUMB_CACHE[lvl.id]) return ART_THUMB_CACHE[lvl.id];
+      const c = document.createElement("canvas");
+      c.width = 480; c.height = 300;
+      const ctx = c.getContext("2d");
+
+      const g = ctx.createLinearGradient(0, 0, 480, 300);
+      g.addColorStop(0, "#1a0d36");
+      g.addColorStop(0.55, lvl.color);
+      g.addColorStop(1, "#0b0718");
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, 480, 300);
+
+      ctx.globalAlpha = 0.22;
+      ctx.fillStyle = "#f5f2ff";
+      for (let i = 0; i < 6; i++) {
+        ctx.beginPath();
+        ctx.arc(70 + i * 72, 150 + Math.sin(i + lvl.id) * 42, 46, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.globalAlpha = 1;
+
+      ctx.fillStyle = "rgba(255,255,255,0.92)";
+      ctx.font = "700 28px 'Space Grotesk', sans-serif";
+      ctx.fillText(`#${lvl.id} ${lvl.title}`, 26, 240);
+      ctx.fillStyle = "rgba(245,242,255,0.8)";
+      ctx.font = "600 16px 'Plus Jakarta Sans', sans-serif";
+      ctx.fillText(`${lvl.category} · ${lvl.valueTitle}`, 26, 270);
+
+      const url = c.toDataURL("image/png");
+      ART_THUMB_CACHE[lvl.id] = url;
+      return url;
+    }
+
     const CAP_LEVELS = [
-      { id: 1, title: "Mavi PET Kapak", category: "Plastik · #1", color: "#0ea5e9", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
+      { id: 1, title: "Mavi PET Kapak", category: "Plastik · #1", color: "#3b82f6", valueTitle: "Sorumluluk", valueText: "Tek bir kapağı ayırmak bile deniz yaşamını korur." },
       { id: 2, title: "Yeşil Cam Kapağı", category: "Cam · Geri Kazanım", color: "#10b981", valueTitle: "Doğa Sevgisi", valueText: "Cam sonsuz kez dönüştürülebilir; doğaya iz bırakma." },
       { id: 3, title: "Kırmızı Şişe Kapağı", category: "HDPE · Ayırma", color: "#ef4444", valueTitle: "Paylaşım", valueText: "Okulda ve mahallede kurulan ortak kutular alışkanlık yaratır." },
-      { id: 4, title: "Gri Metal Kapak", category: "Metal · Alüminyum", color: "#94a3b8", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
+      { id: 4, title: "Mor Metal Kapak", category: "Metal · Alüminyum", color: "#a855f7", valueTitle: "Tutumluluk", valueText: "Geri dönüşüm enerjiden tasarruf sağlar." },
       { id: 5, title: "Sarı Karton Kapak", category: "Kompozit · Tetra", color: "#eab308", valueTitle: "Bilinç", valueText: "Ambalajı ezmeden ve temiz bırakarak sürece destek ol." },
       { id: 6, title: "Lacivert Bidon Kapağı", category: "Plastik · Temizlik", color: "#2563eb", valueTitle: "Güvenlik", valueText: "Kimyasal kaplarını ağzı kapalı teslim et." },
       { id: 7, title: "Turuncu Meyve Kapağı", category: "PP · Kapak", color: "#f97316", valueTitle: "Dayanışma", valueText: "Küçük adımlar büyük topluluk projelerine dönüşür." },
-      { id: 8, title: "Mor Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#8b5cf6", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
+      { id: 8, title: "Eflatun Kozmetik Kapağı", category: "Plastik · Ayrıştırma", color: "#9333ea", valueTitle: "Özen", valueText: "Her malzemenin kendi kutusuna gitmesi kaliteyi korur." },
       { id: 9, title: "Bakır Kavanoz Kapağı", category: "Çelik · Metal", color: "#c2410c", valueTitle: "Sabır", valueText: "Sıralı tamamlamak kalıcı öğrenmenin anahtarıdır." },
       { id: 10, title: "Açık Yeşil Su Kapağı", category: "Depozito · PET", color: "#22c55e", valueTitle: "Saygı", valueText: "Gelecek nesillere temiz su bırakmak ortak görevimiz." },
       { id: 11, title: "Siyah Yağ Kapağı", category: "Atık · Kontrol", color: "#475569", valueTitle: "Dürüstlük", valueText: "Atık yağları lavaboya dökmemek en temel kuraldır." },
       { id: 12, title: "Pembe Şişe Kapağı", category: "Koleksiyon · PP", color: "#ec4899", valueTitle: "Emek", valueText: "Toplanan her kapak bir emeğin karşılığıdır." },
       { id: 13, title: "Turkuaz Termos Kapağı", category: "Yeniden Kullanım", color: "#06b6d4", valueTitle: "Sadelik", valueText: "Tek kullanımlık yerine tekrar kullanılabilir olanı seç." },
       { id: 14, title: "Altın Teneke Kapağı", category: "Metal · Pres", color: "#f59e0b", valueTitle: "İş Birliği", valueText: "Birlikte üretmek bireysel çabadan daha güçlüdür." },
-      { id: 15, title: "Beyaz Kutu Kapağı", category: "Sınıflı · PP", color: "#cbd5e1", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
-      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#14b8a6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
+      { id: 15, title: "Leylak Kutu Kapağı", category: "Sınıflı · PP", color: "#c084fc", valueTitle: "Düzen", valueText: "Sınıflandırma hatayı azaltır, geri kazanımı hızlandırır." },
+      { id: 16, title: "TÜBİTAK Karma Set", category: "Final · Geri Dönüşüm", color: "#8b5cf6", valueTitle: "Vatandaşlık", valueText: "Sürdürülebilir yaşam bir proje değil, kültürdür." }
     ];
 
     const BLOCK_SHAPES = [
@@ -348,7 +397,7 @@
       [[0, 0], [0, 1], [1, 0], [1, 1]]
     ];
 
-    const STORAGE_KEY = "artblast_v65_state";
+    const STORAGE_KEY = "artblast_v65_purple_state";
     const ADMIN_EMAIL = "arif.kaan.oral2010@gmail.com";
     const ADMIN_HANDLE = "kaanorl_";
 
@@ -369,9 +418,7 @@
       logs: []
     };
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    }
+    function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
 
     function loadState() {
       try {
@@ -581,7 +628,7 @@
       CAP_LEVELS.slice(0, 3).forEach(lvl => {
         const div = document.createElement("div");
         div.className = "preview-item";
-        div.innerHTML = `<div class="cap" style="--c:${lvl.color}"></div><strong>${lvl.title}</strong><span class="level-meta">${lvl.valueTitle}</span>`;
+        div.innerHTML = `<img class="preview-thumb" src="${makeLevelArtDataUrl(lvl)}" alt="${lvl.title}" /><strong>${lvl.title}</strong><span class="level-meta">✦ ${lvl.valueTitle}</span>`;
         wrap.appendChild(div);
       });
     }
@@ -595,19 +642,17 @@
         const card = document.createElement("div");
         card.className = "level-card" + (locked ? " locked" : "");
         card.innerHTML = `
-          <div class="level-top">
-            <div class="cap" style="--c:${lvl.color}"></div>
-            <div>
-              <strong>${lvl.id}. ${lvl.title}</strong>
-              <div class="level-meta">${lvl.category}</div>
-            </div>
+          <img class="level-thumb" src="${makeLevelArtDataUrl(lvl)}" alt="${lvl.title}" />
+          <div>
+            <strong>${lvl.id}. ${lvl.title}</strong>
+            <div class="level-meta">${lvl.category}</div>
           </div>
-          <span class="tag ${done ? "done" : ""}">${done ? "Tamamlandı" : locked ? "Kilitli" : "Açık · " + lvl.valueTitle}</span>
+          <span class="tag ${done ? "done" : ""}">${done ? "🏅 Tamamlandı" : locked ? "🔒 Kilitli" : "✦ " + lvl.valueTitle}</span>
         `;
         if (!locked) card.addEventListener("click", () => openLevel(lvl.id));
         grid.appendChild(card);
       });
-      document.getElementById("progressSummary").textContent = `${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
+      document.getElementById("progressSummary").textContent = `🏅 ${state.completed.length} / ${CAP_LEVELS.length} Tamamlandı`;
     }
 
     function renderBoardOnly() {
@@ -647,7 +692,7 @@
             renderTrayOnly();
           });
         } else {
-          slot.innerHTML = `<span class="level-meta">Kullanıldı</span>`;
+          slot.innerHTML = `<span class="level-meta">✓ Kullanıldı</span>`;
         }
         tray.appendChild(slot);
       });
@@ -660,15 +705,15 @@
 
       const ann = document.getElementById("announcementBar");
       if (state.config.announcement) {
-        ann.textContent = `Duyuru: ${state.config.announcement}`;
+        ann.textContent = `📢 Duyuru: ${state.config.announcement}`;
         ann.classList.remove("hidden");
       } else {
         ann.classList.add("hidden");
       }
 
-      document.getElementById("hudNick").textContent = `Rumuz: ${state.nick}`;
-      document.getElementById("hudScore").textContent = `Puan: ${state.score}`;
-      document.getElementById("hudTokens").textContent = `Jeton: ${state.tokens}`;
+      document.getElementById("hudNick").textContent = `👤 ${state.nick}`;
+      document.getElementById("hudScore").textContent = `⭐ ${state.score}`;
+      document.getElementById("hudTokens").textContent = `🪙 ${state.tokens}`;
 
       document.getElementById("startScreen").classList.toggle("hidden", state.screen !== "start");
       document.getElementById("selectScreen").classList.toggle("hidden", state.screen !== "select");
@@ -678,20 +723,20 @@
       if (state.screen === "select") renderLevels();
       if (state.screen === "game") {
         const lvl = CAP_LEVELS.find(x => x.id === state.activeLevelId) || CAP_LEVELS[0];
-        document.getElementById("activeLevelTitle").textContent = `${lvl.id}. ${lvl.title}`;
-        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} puan`;
-        document.getElementById("boardUnderlay").style.color = lvl.color;
-        document.getElementById("valueTitle").textContent = `${lvl.valueTitle} (Değerler Eğitimi)`;
+        document.getElementById("activeLevelTitle").textContent = `✦ ${lvl.id}. ${lvl.title}`;
+        document.getElementById("activeLevelMeta").textContent = `${lvl.category} · Hedef: ${lvl.id * 250} ⭐`;
+        document.getElementById("boardUnderlay").src = makeLevelArtDataUrl(lvl);
+        document.getElementById("valueTitle").textContent = `🌱 ${lvl.valueTitle}`;
         document.getElementById("valueText").textContent = lvl.valueText;
         document.getElementById("badgesList").innerHTML = state.completed.length
-          ? `<strong>Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
+          ? `<strong>🏅 Rozetler:</strong> ${state.completed.map(id => `<span class="tag done" style="margin:2px;">#${id}</span>`).join(" ")}`
           : `<span class="level-meta">Henüz rozet kazanılmadı.</span>`;
         renderBoardOnly();
         renderTrayOnly();
       }
 
       document.getElementById("playerSummaryBox").textContent =
-        `${state.nick} — Puan: ${state.score}, Jeton: ${state.tokens}, Açık Bölüm: ${state.unlockedLevel}/16, Admin: ${isAdminAuthenticated() ? ADMIN_HANDLE : "Kapalı"}`;
+        `${state.nick} — ⭐ ${state.score}, 🪙 ${state.tokens}, Açık Bölüm: ${state.unlockedLevel}/16, Admin: ${isAdminAuthenticated() ? ADMIN_HANDLE : "Kapalı"}`;
       document.getElementById("adminLogsBox").innerHTML = state.logs.length
         ? state.logs.map(l => `<div class="log-row">${l}</div>`).join("")
         : `<div class="log-row">Henüz kayıt yok.</div>`;
