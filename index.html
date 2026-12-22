@@ -19,6 +19,7 @@
       --accent-2: #f59e0b;
       --ok: #10b981;
       --err: #ef4444;
+      --warn: #f59e0b;
     }
 
     * {
@@ -55,7 +56,7 @@
       justify-content: space-between;
       gap: 12px;
       padding: 14px 18px;
-      background: rgba(16, 24, 43, 0.85);
+      background: rgba(16, 24, 43, 0.88);
       border-bottom: 1px solid var(--line);
       backdrop-filter: blur(10px);
       position: sticky;
@@ -66,10 +67,9 @@
     .brand { display: flex; flex-direction: column; gap: 2px; }
     .brand-title { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
     .brand-sub { font-size: 12px; color: var(--muted); }
-
     .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 
-    button, input, textarea {
+    button, input, textarea, select {
       font-family: inherit;
       color: var(--text);
     }
@@ -86,10 +86,12 @@
       font-weight: 600;
       cursor: pointer;
     }
-    .btn:hover { border-color: rgba(167, 139, 250, 0.6); }
+    .btn:hover { border-color: rgba(167, 139, 250, 0.65); }
     .btn.primary { background: var(--accent); border-color: transparent; }
     .btn.gold { background: var(--accent-2); color: #0b1020; border-color: transparent; }
+    .btn.ok { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); }
     .btn.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); }
+    .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
 
     .container { max-width: 1260px; margin: 0 auto; padding: 18px; }
 
@@ -125,6 +127,7 @@
     }
     .card:hover { transform: translateY(-2px); border-color: rgba(167, 139, 250, 0.65); }
     .card.locked { opacity: 0.72; }
+    .card.featured { border-color: var(--accent-2); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
     .card-thumb {
       width: 100%;
       aspect-ratio: 4 / 3;
@@ -139,18 +142,19 @@
       border-radius: 999px;
       font-size: 11px;
       font-weight: 700;
-      background: rgba(7, 11, 20, 0.82);
+      background: rgba(7, 11, 20, 0.84);
       border: 1px solid var(--line);
     }
     .badge.num { left: 8px; }
     .badge.grid { right: 8px; }
+    .badge.feat { left: 8px; top: 34px; background: rgba(245, 158, 11, 0.9); color: #0b1020; border-color: transparent; }
     .lock-overlay {
       position: absolute;
       inset: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      background: rgba(7, 11, 20, 0.55);
+      background: rgba(7, 11, 20, 0.56);
       font-weight: 700;
       font-size: 13px;
       pointer-events: none;
@@ -178,9 +182,7 @@
       gap: 18px;
       align-items: start;
     }
-    @media (max-width: 900px) {
-      .game-layout { grid-template-columns: 1fr; }
-    }
+    @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } }
 
     .board-wrap {
       background: var(--panel);
@@ -203,7 +205,6 @@
       25% { transform: translateX(-7px); }
       75% { transform: translateX(7px); }
     }
-
     .board-ghost {
       position: absolute;
       inset: 0;
@@ -219,9 +220,7 @@
       display: grid;
       pointer-events: none;
     }
-    .board-cell {
-      border: 1px solid rgba(255, 255, 255, 0.08);
-    }
+    .board-cell { border: 1px solid rgba(255, 255, 255, 0.08); }
     .placed-piece {
       position: absolute;
       background-repeat: no-repeat;
@@ -238,7 +237,6 @@
       flex-direction: column;
       gap: 12px;
     }
-
     .ref-box {
       display: flex;
       align-items: center;
@@ -277,20 +275,9 @@
       touch-action: none;
     }
     .tray-piece.selected { border-color: var(--accent-2); box-shadow: 0 0 0 2px rgba(245, 158, 11, 0.35); }
+    .controls-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
 
-    .controls-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    #dragLayer {
-      position: fixed;
-      inset: 0;
-      pointer-events: none;
-      z-index: 900;
-    }
+    #dragLayer { position: fixed; inset: 0; pointer-events: none; z-index: 900; }
     .drag-piece {
       position: fixed;
       border-radius: 10px;
@@ -304,7 +291,7 @@
     .modal {
       position: fixed;
       inset: 0;
-      background: rgba(2, 6, 23, 0.82);
+      background: rgba(2, 6, 23, 0.84);
       display: flex;
       align-items: center;
       justify-content: center;
@@ -312,7 +299,7 @@
       z-index: 999;
     }
     .modal-card {
-      width: min(540px, 100%);
+      width: min(780px, 100%);
       background: var(--panel);
       border: 1px solid var(--line);
       border-radius: 16px;
@@ -320,17 +307,42 @@
       display: flex;
       flex-direction: column;
       gap: 12px;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
     }
     .field {
       width: 100%;
-      padding: 10px 12px;
+      padding: 9px 12px;
       border-radius: 10px;
       border: 1px solid var(--line);
       background: #0b1020;
-      font-size: 14px;
+      font-size: 13px;
     }
+    .tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
+    .tab-btn {
+      padding: 7px 12px;
+      border-radius: 9px;
+      border: 1px solid var(--line);
+      background: #0b1020;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .tab-btn.active { background: var(--accent); border-color: transparent; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
+    .art-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
+    .art-row {
+      background: #0b1020;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+    }
+
     .status-msg { font-size: 13px; color: var(--muted); min-height: 18px; }
     .banner {
       position: fixed;
@@ -338,14 +350,36 @@
       left: 50%;
       transform: translateX(-50%);
       background: #1e1b4b;
-      border: 1px solid rgba(167, 139, 250, 0.55);
+      border: 1px solid rgba(167, 139, 250, 0.65);
       padding: 10px 16px;
       border-radius: 999px;
       font-size: 13px;
       z-index: 950;
+      max-width: 92vw;
+      text-align: center;
     }
-    table { width: 100%; border-collapse: collapse; font-size: 13px; }
-    th, td { padding: 8px; border-bottom: 1px solid var(--line); text-align: left; }
+    .banner.warn { background: #451a03; border-color: rgba(245, 158, 11, 0.8); }
+    .banner.event { background: #064e3b; border-color: rgba(16, 185, 129, 0.8); }
+
+    .maint-screen {
+      position: fixed;
+      inset: 0;
+      background: rgba(7, 11, 20, 0.96);
+      z-index: 1200;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 12px;
+      padding: 24px;
+    }
+
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
+    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .pill.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
+    .pill.err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
   </style>
 </head>
 <body>
@@ -373,7 +407,7 @@
         <svg width="18" height="18"><use href="#ic-spark"/></svg>
         <span>ArtBlasT</span>
       </div>
-      <div class="brand-sub" id="topStats">Puan: 0 · Jeton: 100 · Sıralı koleksiyon</div>
+      <div class="brand-sub" id="topStats">Puan: 0 · Jeton: 100 · Açık: 1/16</div>
     </div>
     <div class="actions">
       <button class="btn hidden" id="btnBackMenu"><svg width="15" height="15"><use href="#ic-back"/></svg>Galeri</button>
@@ -435,54 +469,109 @@
   <div id="dragLayer"></div>
   <div id="liveBanner" class="banner hidden"></div>
 
+  <div id="maintenanceScreen" class="maint-screen hidden">
+    <h2 style="margin:0;">Bakım Modu</h2>
+    <p id="maintenanceText" style="margin:0;color:var(--muted);max-width:460px;">Bakım çalışması sürüyor.</p>
+    <button class="btn primary" id="btnMaintAdmin">Admin Girişi</button>
+  </div>
+
   <div id="adminModal" class="modal hidden">
     <div class="modal-card">
       <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Admin Paneli</strong>
-        <button class="btn" id="closeAdmin">Kapat</button>
+        <strong>Admin Paneli · v65</strong>
+        <div style="display:flex;gap:6px;">
+          <button class="btn sm hidden" id="btnAdminLogout">Çıkış Yap</button>
+          <button class="btn sm" id="closeAdmin">Kapat</button>
+        </div>
       </div>
+
       <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px;">
         <input class="field" id="adminName" value="kaanorl_" readonly />
         <input class="field" id="adminPass" type="password" placeholder="Admin şifresi" />
         <button class="btn gold" id="btnAdminLogin">Giriş Yap</button>
       </div>
-      <div id="adminPanelBox" class="hidden" style="display:flex;flex-direction:column;gap:10px;">
-        <input class="field" id="announceInput" placeholder="Canlı duyuru metni" />
-        <div style="display:flex;gap:8px;align-items:center;">
-          <input class="field" id="tokensInput" type="number" placeholder="İpucu jetonu" />
-          <label style="display:flex;gap:6px;align-items:center;white-space:nowrap;">
-            <input type="checkbox" id="maintenanceCheck" /> Bakım
-          </label>
-          <button class="btn gold" id="btnSaveConfig">Kaydet</button>
+
+      <div id="adminPanelBox" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="live">Canlı & Ayar</button>
+          <button class="tab-btn" data-tab="players">Oyuncular</button>
+          <button class="tab-btn" data-tab="arts">Eserler</button>
+          <button class="tab-btn" data-tab="logs">Denetim Kaydı</button>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <input class="field" id="targetNick" placeholder="Hedef rumuz" style="flex:1;min-width:140px;" />
-          <input class="field" id="targetScore" type="number" value="0" style="width:95px;" />
-          <button class="btn" id="btnSetScore">Puan Yaz</button>
-          <button class="btn danger" id="btnBanUser">Banla</button>
+
+        <div id="tab-live" class="tab-pane" style="display:flex;flex-direction:column;gap:10px;">
+          <div class="grid-2">
+            <input class="field" id="announceInput" placeholder="Canlı duyuru metni" />
+            <select class="field" id="announceType">
+              <option value="info">Bilgi (Mor)</option>
+              <option value="warn">Uyarı (Amber)</option>
+              <option value="event">Etkinlik (Yeşil)</option>
+            </select>
+          </div>
+          <div class="grid-2">
+            <input class="field" id="tokensInput" type="number" placeholder="Varsayılan jeton" />
+            <input class="field" id="hintCostInput" type="number" placeholder="İpucu maliyeti" />
+            <select class="field" id="featuredArtSelect"></select>
+            <input class="field" id="maintenanceMsgInput" placeholder="Bakım mesajı" />
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <label style="display:flex;gap:6px;align-items:center;font-size:13px;">
+              <input type="checkbox" id="maintenanceCheck" /> Bakım Modu Aktif
+            </label>
+            <button class="btn gold" id="btnSaveConfig">Supabase'e Kaydet</button>
+            <button class="btn" id="btnClearAnnounce">Duyuruyu Temizle</button>
+          </div>
         </div>
-        <div id="adminPlayers"></div>
-        <button class="btn" id="btnAdminLogout">Çıkış Yap</button>
+
+        <div id="tab-players" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input class="field" id="playerSearch" placeholder="Rumuz ara..." style="flex:1;min-width:160px;" />
+            <select class="field" id="playerFilter" style="width:140px;">
+              <option value="all">Tümü</option>
+              <option value="active">Aktif</option>
+              <option value="banned">Banlı</option>
+            </select>
+            <button class="btn" id="btnRefreshPlayers">Yenile</button>
+            <button class="btn" id="btnExportCsv">CSV İndir</button>
+          </div>
+          <div id="adminPlayers"></div>
+        </div>
+
+        <div id="tab-arts" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <button class="btn ok" id="btnUnlockAll">Tüm Eserleri Aç</button>
+            <button class="btn danger" id="btnLockReset">Kilidi 1'e Sıfırla</button>
+          </div>
+          <div class="art-list" id="adminArtsList"></div>
+        </div>
+
+        <div id="tab-logs" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
+          <div style="display:flex;gap:8px;">
+            <button class="btn" id="btnRefreshLogs">Logları Yenile</button>
+          </div>
+          <div id="adminLogs"></div>
+        </div>
       </div>
+
       <div class="status-msg" id="adminStatus"></div>
     </div>
   </div>
 
   <div id="lbModal" class="modal hidden">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width:520px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong>Sıralama</strong>
-        <button class="btn" id="closeLb">Kapat</button>
+        <button class="btn sm" id="closeLb">Kapat</button>
       </div>
       <div id="lbBody">Yükleniyor...</div>
     </div>
   </div>
 
   <div id="helpModal" class="modal hidden">
-    <div class="modal-card">
+    <div class="modal-card" style="max-width:520px;">
       <div style="display:flex;justify-content:space-between;align-items:center;">
         <strong>Nasıl Oynanır?</strong>
-        <button class="btn" id="closeHelp">Kapat</button>
+        <button class="btn sm" id="closeHelp">Kapat</button>
       </div>
       <p style="margin:0;color:var(--muted);font-size:14px;">
         1. Galeriden açık olan eseri seç.<br />
@@ -493,9 +582,9 @@
   </div>
 
   <script>
-    const VER = 'v=64';
-    const STORAGE_KEY = 'artblast_v64';
-    const LB_KEY = 'artblast_lb_v64';
+    const VER = 'v=65';
+    const STORAGE_KEY = 'artblast_v65';
+    const LB_KEY = 'artblast_lb_v65';
     const SUPABASE_URL = 'https://cshumbnnxytfymwlyfcu.supabase.co';
     const SUPABASE_KEY = 'sb_publishable_E0in75i7b61TrIl-IvkFkQ_FtxzRapn';
     const ADMIN_EMAIL = 'arif.kaan.oral2010@gmail.com';
@@ -527,6 +616,7 @@
       nick: 'Oyuncu',
       score: 0,
       tokens: 100,
+      hintCost: 15,
       unlocked: 1,
       completed: [],
       sound: true,
@@ -534,6 +624,16 @@
     });
 
     let state = loadState();
+    let configState = {
+      announcement: '',
+      announcement_type: 'info',
+      maintenance: false,
+      maintenance_msg: 'Bakım çalışması sürüyor.',
+      default_tokens: 100,
+      hint_cost: 15,
+      featured_painting: null
+    };
+    let playersCache = [];
     let currentPainting = null;
     let trayPieces = [];
     let placedPieces = {};
@@ -585,8 +685,55 @@
     }
 
     function updateTopbar() {
+      const cost = configState.hint_cost || state.hintCost || 15;
+      document.getElementById('btnHint').textContent = `İpucu (-${cost})`;
       document.getElementById('topStats').textContent =
         `Puan: ${state.score} · Jeton: ${state.tokens} · Açık: ${state.unlocked}/${PAINTINGS.length}`;
+    }
+
+    function applyConfigUI() {
+      const banner = document.getElementById('liveBanner');
+      if (configState.announcement) {
+        banner.textContent = configState.announcement;
+        banner.className = `banner ${configState.announcement_type || 'info'}`;
+      } else {
+        banner.className = 'banner hidden';
+      }
+
+      const maint = document.getElementById('maintenanceScreen');
+      document.getElementById('maintenanceText').textContent =
+        configState.maintenance_msg || 'Bakım çalışması sürüyor.';
+      maint.classList.toggle('hidden', !configState.maintenance);
+
+      document.getElementById('announceInput').value = configState.announcement || '';
+      document.getElementById('announceType').value = configState.announcement_type || 'info';
+      document.getElementById('tokensInput').value = configState.default_tokens ?? 100;
+      document.getElementById('hintCostInput').value = configState.hint_cost ?? 15;
+      document.getElementById('maintenanceMsgInput').value = configState.maintenance_msg || '';
+      document.getElementById('maintenanceCheck').checked = Boolean(configState.maintenance);
+      document.getElementById('featuredArtSelect').value = configState.featured_painting ?? '';
+
+      updateTopbar();
+      renderGallery();
+    }
+
+    async function loadConfig() {
+      if (!sb) return applyConfigUI();
+      const { data } = await sb.from('site_config').select('*').eq('id', 1).maybeSingle();
+      if (data) configState = { ...configState, ...data };
+      applyConfigUI();
+    }
+
+    function subscribeRealtime() {
+      if (!sb || !sb.channel) return;
+      sb.channel('artblast-config')
+        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config' }, payload => {
+          if (payload.new) {
+            configState = { ...configState, ...payload.new };
+            applyConfigUI();
+          }
+        })
+        .subscribe();
     }
 
     function showSection(id) {
@@ -601,8 +748,9 @@
       grid.innerHTML = '';
       PAINTINGS.forEach(p => {
         const locked = p.id > state.unlocked;
+        const featured = Number(configState.featured_painting) === p.id;
         const card = document.createElement('div');
-        card.className = `card ${locked ? 'locked' : ''}`;
+        card.className = `card ${locked ? 'locked' : ''} ${featured ? 'featured' : ''}`;
         const img = document.createElement('img');
         img.className = 'card-thumb';
         img.alt = p.title;
@@ -611,6 +759,7 @@
         card.innerHTML = `
           <span class="badge num">${p.id}</span>
           <span class="badge grid">${p.grid}×${p.grid}</span>
+          ${featured ? '<span class="badge feat">Haftanın Eseri</span>' : ''}
           ${locked ? '<div class="lock-overlay">Kilitli</div>' : ''}
           <div class="card-body">
             <div class="card-title">${p.title}</div>
@@ -619,10 +768,7 @@
         `;
         card.prepend(img);
         card.addEventListener('click', () => {
-          if (locked) {
-            beep(180, 0.14);
-            return;
-          }
+          if (locked) return beep(180, 0.14);
           openPainting(p);
         });
         grid.appendChild(card);
@@ -677,8 +823,7 @@
       board.querySelectorAll('.placed-piece').forEach(el => el.remove());
 
       const placedCount = Object.keys(placedPieces).length;
-      document.getElementById('refCoverMeta').textContent =
-        `${p.artist} · ${placedCount}/${n * n} parça`;
+      document.getElementById('refCoverMeta').textContent = `${p.artist} · ${placedCount}/${n * n} parça`;
 
       Object.keys(placedPieces).forEach(key => {
         const idx = Number(key);
@@ -718,9 +863,7 @@
           state.completed.push(p.id);
           state.score += 100;
           state.tokens += 20;
-          if (p.id === state.unlocked && state.unlocked < PAINTINGS.length) {
-            state.unlocked += 1;
-          }
+          if (p.id === state.unlocked && state.unlocked < PAINTINGS.length) state.unlocked += 1;
           saveState();
           syncLeaderboard();
         }
@@ -759,7 +902,6 @@
       const layer = document.getElementById('dragLayer');
       layer.innerHTML = '';
       layer.appendChild(ghost);
-
       document.body.classList.add('is-dragging');
       dragState = { pieceIdx, size, ghost };
     }
@@ -818,10 +960,11 @@
 
     document.getElementById('btnHint').addEventListener('click', () => {
       if (!currentPainting || !trayPieces.length) return;
-      if (state.tokens < 15) return alert('Yeterli jeton yok.');
+      const cost = configState.hint_cost || state.hintCost || 15;
+      if (state.tokens < cost) return alert('Yeterli jeton yok.');
       const pieceIdx = trayPieces[0];
       historyStack.push({ pieceIdx, prevPlaced: { ...placedPieces }, prevTray: [...trayPieces] });
-      state.tokens -= 15;
+      state.tokens -= cost;
       placedPieces[pieceIdx] = true;
       trayPieces = trayPieces.filter(x => x !== pieceIdx);
       beep(620, 0.1);
@@ -853,15 +996,9 @@
     document.getElementById('btnLeaderboard').addEventListener('click', async () => {
       document.getElementById('lbModal').classList.remove('hidden');
       const body = document.getElementById('lbBody');
-      if (!sb) {
-        body.textContent = 'Supabase bağlantısı yok.';
-        return;
-      }
-      const { data, error } = await sb.from('leaderboard').select('nick,score,banned').order('score', { ascending: false }).limit(20);
-      if (error) {
-        body.textContent = `Sıralama alınamadı: ${error.message}`;
-        return;
-      }
+      if (!sb) return (body.textContent = 'Supabase bağlantısı yok.');
+      const { data, error } = await sb.from('leaderboard').select('nick,score,banned').order('score', { ascending: false }).limit(25);
+      if (error) return (body.textContent = `Sıralama alınamadı: ${error.message}`);
       const rows = (data || []).filter(r => !r.banned);
       body.innerHTML = `<table><thead><tr><th>#</th><th>Rumuz</th><th>Puan</th></tr></thead><tbody>${
         rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.nick}</td><td>${r.score}</td></tr>`).join('')
@@ -877,89 +1014,247 @@
       } catch {}
     }
 
-    document.getElementById('btnAdmin').addEventListener('click', async () => {
+    async function writeAuditLog(action, target = null, detail = {}) {
+      if (!sb) return;
+      try {
+        const { data } = await sb.auth.getUser();
+        const email = data?.user?.email || ADMIN_EMAIL;
+        await sb.from('admin_logs').insert({ admin_email: email, action, target, detail });
+      } catch {}
+    }
+
+    function populateFeaturedSelect() {
+      const sel = document.getElementById('featuredArtSelect');
+      sel.innerHTML = '<option value="">Haftanın Eseri: Yok</option>' +
+        PAINTINGS.map(p => `<option value="${p.id}">${p.id}. ${p.title}</option>`).join('');
+      sel.value = configState.featured_painting ?? '';
+    }
+
+    function switchAdminTab(tab) {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
+      if (tab === 'players') loadAdminPlayers();
+      if (tab === 'arts') renderAdminArts();
+      if (tab === 'logs') loadAdminLogs();
+    }
+
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+    });
+
+    async function openAdminModal() {
       document.getElementById('adminModal').classList.remove('hidden');
+      populateFeaturedSelect();
       if (!sb) {
         document.getElementById('adminStatus').textContent = 'Supabase anahtarı tanımlı değil.';
         return;
       }
       const { data } = await sb.auth.getSession();
-      const logged = Boolean(data?.session);
+      const userEmail = data?.session?.user?.email;
+      const logged = Boolean(data?.session && userEmail === ADMIN_EMAIL);
       document.getElementById('adminLoginBox').classList.toggle('hidden', logged);
       document.getElementById('adminPanelBox').classList.toggle('hidden', !logged);
-      if (logged) loadAdminPlayers();
-    });
+      document.getElementById('btnAdminLogout').classList.toggle('hidden', !logged);
+      if (logged) {
+        applyConfigUI();
+        switchAdminTab('live');
+      }
+    }
+
+    document.getElementById('btnAdmin').addEventListener('click', openAdminModal);
+    document.getElementById('btnMaintAdmin').addEventListener('click', openAdminModal);
     document.getElementById('closeAdmin').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
 
     document.getElementById('btnAdminLogin').addEventListener('click', async () => {
       if (!sb) return alert('Supabase anahtarı tanımlı değil.');
       const password = document.getElementById('adminPass').value;
-      const { error } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
-      if (error) {
-        document.getElementById('adminStatus').textContent = error.message;
+      const { data, error } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
+      if (error || data?.user?.email !== ADMIN_EMAIL) {
+        document.getElementById('adminStatus').textContent = error?.message || 'Yetkisiz hesap.';
         return;
       }
       document.getElementById('adminLoginBox').classList.add('hidden');
       document.getElementById('adminPanelBox').classList.remove('hidden');
+      document.getElementById('btnAdminLogout').classList.remove('hidden');
       document.getElementById('adminStatus').textContent = 'Giriş başarılı.';
-      loadAdminPlayers();
+      await loadConfig();
+      switchAdminTab('live');
     });
 
     document.getElementById('btnAdminLogout').addEventListener('click', async () => {
       if (sb) await sb.auth.signOut();
       document.getElementById('adminPanelBox').classList.add('hidden');
+      document.getElementById('btnAdminLogout').classList.add('hidden');
       document.getElementById('adminLoginBox').classList.remove('hidden');
+    });
+
+    async function saveConfigPayload(overrides = {}) {
+      const payload = {
+        id: 1,
+        announcement: document.getElementById('announceInput').value.trim(),
+        announcement_type: document.getElementById('announceType').value,
+        default_tokens: Number(document.getElementById('tokensInput').value || 100),
+        hint_cost: Math.max(1, Number(document.getElementById('hintCostInput').value || 15)),
+        maintenance_msg: document.getElementById('maintenanceMsgInput').value.trim() || 'Bakım çalışması sürüyor.',
+        maintenance: document.getElementById('maintenanceCheck').checked,
+        featured_painting: document.getElementById('featuredArtSelect').value ? Number(document.getElementById('featuredArtSelect').value) : null,
+        updated_at: new Date().toISOString(),
+        ...overrides
+      };
+      if (!sb) return;
+      const { error } = await sb.from('site_config').upsert(payload, { onConflict: 'id' });
+      if (error) {
+        document.getElementById('adminStatus').textContent = `Kaydedilemedi: ${error.message}`;
+        return;
+      }
+      configState = { ...configState, ...payload };
+      applyConfigUI();
+      await writeAuditLog('config_update', 'site_config', payload);
+      document.getElementById('adminStatus').textContent = 'Canlı ayarlar Supabase’e kaydedildi.';
+    }
+
+    document.getElementById('btnSaveConfig').addEventListener('click', () => saveConfigPayload());
+    document.getElementById('btnClearAnnounce').addEventListener('click', () => {
+      document.getElementById('announceInput').value = '';
+      saveConfigPayload({ announcement: '' });
     });
 
     async function loadAdminPlayers() {
       const box = document.getElementById('adminPlayers');
       if (!sb) return;
-      const { data, error } = await sb.from('leaderboard').select('nick,score,banned').order('score', { ascending: false }).limit(20);
-      if (error) {
-        box.textContent = `Oyuncular alınamadı: ${error.message}`;
-        return;
-      }
-      box.innerHTML = `<table><thead><tr><th>Rumuz</th><th>Puan</th><th>Durum</th></tr></thead><tbody>${
-        (data || []).map(r => `<tr><td>${r.nick}</td><td>${r.score}</td><td>${r.banned ? 'Banlı' : 'Aktif'}</td></tr>`).join('')
+      const { data, error } = await sb.from('leaderboard').select('nick,score,banned').order('score', { ascending: false }).limit(100);
+      if (error) return (box.textContent = `Oyuncular alınamadı: ${error.message}`);
+      playersCache = data || [];
+      renderAdminPlayersTable();
+    }
+
+    function renderAdminPlayersTable() {
+      const q = document.getElementById('playerSearch').value.trim().toLowerCase();
+      const filter = document.getElementById('playerFilter').value;
+      const rows = playersCache.filter(r => {
+        if (q && !String(r.nick).toLowerCase().includes(q)) return false;
+        if (filter === 'active' && r.banned) return false;
+        if (filter === 'banned' && !r.banned) return false;
+        return true;
+      });
+      const box = document.getElementById('adminPlayers');
+      box.innerHTML = `<table><thead><tr><th>Rumuz</th><th>Puan</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>${
+        rows.map(r => `
+          <tr>
+            <td>${r.nick}</td>
+            <td><input class="field" data-score-nick="${r.nick}" type="number" value="${r.score}" style="width:86px;padding:5px 8px;" /></td>
+            <td><span class="pill ${r.banned ? 'err' : 'ok'}">${r.banned ? 'Banlı' : 'Aktif'}</span></td>
+            <td style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn sm" onclick="adminAdjustScore('${r.nick}', 50)">+50</button>
+              <button class="btn sm" onclick="adminAdjustScore('${r.nick}', -50)">-50</button>
+              <button class="btn sm ok" onclick="adminSaveRowScore('${r.nick}')">Kaydet</button>
+              <button class="btn sm ${r.banned ? 'ok' : 'danger'}" onclick="adminToggleBan('${r.nick}', ${!r.banned})">${r.banned ? 'Ban Aç' : 'Banla'}</button>
+              <button class="btn sm danger" onclick="adminDeletePlayer('${r.nick}')">Sil</button>
+            </td>
+          </tr>
+        `).join('')
       }</tbody></table>`;
     }
 
-    document.getElementById('btnSetScore').addEventListener('click', async () => {
-      if (!sb) return;
-      const nick = document.getElementById('targetNick').value.trim();
-      const score = Number(document.getElementById('targetScore').value || 0);
+    window.adminSaveRowScore = async (nick) => {
+      const input = document.querySelector(`[data-score-nick="${nick}"]`);
+      const score = Number(input?.value || 0);
       const { error } = await sb.from('leaderboard').update({ score }).eq('nick', nick);
-      document.getElementById('adminStatus').textContent = error ? error.message : 'Puan güncellendi.';
+      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} puanı ${score} yapıldı.`;
+      await writeAuditLog('score_set', nick, { score });
       loadAdminPlayers();
+    };
+
+    window.adminAdjustScore = async (nick, delta) => {
+      const row = playersCache.find(r => r.nick === nick);
+      const score = Math.max(0, Number(row?.score || 0) + delta);
+      const { error } = await sb.from('leaderboard').update({ score }).eq('nick', nick);
+      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} puanı ${score} oldu.`;
+      await writeAuditLog('score_delta', nick, { delta, score });
+      loadAdminPlayers();
+    };
+
+    window.adminToggleBan = async (nick, banned) => {
+      const { error } = await sb.from('leaderboard').update({ banned }).eq('nick', nick);
+      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} ${banned ? 'banlandı' : 'banı açıldı'}.`;
+      await writeAuditLog(banned ? 'ban' : 'unban', nick);
+      loadAdminPlayers();
+    };
+
+    window.adminDeletePlayer = async (nick) => {
+      if (!confirm(`${nick} kaydı silinsin mi?`)) return;
+      const { error } = await sb.from('leaderboard').delete().eq('nick', nick);
+      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} silindi.`;
+      await writeAuditLog('delete_player', nick);
+      loadAdminPlayers();
+    };
+
+    document.getElementById('playerSearch').addEventListener('input', renderAdminPlayersTable);
+    document.getElementById('playerFilter').addEventListener('change', renderAdminPlayersTable);
+    document.getElementById('btnRefreshPlayers').addEventListener('click', loadAdminPlayers);
+
+    document.getElementById('btnExportCsv').addEventListener('click', () => {
+      const lines = ['nick,score,banned', ...playersCache.map(r => `${r.nick},${r.score},${Boolean(r.banned)}`)];
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'artblast-leaderboard.csv';
+      a.click();
+      URL.revokeObjectURL(url);
     });
 
-    document.getElementById('btnBanUser').addEventListener('click', async () => {
+    function renderAdminArts() {
+      const box = document.getElementById('adminArtsList');
+      box.innerHTML = PAINTINGS.map(p => {
+        const isUnlocked = p.id <= state.unlocked;
+        const isFeat = Number(configState.featured_painting) === p.id;
+        return `
+          <div class="art-row">
+            <strong>${p.id}. ${p.title}</strong>
+            <span style="color:var(--muted);">${isUnlocked ? 'Açık' : 'Kilitli'}${isFeat ? ' · Öne çıkan' : ''}</span>
+            <div style="display:flex;gap:4px;flex-wrap:wrap;">
+              <button class="btn sm" onclick="adminSetUnlock(${p.id})">Buraya Aç</button>
+              <button class="btn sm" onclick="adminSetFeatured(${isFeat ? 'null' : p.id})">${isFeat ? 'Vurgula Kaldır' : 'Öne Çıkar'}</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.adminSetUnlock = async (id) => {
+      state.unlocked = id;
+      saveState();
+      renderGallery();
+      renderAdminArts();
+      await writeAuditLog('unlock_set', `painting_${id}`);
+      document.getElementById('adminStatus').textContent = `Açık eser sınırı ${id} yapıldı.`;
+    };
+
+    window.adminSetFeatured = async (id) => {
+      await saveConfigPayload({ featured_painting: id });
+      renderAdminArts();
+    };
+
+    document.getElementById('btnUnlockAll').addEventListener('click', () => adminSetUnlock(PAINTINGS.length));
+    document.getElementById('btnLockReset').addEventListener('click', () => adminSetUnlock(1));
+
+    async function loadAdminLogs() {
+      const box = document.getElementById('adminLogs');
       if (!sb) return;
-      const nick = document.getElementById('targetNick').value.trim();
-      const { error } = await sb.from('leaderboard').update({ banned: true }).eq('nick', nick);
-      document.getElementById('adminStatus').textContent = error ? error.message : 'Kullanıcı banlandı.';
-      loadAdminPlayers();
-    });
+      const { data, error } = await sb.from('admin_logs').select('*').order('created_at', { ascending: false }).limit(40);
+      if (error) return (box.textContent = `Loglar alınamadı: ${error.message}`);
+      box.innerHTML = `<table><thead><tr><th>Tarih</th><th>İşlem</th><th>Hedef</th></tr></thead><tbody>${
+        (data || []).map(l => `<tr><td>${new Date(l.created_at).toLocaleString('tr-TR')}</td><td>${l.action}</td><td>${l.target || '-'}</td></tr>`).join('')
+      }</tbody></table>`;
+    }
+    document.getElementById('btnRefreshLogs').addEventListener('click', loadAdminLogs);
 
-    document.getElementById('btnSaveConfig').addEventListener('click', async () => {
-      const ann = document.getElementById('announceInput').value.trim();
-      const tok = Number(document.getElementById('tokensInput').value);
-      const banner = document.getElementById('liveBanner');
-      if (ann) {
-        banner.textContent = ann;
-        banner.classList.remove('hidden');
-      } else {
-        banner.classList.add('hidden');
-      }
-      if (!Number.isNaN(tok) && tok > 0) {
-        state.tokens = tok;
-        saveState();
-      }
-      document.getElementById('adminStatus').textContent = 'Ayarlar uygulandı.';
-    });
-
+    populateFeaturedSelect();
     updateTopbar();
     renderGallery();
+    loadConfig();
+    subscribeRealtime();
   </script>
 </body>
 </html>
