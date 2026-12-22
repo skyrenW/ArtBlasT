@@ -3,32 +3,29 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>ArtBlasT</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0b1020" />
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <meta name="theme-color" content="#070b14" />
+  <title>ArtBlasT v65 · Geri Dönüşüm Kapak Bulmacası</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
   <style>
     :root {
       --bg: #070b14;
-      --panel: #10182b;
-      --panel-2: #16213a;
-      --line: rgba(148, 163, 184, 0.2);
-      --text: #e2e8f0;
+      --panel: #0d1322;
+      --panel-2: #121a2f;
+      --line: rgba(168, 85, 247, 0.22);
+      --text: #f3f4f6;
       --muted: #94a3b8;
-      --accent: #7c3aed;
-      --accent-2: #f59e0b;
-      --ok: #10b981;
-      --err: #ef4444;
+      --accent: #a855f7;
+      --accent-2: #38bdf8;
+      --ok: #22c55e;
       --warn: #f59e0b;
+      --danger: #ef4444;
     }
 
     * {
       box-sizing: border-box;
-      -webkit-user-select: none;
-      -moz-user-select: none;
-      -ms-user-select: none;
-      user-select: none;
-      -webkit-touch-callout: none;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -36,1253 +33,1327 @@
       margin: 0;
       padding: 0;
       min-height: 100%;
-      background: radial-gradient(circle at top, #141c33 0%, var(--bg) 65%);
+      background:
+        radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.16), transparent 42%),
+        radial-gradient(circle at 85% 0%, rgba(56, 189, 248, 0.12), transparent 38%),
+        var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
       overflow-x: hidden;
     }
 
-    body.is-dragging, body.is-dragging * {
-      cursor: grabbing !important;
-      user-select: none !important;
-    }
-
-    .hidden { display: none !important; }
-
-    .topbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 14px 18px;
-      background: rgba(16, 24, 43, 0.88);
-      border-bottom: 1px solid var(--line);
-      backdrop-filter: blur(10px);
-      position: sticky;
-      top: 0;
-      z-index: 20;
-    }
-
-    .brand { display: flex; flex-direction: column; gap: 2px; }
-    .brand-title { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
-    .brand-sub { font-size: 12px; color: var(--muted); }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-
-    button, input, textarea, select {
-      font-family: inherit;
-      color: var(--text);
-    }
-
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 12px;
-      border-radius: 10px;
+    .glass-panel {
+      background: linear-gradient(180deg, rgba(16, 23, 42, 0.92), rgba(9, 13, 24, 0.96));
       border: 1px solid var(--line);
-      background: var(--panel-2);
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .btn:hover { border-color: rgba(167, 139, 250, 0.65); }
-    .btn.primary { background: var(--accent); border-color: transparent; }
-    .btn.gold { background: var(--accent-2); color: #0b1020; border-color: transparent; }
-    .btn.ok { background: rgba(16, 185, 129, 0.18); border-color: rgba(16, 185, 129, 0.5); }
-    .btn.danger { background: rgba(239, 68, 68, 0.18); border-color: rgba(239, 68, 68, 0.5); }
-    .btn.sm { padding: 5px 9px; font-size: 12px; border-radius: 8px; }
-
-    .container { max-width: 1260px; margin: 0 auto; padding: 18px; }
-
-    .info-strip {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
-    .info-card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 12px 14px;
-    }
-    .info-card strong { display: block; font-size: 13px; margin-bottom: 4px; }
-    .info-card span { font-size: 12px; color: var(--muted); }
-
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-      gap: 14px;
+      border-radius: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
     }
 
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      overflow: hidden;
-      cursor: pointer;
-      position: relative;
-      transition: transform 0.15s ease, border-color 0.15s ease;
-    }
-    .card:hover { transform: translateY(-2px); border-color: rgba(167, 139, 250, 0.65); }
-    .card.locked { opacity: 0.72; }
-    .card.featured { border-color: var(--accent-2); box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.35); }
-    .card-thumb {
-      width: 100%;
-      aspect-ratio: 4 / 3;
-      object-fit: cover;
-      display: block;
-      background: #0b1020;
-    }
-    .badge {
-      position: absolute;
-      top: 8px;
-      padding: 3px 8px;
-      border-radius: 999px;
-      font-size: 11px;
-      font-weight: 700;
-      background: rgba(7, 11, 20, 0.84);
-      border: 1px solid var(--line);
-    }
-    .badge.num { left: 8px; }
-    .badge.grid { right: 8px; }
-    .badge.feat { left: 8px; top: 34px; background: rgba(245, 158, 11, 0.9); color: #0b1020; border-color: transparent; }
-    .lock-overlay {
-      position: absolute;
-      inset: 0;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(7, 11, 20, 0.56);
-      font-weight: 700;
-      font-size: 13px;
-      pointer-events: none;
-    }
-    .card-body { padding: 10px 12px; }
-    .card-title { font-weight: 700; font-size: 14px; }
-    .card-artist { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .splash {
-      min-height: 78vh;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      gap: 14px;
-      padding: 24px;
-    }
-    .splash h1 { margin: 0; font-size: 40px; letter-spacing: -0.02em; }
-    .splash p { margin: 0; max-width: 520px; color: var(--muted); }
-
-    .game-layout {
-      display: grid;
-      grid-template-columns: minmax(280px, 560px) 1fr;
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 900px) { .game-layout { grid-template-columns: 1fr; } }
-
+    /* 10x10 Board */
     .board-wrap {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 12px;
-    }
-    .board {
       position: relative;
       width: 100%;
       aspect-ratio: 1 / 1;
-      border-radius: 12px;
-      overflow: hidden;
-      background: #0b1020;
+      border-radius: 18px;
+      padding: 8px;
+      background: rgba(5, 8, 16, 0.85);
+      border: 1px solid rgba(168, 85, 247, 0.28);
+      box-shadow: inset 0 0 32px rgba(0, 0, 0, 0.75);
       touch-action: none;
+      user-select: none;
     }
-    .board.shake { animation: shake 0.28s ease; }
-    @keyframes shake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-7px); }
-      75% { transform: translateX(7px); }
-    }
-    .board-ghost {
-      position: absolute;
-      inset: 0;
+
+    .board-grid {
+      position: relative;
       width: 100%;
       height: 100%;
-      object-fit: cover;
-      opacity: 0.28;
-      pointer-events: none;
-    }
-    .board-grid {
-      position: absolute;
-      inset: 0;
       display: grid;
-      pointer-events: none;
-    }
-    .board-cell { border: 1px solid rgba(255, 255, 255, 0.08); }
-    .placed-piece {
-  position: absolute;
-  background-repeat: no-repeat;
-  pointer-events: none;
-  border-radius: 999px;
-  box-shadow:
-    inset 0 0 0 4px rgba(7, 11, 20, 0.25),
-    inset 0 0 0 6px rgba(255, 255, 255, 0.16);
-}
-
-    .side-panel {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 14px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .ref-box {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      padding: 10px 12px;
-      border-radius: 12px;
-      background: rgba(15, 23, 42, 0.85);
-      border: 1px solid var(--line);
-    }
-    .ref-box img {
-      width: 68px;
-      height: 68px;
-      object-fit: cover;
-      border-radius: 10px;
-      flex-shrink: 0;
-      border: 1px solid var(--line);
-    }
-    .ref-title { font-weight: 800; font-size: 14px; }
-    .ref-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
-
-    .tray {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
-      gap: 8px;
-      max-height: 360px;
-      overflow-y: auto;
-      padding: 4px;
-      touch-action: none;
-    }
-    .tray-piece {
-  aspect-ratio: 1 / 1;
-  border-radius: 999px;
-  border: 2px solid rgba(255, 255, 255, 0.24);
-  background-repeat: no-repeat;
-  box-shadow:
-    inset 0 0 0 5px rgba(7, 11, 20, 0.28),
-    inset 0 0 0 8px rgba(255, 255, 255, 0.14);
-  cursor: grab;
-  touch-action: none;
-}
-
-.drag-piece {
-  position: fixed;
-  border-radius: 999px;
-  background-repeat: no-repeat;
-  box-shadow:
-    inset 0 0 0 5px rgba(7, 11, 20, 0.28),
-    inset 0 0 0 8px rgba(255, 255, 255, 0.18),
-    0 18px 36px rgba(0, 0, 0, 0.55);
-  border: 2px solid rgba(255, 255, 255, 0.35);
-  pointer-events: none;
-  touch-action: none;
-}
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(2, 6, 23, 0.84);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 999;
-    }
-    .modal-card {
-      width: min(780px, 100%);
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      padding: 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-      max-height: 90vh;
-      overflow-y: auto;
-    }
-    .field {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1px solid var(--line);
-      background: #0b1020;
-      font-size: 13px;
-    }
-    .tabs { display: flex; flex-wrap: wrap; gap: 6px; border-bottom: 1px solid var(--line); padding-bottom: 10px; }
-    .tab-btn {
-      padding: 7px 12px;
-      border-radius: 9px;
-      border: 1px solid var(--line);
-      background: #0b1020;
-      font-size: 12px;
-      font-weight: 700;
-      cursor: pointer;
-    }
-    .tab-btn.active { background: var(--accent); border-color: transparent; }
-
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 10px; }
-    .art-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; }
-    .art-row {
-      background: #0b1020;
-      border: 1px solid var(--line);
-      border-radius: 10px;
-      padding: 8px 10px;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 12px;
+      grid-template-columns: repeat(10, 1fr);
+      grid-template-rows: repeat(10, 1fr);
+      gap: 4px;
     }
 
-    .status-msg { font-size: 13px; color: var(--muted); min-height: 18px; }
-    .banner {
-      position: fixed;
-      bottom: 12px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e1b4b;
-      border: 1px solid rgba(167, 139, 250, 0.65);
-      padding: 10px 16px;
+    .board-cell {
+      position: relative;
       border-radius: 999px;
-      font-size: 13px;
-      z-index: 950;
-      max-width: 92vw;
-      text-align: center;
+      background: rgba(255, 255, 255, 0.035);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      transition: transform 0.12s ease, border-color 0.12s ease, box-shadow 0.12s ease;
+      overflow: hidden;
     }
-    .banner.warn { background: #451a03; border-color: rgba(245, 158, 11, 0.8); }
-    .banner.event { background: #064e3b; border-color: rgba(16, 185, 129, 0.8); }
 
-    .maint-screen {
-      position: fixed;
-      inset: 0;
-      background: rgba(7, 11, 20, 0.96);
-      z-index: 1200;
+    .board-cell.ghost-valid {
+      border-color: rgba(34, 197, 94, 0.9);
+      box-shadow: inset 0 0 0 2px rgba(34, 197, 94, 0.65), 0 0 14px rgba(34, 197, 94, 0.35);
+      transform: scale(1.04);
+    }
+
+    .board-cell.ghost-invalid {
+      border-color: rgba(239, 68, 68, 0.9);
+      box-shadow: inset 0 0 0 2px rgba(239, 68, 68, 0.65), 0 0 14px rgba(239, 68, 68, 0.35);
+    }
+
+    .board-cell.line-preview {
+      box-shadow: 0 0 18px rgba(168, 85, 247, 0.7), inset 0 0 0 2px rgba(216, 180, 254, 0.85);
+    }
+
+    /* Circular Bottle Cap Styling */
+    .cap-piece {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+      border: 2px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 0 0 4px rgba(7, 11, 20, 0.32),
+        inset 0 0 0 7px rgba(255, 255, 255, 0.16),
+        0 6px 14px rgba(0, 0, 0, 0.45);
+      pointer-events: none;
+    }
+
+    .cap-clear-anim {
+      animation: capPop 0.32s ease forwards;
+    }
+
+    @keyframes capPop {
+      0% { transform: scale(1); filter: brightness(1.4); }
+      50% { transform: scale(1.18); filter: brightness(1.8); }
+      100% { transform: scale(0); opacity: 0; }
+    }
+
+    /* Block Blast Tray */
+    .tray-slot {
+      min-height: 118px;
+      border-radius: 16px;
+      background: rgba(10, 15, 28, 0.72);
+      border: 1px solid rgba(148, 163, 184, 0.16);
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      gap: 12px;
-      padding: 24px;
+      padding: 10px;
+      cursor: grab;
+      touch-action: none;
+      user-select: none;
+      transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
     }
 
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { padding: 8px 6px; border-bottom: 1px solid var(--line); text-align: left; vertical-align: middle; }
-    .pill { display: inline-block; padding: 2px 7px; border-radius: 999px; font-size: 11px; font-weight: 700; }
-    .pill.ok { background: rgba(16, 185, 129, 0.2); color: #6ee7b7; }
-    .pill.err { background: rgba(239, 68, 68, 0.2); color: #fca5a5; }
+    .tray-slot:active {
+      cursor: grabbing;
+    }
+
+    .tray-slot.selected {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 2px rgba(168, 85, 247, 0.38), 0 10px 24px rgba(168, 85, 247, 0.2);
+      transform: translateY(-2px);
+    }
+
+    .tray-slot.empty {
+      opacity: 0.35;
+      cursor: default;
+      border-style: dashed;
+    }
+
+    .shape-grid {
+      display: grid;
+      gap: 4px;
+      pointer-events: none;
+    }
+
+    .shape-cell {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+    }
+
+    .shape-cell.empty-cell {
+      background: transparent;
+      box-shadow: none;
+      border: none;
+    }
+
+    /* Floating Drag Layer */
+    #dragLayer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 900;
+    }
+
+    .drag-shape {
+      position: fixed;
+      display: grid;
+      gap: 4px;
+      transform: translate(-50%, -82%) scale(1.08);
+      filter: drop-shadow(0 18px 30px rgba(0, 0, 0, 0.65));
+      pointer-events: none;
+    }
+
+    .drag-shape .shape-cell {
+      width: 34px;
+      height: 34px;
+    }
+
+    /* Toast */
+    #toastBox {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      opacity: 0;
+      z-index: 1200;
+      pointer-events: none;
+      transition: all 0.24s ease;
+    }
+
+    #toastBox.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .btn-neon {
+      border-radius: 12px;
+      font-weight: 600;
+      transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+    }
+
+    .btn-neon:active {
+      transform: scale(0.96);
+    }
   </style>
 </head>
-<body>
-  <svg xmlns="http://www.w3.org/2000/svg" style="display:none">
-    <symbol id="ic-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6M18 9h1.5a2.5 2.5 0 0 0 0-5H18M4 22h16M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22M18 2H6v7a6 6 0 0 0 12 0V2Z"/>
-    </symbol>
-    <symbol id="ic-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/>
-    </symbol>
-    <symbol id="ic-help" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5"/>
-    </symbol>
-    <symbol id="ic-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="m15 18-6-6 6-6"/>
-    </symbol>
-    <symbol id="ic-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-      <path d="m12 3 1.9 5.8L20 10.7l-6.1 1.9L12 18.4l-1.9-5.8L4 10.7l6.1-1.9L12 3Z"/>
-    </symbol>
-  </svg>
-
-  <header class="topbar">
-    <div class="brand">
-      <div class="brand-title">
-        <svg width="18" height="18"><use href="#ic-spark"/></svg>
-        <span>ArtBlasT</span>
+<body class="min-h-screen flex flex-col">
+  <!-- Maintenance Screen (Bypassed for active admin session) -->
+  <div id="maintenanceScreen" class="hidden fixed inset-0 z-[1500] bg-[#070b14]/95 backdrop-blur-md flex items-center justify-center p-6">
+    <div class="glass-panel max-w-md w-full p-7 text-center space-y-4">
+      <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-amber-500/15 border border-amber-400/40 text-amber-300 text-2xl font-bold mx-auto">
+        !
       </div>
-      <div class="brand-sub" id="topStats">Puan: 0 · Jeton: 100 · Açık: 1/16</div>
+      <h2 class="text-xl font-extrabold tracking-tight">Bakım Modu Aktif</h2>
+      <p id="maintenanceReason" class="text-sm text-slate-300">
+        ArtBlasT v65 sunucu ve geri dönüşüm kataloğu şu anda güncelleniyor.
+      </p>
+      <div class="pt-2 flex flex-col sm:flex-row gap-2 justify-center">
+        <button id="btnMaintAdmin" class="btn-neon px-4 py-2.5 bg-purple-600 hover:bg-purple-500 text-white text-sm">
+          Yönetici Girişi
+        </button>
+        <button id="btnMaintRetry" class="btn-neon px-4 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-200 text-sm border border-slate-700">
+          Tekrar Kontrol Et
+        </button>
+      </div>
     </div>
-    <div class="actions">
-      <button class="btn hidden" id="btnBackMenu"><svg width="15" height="15"><use href="#ic-back"/></svg>Galeri</button>
-      <button class="btn" id="btnLeaderboard"><svg width="15" height="15"><use href="#ic-trophy"/></svg>Sıralama</button>
-      <button class="btn" id="btnHelp"><svg width="15" height="15"><use href="#ic-help"/></svg>Rehber</button>
-      <button class="btn primary" id="btnAdmin"><svg width="15" height="15"><use href="#ic-shield"/></svg>Admin</button>
+  </div>
+
+  <!-- Announcement Banner -->
+  <div id="announcementBar" class="hidden bg-gradient-to-r from-purple-900/90 via-fuchsia-900/80 to-sky-900/90 border-b border-purple-400/30 px-4 py-2 text-center text-xs sm:text-sm font-medium text-purple-100">
+    <span id="announcementText"></span>
+  </div>
+
+  <!-- Top Bar -->
+  <header class="w-full max-w-6xl mx-auto px-4 pt-4 pb-2 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-3">
+      <img id="headerCapThumb" alt="Aktif Kapak" class="w-11 h-11 rounded-full border border-purple-400/40 shadow-lg" />
+      <div>
+        <div class="flex items-center gap-2">
+          <h1 class="text-lg sm:text-xl font-extrabold tracking-tight">ArtBlasT <span class="text-purple-400">v65</span></h1>
+          <span id="adminBypassBadge" class="hidden text-[11px] px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 font-semibold">
+            Admin Bypass
+          </span>
+        </div>
+        <p class="text-xs text-slate-400">Geri Dönüşüm Kapak · Block Blast Modu</p>
+      </div>
+    </div>
+
+    <div class="flex items-center gap-2 flex-wrap">
+      <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-purple-500/25 text-xs sm:text-sm">
+        <span class="text-slate-400 mr-1">Skor</span>
+        <span id="hudScore" class="font-bold text-white">0</span>
+      </div>
+      <div class="px-3 py-1.5 rounded-xl bg-slate-900/90 border border-sky-500/25 text-xs sm:text-sm">
+        <span class="text-slate-400 mr-1">Jeton</span>
+        <span id="hudTokens" class="font-bold text-sky-300">100</span>
+      </div>
+      <button id="btnGallery" class="btn-neon px-3 py-1.5 text-xs sm:text-sm bg-slate-800/90 hover:bg-slate-700 border border-purple-400/30">
+        Kapak Galerisi
+      </button>
+      <button id="btnAdmin" class="btn-neon px-3 py-1.5 text-xs sm:text-sm bg-purple-600/90 hover:bg-purple-500 text-white">
+        Admin v65
+      </button>
     </div>
   </header>
 
-  <main class="container">
-    <section id="splash" class="splash">
-      <h1>ArtBlasT</h1>
-      <p>Her parça yalnızca tablodaki kendi gerçek koordinatına oturur. Eserleri sırayla tamamla, puan topla ve koleksiyonu aç.</p>
-      <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center;">
-        <button class="btn gold" id="btnStart">Galeriye Geç</button>
-        <input class="field" id="playerNick" placeholder="Rumuzun (sıralama için)" style="max-width:220px;" />
-      </div>
-    </section>
-
-    <section id="menu" class="hidden">
-      <div class="info-strip">
-        <div class="info-card"><strong>Tam Koordinat Kuralı</strong><span>Yanlış yere bırakılan parça reddedilir ve tablo titrer.</span></div>
-        <div class="info-card"><strong>Sıralı İlerleme</strong><span>Her eser tamamlandıkça sıradaki tablo açılır.</span></div>
-        <div class="info-card"><strong>Kapak Referansı</strong><span>Oyun panelinde eserin kapak görseli her zaman görünür.</span></div>
-      </div>
-      <div class="gallery-grid" id="galleryGrid"></div>
-    </section>
-
-    <section id="game" class="hidden">
-      <div class="game-layout">
-        <div class="board-wrap">
-          <div class="board" id="board">
-            <img id="boardGhost" class="board-ghost" alt="Referans" />
-            <div class="board-grid" id="boardGrid"></div>
-          </div>
-          <div class="controls-bar">
-            <button class="btn gold" id="btnHint">İpucu (-15)</button>
-            <button class="btn" id="btnShuffle">Karıştır</button>
-            <button class="btn" id="btnUndo">Geri Al</button>
-            <button class="btn" id="btnSound">Ses: Açık</button>
-          </div>
+  <!-- Main Workspace -->
+  <main class="w-full max-w-6xl mx-auto px-4 py-3 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+    <!-- Left: 10x10 Board -->
+    <section class="lg:col-span-7 glass-panel p-4 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 id="capTitle" class="text-base sm:text-lg font-bold text-white">Mavi PET Kapak</h2>
+          <p id="capMeta" class="text-xs text-slate-400">Plastik · #1 PET · Satır/Sütun temizle</p>
         </div>
-
-        <div class="side-panel">
-          <div class="ref-box">
-            <img id="refCoverImg" alt="Kapak" />
-            <div>
-              <div class="ref-title" id="refCoverTitle">Eser</div>
-              <div class="ref-sub" id="refCoverMeta">Kapak referansı · 0/0 parça</div>
-            </div>
-          </div>
-          <div style="font-size:13px;color:var(--muted);">Parçayı yalnızca tablodaki doğru karesine sürükle.</div>
-          <div class="tray" id="tray"></div>
+        <div class="flex items-center gap-2">
+          <span id="comboBadge" class="px-2.5 py-1 rounded-lg bg-purple-500/20 border border-purple-400/40 text-purple-200 text-xs font-semibold">
+            Kombo x1
+          </span>
+          <span id="clearedBadge" class="px-2.5 py-1 rounded-lg bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-semibold">
+            0 Temizlendi
+          </span>
         </div>
       </div>
+
+      <div id="boardWrap" class="board-wrap">
+        <div id="boardGrid" class="board-grid"></div>
+      </div>
+
+      <!-- Controls -->
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <button id="btnHint" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-amber-500/20 hover:bg-amber-500/30 text-amber-200 border border-amber-400/40">
+          İpucu (<span id="hintCostLabel">15</span> Jeton)
+        </button>
+        <button id="btnShuffle" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/60">
+          Kapakları Karıştır
+        </button>
+        <button id="btnUndo" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/60">
+          Geri Al
+        </button>
+        <button id="btnSound" class="btn-neon px-3.5 py-2 text-xs sm:text-sm bg-slate-800 hover:bg-slate-700 text-slate-100 border border-slate-600/60">
+          Ses: Açık
+        </button>
+        <button id="btnResetBoard" class="btn-neon ml-auto px-3.5 py-2 text-xs sm:text-sm bg-rose-500/15 hover:bg-rose-500/25 text-rose-200 border border-rose-400/30">
+          Tahtayı Temizle
+        </button>
+      </div>
     </section>
+
+    <!-- Right: Block Blast Tray & Info -->
+    <aside class="lg:col-span-5 space-y-4">
+      <div class="glass-panel p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold uppercase tracking-wider text-purple-300">Kapak Blok Tepsisi</h3>
+          <span class="text-xs text-slate-400">Sürükle veya tıkla</span>
+        </div>
+
+        <div id="trayGrid" class="grid grid-cols-3 gap-2.5"></div>
+
+        <p id="trayHintText" class="text-xs text-slate-400">
+          Tam satır veya sütun doldurduğunda kapaklar patlar ve ekstra puan kazandırır.
+        </p>
+      </div>
+
+      <div class="glass-panel p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Aktif Kapak Önizleme</h3>
+          <span id="capCodeBadge" class="text-xs px-2 py-0.5 rounded-md bg-purple-500/20 text-purple-200">#1</span>
+        </div>
+        <div class="flex items-center gap-4">
+          <img id="previewCapImg" alt="Kapak Önizleme" class="w-24 h-24 rounded-full border-2 border-purple-400/40 shadow-xl shrink-0" />
+          <div class="space-y-1 text-xs text-slate-300">
+            <p class="font-semibold text-white" id="previewTitle">Mavi PET Kapak</p>
+            <p id="previewCategory" class="text-purple-300">Plastik · #1 PET</p>
+            <p class="text-slate-400">
+              Gerçekçi tırtıklı kapak dokusu, iç conta halkaları ve geri dönüşüm simgesi Canvas ile üretilir.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="glass-panel p-4 space-y-2">
+        <div class="flex items-center justify-between">
+          <h3 class="text-sm font-bold text-white">Yerel Liderlik</h3>
+          <button id="btnSubmitScore" class="btn-neon px-2.5 py-1 text-xs bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-200 border border-emerald-400/40">
+            Skoru Kaydet
+          </button>
+        </div>
+        <div id="leaderboardList" class="space-y-1.5 text-xs"></div>
+      </div>
+    </aside>
   </main>
 
+  <!-- Floating Drag Layer -->
   <div id="dragLayer"></div>
-  <div id="liveBanner" class="banner hidden"></div>
 
-  <div id="maintenanceScreen" class="maint-screen hidden">
-    <h2 style="margin:0;">Bakım Modu</h2>
-    <p id="maintenanceText" style="margin:0;color:var(--muted);max-width:460px;">Bakım çalışması sürüyor.</p>
-    <button class="btn primary" id="btnMaintAdmin">Admin Girişi</button>
-  </div>
+  <!-- Toast -->
+  <div id="toastBox" class="px-4 py-2.5 rounded-xl bg-slate-900/95 border border-purple-400/50 text-sm font-medium text-white shadow-2xl"></div>
 
-  <div id="adminModal" class="modal hidden">
-    <div class="modal-card">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Admin Paneli · v65</strong>
-        <div style="display:flex;gap:6px;">
-          <button class="btn sm hidden" id="btnAdminLogout">Çıkış Yap</button>
-          <button class="btn sm" id="closeAdmin">Kapat</button>
+  <!-- Gallery Modal -->
+  <div id="galleryModal" class="hidden fixed inset-0 z-[1300] bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel max-w-4xl w-full max-h-[86vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-purple-500/20 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">Geri Dönüşüm Kapak Galerisi (16 Set)</h3>
+          <p class="text-xs text-slate-400">Oyundaki kapak temasını anında değiştir.</p>
         </div>
+        <button id="closeGallery" class="btn-neon px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700">Kapat</button>
       </div>
-
-      <div id="adminLoginBox" style="display:flex;flex-direction:column;gap:8px;">
-        <input class="field" id="adminName" value="kaanorl_" readonly />
-        <input class="field" id="adminPass" type="password" placeholder="Admin şifresi" />
-        <button class="btn gold" id="btnAdminLogin">Giriş Yap</button>
-      </div>
-
-      <div id="adminPanelBox" class="hidden" style="display:flex;flex-direction:column;gap:12px;">
-        <div class="tabs">
-          <button class="tab-btn active" data-tab="live">Canlı & Ayar</button>
-          <button class="tab-btn" data-tab="players">Oyuncular</button>
-          <button class="tab-btn" data-tab="arts">Eserler</button>
-          <button class="tab-btn" data-tab="logs">Denetim Kaydı</button>
-        </div>
-
-        <div id="tab-live" class="tab-pane" style="display:flex;flex-direction:column;gap:10px;">
-          <div class="grid-2">
-            <input class="field" id="announceInput" placeholder="Canlı duyuru metni" />
-            <select class="field" id="announceType">
-              <option value="info">Bilgi (Mor)</option>
-              <option value="warn">Uyarı (Amber)</option>
-              <option value="event">Etkinlik (Yeşil)</option>
-            </select>
-          </div>
-          <div class="grid-2">
-            <input class="field" id="tokensInput" type="number" placeholder="Varsayılan jeton" />
-            <input class="field" id="hintCostInput" type="number" placeholder="İpucu maliyeti" />
-            <select class="field" id="featuredArtSelect"></select>
-            <input class="field" id="maintenanceMsgInput" placeholder="Bakım mesajı" />
-          </div>
-          <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-            <label style="display:flex;gap:6px;align-items:center;font-size:13px;">
-              <input type="checkbox" id="maintenanceCheck" /> Bakım Modu Aktif
-            </label>
-            <button class="btn gold" id="btnSaveConfig">Supabase'e Kaydet</button>
-            <button class="btn" id="btnClearAnnounce">Duyuruyu Temizle</button>
-          </div>
-        </div>
-
-        <div id="tab-players" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input class="field" id="playerSearch" placeholder="Rumuz ara..." style="flex:1;min-width:160px;" />
-            <select class="field" id="playerFilter" style="width:140px;">
-              <option value="all">Tümü</option>
-              <option value="active">Aktif</option>
-              <option value="banned">Banlı</option>
-            </select>
-            <button class="btn" id="btnRefreshPlayers">Yenile</button>
-            <button class="btn" id="btnExportCsv">CSV İndir</button>
-          </div>
-          <div id="adminPlayers"></div>
-        </div>
-
-        <div id="tab-arts" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <button class="btn ok" id="btnUnlockAll">Tüm Eserleri Aç</button>
-            <button class="btn danger" id="btnLockReset">Kilidi 1'e Sıfırla</button>
-          </div>
-          <div class="art-list" id="adminArtsList"></div>
-        </div>
-
-        <div id="tab-logs" class="tab-pane hidden" style="display:flex;flex-direction:column;gap:10px;">
-          <div style="display:flex;gap:8px;">
-            <button class="btn" id="btnRefreshLogs">Logları Yenile</button>
-          </div>
-          <div id="adminLogs"></div>
-        </div>
-      </div>
-
-      <div class="status-msg" id="adminStatus"></div>
+      <div id="galleryGrid" class="p-4 overflow-y-auto grid grid-cols-2 sm:grid-cols-4 gap-3"></div>
     </div>
   </div>
 
-  <div id="lbModal" class="modal hidden">
-    <div class="modal-card" style="max-width:520px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Sıralama</strong>
-        <button class="btn sm" id="closeLb">Kapat</button>
+  <!-- Admin Dashboard Modal (v65) -->
+  <div id="adminModal" class="hidden fixed inset-0 z-[1400] bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="glass-panel max-w-3xl w-full max-h-[88vh] flex flex-col overflow-hidden">
+      <div class="px-5 py-4 border-b border-purple-500/20 flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-bold">ArtBlasT v65 · Admin Paneli</h3>
+          <p id="adminStatusText" class="text-xs text-slate-400">Yerel/Supabase hibrit mod</p>
+        </div>
+        <button id="closeAdmin" class="btn-neon px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700">Kapat</button>
       </div>
-      <div id="lbBody">Yükleniyor...</div>
-    </div>
-  </div>
 
-  <div id="helpModal" class="modal hidden">
-    <div class="modal-card" style="max-width:520px;">
-      <div style="display:flex;justify-content:space-between;align-items:center;">
-        <strong>Nasıl Oynanır?</strong>
-        <button class="btn sm" id="closeHelp">Kapat</button>
+      <!-- Tabs -->
+      <div class="px-5 pt-3 flex gap-2 border-b border-slate-800 pb-3 flex-wrap">
+        <button data-tab="config" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-purple-600 text-white">Genel Ayar</button>
+        <button data-tab="maintenance" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200">Bakım Modu</button>
+        <button data-tab="players" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200">Oyuncular</button>
+        <button data-tab="logs" class="admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200">Denetim Kayıtları</button>
       </div>
-      <p style="margin:0;color:var(--muted);font-size:14px;">
-        1. Galeriden açık olan eseri seç.<br />
-        2. Sağdaki parçayı tablodaki gerçek koordinatına sürükle.<br />
-        3. Yanlış hücreye bırakılan parça geri döner ve tablo titrer.
-      </p>
+
+      <div class="p-5 overflow-y-auto space-y-4 text-sm">
+        <!-- Session Box -->
+        <div class="p-3 rounded-xl bg-slate-900/80 border border-slate-700/70 flex flex-wrap items-center justify-between gap-2">
+          <div class="text-xs">
+            <span class="text-slate-400">Yönetici Oturumu:</span>
+            <span id="adminSessionLabel" class="font-semibold text-amber-300 ml-1">Kapalı</span>
+          </div>
+          <div class="flex items-center gap-2">
+            <input id="adminEmailInput" type="email" placeholder="arif.kaan.oral2010@gmail.com"
+              class="px-2.5 py-1.5 rounded-lg bg-slate-950 border border-slate-700 text-xs w-56" />
+            <button id="btnAdminLogin" class="btn-neon px-3 py-1.5 text-xs bg-purple-600 hover:bg-purple-500 text-white">
+              Oturum Aç
+            </button>
+            <button id="btnAdminLogout" class="btn-neon px-3 py-1.5 text-xs bg-slate-800 hover:bg-slate-700 text-slate-200">
+              Çıkış
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab: Config -->
+        <div id="tab-config" class="admin-pane space-y-3">
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Duyuru Metni</label>
+            <input id="cfgAnnouncement" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" placeholder="Örn: Geri dönüşüm kapak etkinliği başladı!" />
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">İpucu Maliyeti (Jeton)</label>
+              <input id="cfgHintCost" type="number" min="1" max="500" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+            </div>
+            <div>
+              <label class="block text-xs text-slate-400 mb-1">Oyuncu Takma Adı</label>
+              <input id="cfgNick" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+            </div>
+          </div>
+          <button id="btnSaveConfig" class="btn-neon px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white text-xs">
+            Ayarları Kaydet
+          </button>
+        </div>
+
+        <!-- Tab: Maintenance -->
+        <div id="tab-maintenance" class="admin-pane hidden space-y-3">
+          <label class="flex items-center gap-2.5 cursor-pointer">
+            <input id="cfgMaintEnabled" type="checkbox" class="w-4 h-4 accent-purple-500" />
+            <span>Bakım Modunu Aktifleştir (Aktif admin oturumu bypass eder)</span>
+          </label>
+          <div>
+            <label class="block text-xs text-slate-400 mb-1">Bakım Mesajı</label>
+            <input id="cfgMaintReason" type="text" class="w-full px-3 py-2 rounded-xl bg-slate-950 border border-slate-700 text-sm" />
+          </div>
+          <button id="btnSaveMaint" class="btn-neon px-4 py-2 bg-amber-600 hover:bg-amber-500 text-white text-xs">
+            Bakım Durumunu Uygula
+          </button>
+        </div>
+
+        <!-- Tab: Players -->
+        <div id="tab-players" class="admin-pane hidden space-y-3">
+          <div class="flex flex-wrap gap-2">
+            <button id="btnGrantTokens" class="btn-neon px-3 py-2 text-xs bg-sky-600 hover:bg-sky-500 text-white">+100 Jeton Ekle</button>
+            <button id="btnResetScore" class="btn-neon px-3 py-2 text-xs bg-rose-600 hover:bg-rose-500 text-white">Skoru Sıfırla</button>
+          </div>
+          <div id="adminLeaderboard" class="space-y-1.5 text-xs"></div>
+        </div>
+
+        <!-- Tab: Logs -->
+        <div id="tab-logs" class="admin-pane hidden space-y-2">
+          <div id="adminLogsList" class="space-y-1.5 text-xs font-mono"></div>
+        </div>
+      </div>
     </div>
   </div>
 
   <script>
-    const VER = 'v=65';
-    const STORAGE_KEY = 'artblast_v65';
-    const LB_KEY = 'artblast_lb_v65';
-    const SUPABASE_URL = 'https://cshumbnnxytfymwlyfcu.supabase.co';
-    const SUPABASE_KEY = 'sb_publishable_E0in75i7b61TrIl-IvkFkQ_FtxzRapn';
+    // =========================================================================
+    // 1. Supabase Configuration (Safe Placeholder Fallback)
+    // =========================================================================
+    const SUPABASE_URL = '';
+    const SUPABASE_KEY = '';
     const ADMIN_EMAIL = 'arif.kaan.oral2010@gmail.com';
+    const BOARD_SIZE = 10;
 
+    // =========================================================================
+    // 2. 16 Recycling Bottle-Cap Sets (Replacing Classic Art Paintings)
+    // =========================================================================
     const PAINTINGS = [
-  { id: 1, title: 'Mavi PET Kapak', artist: 'Plastik · #1 PET', grid: 10, color: '#0ea5e9' },
-  { id: 2, title: 'Yeşil Cam Kavanoz Kapağı', artist: 'Cam · Geri Kazanım', grid: 10, color: '#10b981' },
-  { id: 3, title: 'Kırmızı İçecek Kapağı', artist: 'Plastik · HDPE', grid: 10, color: '#ef4444' },
-  { id: 4, title: 'Gri Metal Konserve Kapağı', artist: 'Metal · Alüminyum', grid: 10, color: '#94a3b8' },
-  { id: 5, title: 'Sarı Süt Kartonu Kapağı', artist: 'Kompozit · Tetra', grid: 10, color: '#eab308' },
-  { id: 6, title: 'Lacivert Bidon Kapağı', artist: 'Plastik · Temizlik', grid: 10, color: '#2563eb' },
-  { id: 7, title: 'Turuncu Meyve Suyu Kapağı', artist: 'Plastik · PP', grid: 10, color: '#f97316' },
-  { id: 8, title: 'Mor Kozmetik Kapağı', artist: 'Plastik · Ayrıştırma', grid: 10, color: '#8b5cf6' },
-  { id: 9, title: 'Bakır Kavanoz Kapağı', artist: 'Metal · Çelik', grid: 10, color: '#c2410c' },
-  { id: 10, title: 'Açık Yeşil Su Kapağı', artist: 'Plastik · Depozito', grid: 10, color: '#22c55e' },
-  { id: 11, title: 'Siyah Yağ Kapağı', artist: 'Endüstriyel · Atık', grid: 10, color: '#334155' },
-  { id: 12, title: 'Pembe Şişe Kapağı', artist: 'Plastik · Koleksiyon', grid: 10, color: '#ec4899' },
-  { id: 13, title: 'Turkuaz Termos Kapağı', artist: 'Polimer · Yeniden', grid: 10, color: '#06b6d4' },
-  { id: 14, title: 'Altın Teneke Kapağı', artist: 'Metal · Pres', grid: 10, color: '#f59e0b' },
-  { id: 15, title: 'Beyaz İlaç/Kutu Kapağı', artist: 'Sınıflı · PP', grid: 10, color: '#cbd5e1' },
-  { id: 16, title: 'TÜBİTAK Karma Kapak Seti', artist: 'Geri Dönüşüm · Final', grid: 10, color: '#14b8a6' }
-];
+      { id: 1, title: 'Mavi PET Kapak', artist: 'Plastik · #1 PET', grid: 10, color: '#0ea5e9' },
+      { id: 2, title: 'Yeşil Cam Kavanoz Kapağı', artist: 'Cam · Geri Kazanım', grid: 10, color: '#10b981' },
+      { id: 3, title: 'Kırmızı İçecek Kapağı', artist: 'Plastik · HDPE', grid: 10, color: '#ef4444' },
+      { id: 4, title: 'Gri Metal Konserve Kapağı', artist: 'Metal · Alüminyum', grid: 10, color: '#94a3b8' },
+      { id: 5, title: 'Sarı Süt Kartonu Kapağı', artist: 'Kompozit · Tetra', grid: 10, color: '#eab308' },
+      { id: 6, title: 'Lacivert Bidon Kapağı', artist: 'Plastik · Temizlik', grid: 10, color: '#2563eb' },
+      { id: 7, title: 'Turuncu Meyve Suyu Kapağı', artist: 'Plastik · PP', grid: 10, color: '#f97316' },
+      { id: 8, title: 'Mor Kozmetik Kapağı', artist: 'Plastik · Ayrıştırma', grid: 10, color: '#8b5cf6' },
+      { id: 9, title: 'Bakır Kavanoz Kapağı', artist: 'Metal · Çelik', grid: 10, color: '#c2410c' },
+      { id: 10, title: 'Açık Yeşil Su Kapağı', artist: 'Plastik · Depozito', grid: 10, color: '#22c55e' },
+      { id: 11, title: 'Siyah Yağ Kapağı', artist: 'Endüstriyel · Atık', grid: 10, color: '#334155' },
+      { id: 12, title: 'Pembe Şişe Kapağı', artist: 'Plastik · Koleksiyon', grid: 10, color: '#ec4899' },
+      { id: 13, title: 'Turkuaz Termos Kapağı', artist: 'Polimer · Yeniden', grid: 10, color: '#06b6d4' },
+      { id: 14, title: 'Altın Teneke Kapağı', artist: 'Metal · Pres', grid: 10, color: '#f59e0b' },
+      { id: 15, title: 'Beyaz İlaç/Kutu Kapağı', artist: 'Sınıflı · PP', grid: 10, color: '#cbd5e1' },
+      { id: 16, title: 'TÜBİTAK Karma Kapak Seti', artist: 'Geri Dönüşüm · Final', grid: 10, color: '#a855f7' }
+    ];
 
-    const sb = (window.supabase && SUPABASE_URL && SUPABASE_KEY)
-      ? window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY)
-      : null;
+    // Block Blast-style multi-cell cap shapes ([rowOffset, colOffset])
+    const CAP_SHAPES = [
+      [[0, 0]],
+      [[0, 0], [0, 1]],
+      [[0, 0], [1, 0]],
+      [[0, 0], [0, 1], [0, 2]],
+      [[0, 0], [1, 0], [1, 1]],
+      [[0, 0], [0, 1], [0, 2], [1, 1]],
+      [[0, 0], [0, 1], [1, 0], [1, 1]]
+    ];
 
-    const defaultState = () => ({
-      nick: 'Oyuncu',
-      score: 0,
-      tokens: 100,
-      hintCost: 15,
-      unlocked: 1,
-      completed: [],
-      sound: true,
-      progress: {}
-    });
+    // =========================================================================
+    // 3. Realistic Canvas Bottle-Cap Generator (NO painting crops)
+    // =========================================================================
+    const capTextureCache = new Map();
 
-    let state = loadState();
-    let configState = {
-      announcement: '',
-      announcement_type: 'info',
-      maintenance: false,
-      maintenance_msg: 'Bakım çalışması sürüyor.',
-      default_tokens: 100,
-      hint_cost: 15,
-      featured_painting: null
-    };   
-let isAdminSession = false;
+    function makeRealisticCapDataUrl(cap) {
+      const key = `${cap.id}:${cap.color}`;
+      if (capTextureCache.has(key)) return capTextureCache.get(key);
 
-async function refreshAdminSession() {
-  if (!sb) {
-    isAdminSession = false;
-    return false;
-  }
-  const { data } = await sb.auth.getSession();
-  isAdminSession = Boolean(data?.session?.user?.email === ADMIN_EMAIL);
-  return isAdminSession;
-}
-let playersCache = [];
-    let currentPainting = null;
-    let trayPieces = [];
-    let placedPieces = {};
-    let historyStack = [];
-    let selectedPiece = null;
-    let dragState = null;
+      const size = 256;
+      const canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+      const ctx = canvas.getContext('2d');
+      const cx = size / 2;
+      const cy = size / 2;
+      const base = cap.color || '#a855f7';
 
-    function loadState() {
+      // Outer serrated teeth
+      const teeth = 28;
+      ctx.save();
+      ctx.translate(cx, cy);
+      for (let i = 0; i < teeth; i++) {
+        ctx.rotate((Math.PI * 2) / teeth);
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.28)' : 'rgba(5,8,16,0.48)';
+        ctx.fillRect(-6, -124, 12, 18);
+      }
+      ctx.restore();
+
+      // Main cap body with radial metallic/plastic highlight
+      const grad = ctx.createRadialGradient(cx - 32, cy - 36, 12, cx, cy, 114);
+      grad.addColorStop(0, 'rgba(255,255,255,0.55)');
+      grad.addColorStop(0.24, base);
+      grad.addColorStop(0.84, base);
+      grad.addColorStop(1, '#070b14');
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 108, 0, Math.PI * 2);
+      ctx.fillStyle = grad;
+      ctx.fill();
+
+      // Inner gasket rings
+      ctx.beginPath();
+      ctx.arc(cx, cy, 82, 0, Math.PI * 2);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(255,255,255,0.28)';
+      ctx.stroke();
+
+      ctx.beginPath();
+      ctx.arc(cx, cy, 69, 0, Math.PI * 2);
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = 'rgba(0,0,0,0.32)';
+      ctx.stroke();
+
+      // Recycling triangle emblem
+      ctx.save();
+      ctx.translate(cx, cy - 4);
+      ctx.strokeStyle = 'rgba(255,255,255,0.92)';
+      ctx.lineWidth = 7;
+      ctx.lineJoin = 'round';
+      ctx.beginPath();
+      ctx.moveTo(0, -34);
+      ctx.lineTo(31, 20);
+      ctx.lineTo(-31, 20);
+      ctx.closePath();
+      ctx.stroke();
+
+      // Cap ID label
+      ctx.fillStyle = 'rgba(255,255,255,0.95)';
+      ctx.font = '800 20px Inter, system-ui, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(`#${cap.id}`, 0, 56);
+      ctx.restore();
+
+      const dataUrl = canvas.toDataURL('image/png');
+      capTextureCache.set(key, dataUrl);
+      return dataUrl;
+    }
+
+    function getActivePieceSrc(cap) {
+      return makeRealisticCapDataUrl(cap);
+    }
+
+    // =========================================================================
+    // 4. State & Persistence
+    // =========================================================================
+    const STORAGE_KEY = 'artblast_v65_state';
+    const CONFIG_KEY = 'artblast_v65_config';
+    const LOGS_KEY = 'artblast_v65_logs';
+    const LB_KEY = 'artblast_v65_lb';
+
+    function defaultState() {
+      return {
+        nick: 'Oyuncu',
+        score: 0,
+        tokens: 100,
+        hintCost: 15,
+        capId: 1,
+        clearedLines: 0,
+        combo: 1,
+        sound: true,
+        adminEmail: ''
+      };
+    }
+
+    function defaultConfig() {
+      return {
+        announcement: 'ArtBlasT v65 aktif! Geri dönüşüm kapaklarını hizala ve satırları patlat.',
+        hintCost: 15,
+        maintenanceEnabled: false,
+        maintenanceReason: 'Sistem bakım çalışması sürüyor.'
+      };
+    }
+
+    function loadJson(key, fallback) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        return raw ? { ...defaultState(), ...JSON.parse(raw) } : defaultState();
+        const raw = localStorage.getItem(key);
+        return raw ? { ...fallback, ...JSON.parse(raw) } : fallback;
       } catch {
-        return defaultState();
+        return fallback;
       }
     }
 
-    function saveState() {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      updateTopbar();
+    let state = loadJson(STORAGE_KEY, defaultState());
+    let configState = loadJson(CONFIG_KEY, defaultConfig());
+    let adminLogs = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(LOGS_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    })();
+    let leaderboard = (() => {
+      try {
+        return JSON.parse(localStorage.getItem(LB_KEY) || '[]');
+      } catch {
+        return [];
+      }
+    })();
+
+    // Board: null or { capId, color }
+    let boardCells = Array(BOARD_SIZE * BOARD_SIZE).fill(null);
+    let trayBlocks = [];
+    let undoStack = [];
+    let selectedTrayIndex = null;
+    let dragSession = null;
+
+    function saveAll() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+        localStorage.setItem(CONFIG_KEY, JSON.stringify(configState));
+        localStorage.setItem(LOGS_KEY, JSON.stringify(adminLogs.slice(0, 40)));
+        localStorage.setItem(LB_KEY, JSON.stringify(leaderboard.slice(0, 10)));
+      } catch (err) {
+        console.warn('Kayıt hatası:', err);
+      }
     }
 
-    function imgSrcs(id) {
-      return [`./${id}.jpeg?${VER}`, `./${id}.jpg?${VER}`];
+    function addLog(action) {
+      adminLogs.unshift({
+        time: new Date().toLocaleTimeString('tr-TR'),
+        actor: state.adminEmail || 'yerel',
+        action
+      });
+      adminLogs = adminLogs.slice(0, 40);
+      saveAll();
     }
 
-    function attachFallbackImg(imgEl, id) {
-      const srcs = imgSrcs(id);
-      let i = 0;
-      imgEl.onerror = () => {
-        i += 1;
-        if (i < srcs.length) imgEl.src = srcs[i];
-      };
-      imgEl.src = srcs[0];
+    function showToast(msg) {
+      const el = document.getElementById('toastBox');
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.remove('show'), 2200);
     }
 
-    function beep(freq = 440, dur = 0.08) {
+    // Web Audio SFX
+    function beep(freq = 520, duration = 0.08, type = 'sine') {
       if (!state.sound) return;
       try {
-        const ctx = new (window.AudioContext || window.webkitAudioContext)();
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return;
+        const ctx = new AudioCtx();
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
+        osc.type = type;
         osc.frequency.value = freq;
-        gain.gain.value = 0.05;
+        gain.gain.value = 0.06;
         osc.connect(gain);
         gain.connect(ctx.destination);
         osc.start();
-        osc.stop(ctx.currentTime + dur);
-      } catch {}
-    }
-
-    function updateTopbar() {
-      const cost = configState.hint_cost || state.hintCost || 15;
-      document.getElementById('btnHint').textContent = `İpucu (-${cost})`;
-      document.getElementById('topStats').textContent =
-        `Puan: ${state.score} · Jeton: ${state.tokens} · Açık: ${state.unlocked}/${PAINTINGS.length}`;
-    }
-
-    function applyConfigUI() {
-      const banner = document.getElementById('liveBanner');
-      if (configState.announcement) {
-        banner.textContent = configState.announcement;
-        banner.className = `banner ${configState.announcement_type || 'info'}`;
-      } else {
-        banner.className = 'banner hidden';
+        osc.stop(ctx.currentTime + duration);
+      } catch {
+        // Ignore autoplay restrictions
       }
-
-      const maint = document.getElementById('maintenanceScreen');
-      document.getElementById('maintenanceText').textContent =
-        configState.maintenance_msg || 'Bakım çalışması sürüyor.';
-      maint.classList.toggle('hidden', !configState.maintenance);
-
-      document.getElementById('announceInput').value = configState.announcement || '';
-      document.getElementById('announceType').value = configState.announcement_type || 'info';
-      document.getElementById('tokensInput').value = configState.default_tokens ?? 100;
-      document.getElementById('hintCostInput').value = configState.hint_cost ?? 15;
-      document.getElementById('maintenanceMsgInput').value = configState.maintenance_msg || '';
-      document.getElementById('maintenanceCheck').checked = Boolean(configState.maintenance);
-      document.getElementById('featuredArtSelect').value = configState.featured_painting ?? '';
-
-      updateTopbar();
-      renderGallery();
     }
 
-    async function loadConfig() {
-      if (!sb) return applyConfigUI();
-      const { data } = await sb.from('site_config').select('*').eq('id', 1).maybeSingle();
-      if (data) configState = { ...configState, ...data };
-      applyConfigUI();
+    function currentCap() {
+      return PAINTINGS.find(c => c.id === state.capId) || PAINTINGS[0];
     }
 
-    function subscribeRealtime() {
-      if (!sb || !sb.channel) return;
-      sb.channel('artblast-config')
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'site_config' }, payload => {
-          if (payload.new) {
-            configState = { ...configState, ...payload.new };
-            applyConfigUI();
-          }
-        })
-        .subscribe();
+    function isAdminSession() {
+      return (state.adminEmail || '').trim().toLowerCase() === ADMIN_EMAIL.toLowerCase();
     }
 
-    function showSection(id) {
-      ['splash', 'menu', 'game'].forEach(sec => {
-        document.getElementById(sec).classList.toggle('hidden', sec !== id);
-      });
-      document.getElementById('btnBackMenu').classList.toggle('hidden', id !== 'game');
+    // =========================================================================
+    // 5. Block Blast Tray & Placement Logic
+    // =========================================================================
+    function createRandomTrayBlock() {
+      const shape = CAP_SHAPES[Math.floor(Math.random() * CAP_SHAPES.length)];
+      const cap = Math.random() < 0.55
+        ? currentCap()
+        : PAINTINGS[Math.floor(Math.random() * PAINTINGS.length)];
+      return {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+        shape,
+        capId: cap.id,
+        color: cap.color
+      };
     }
 
-    function renderGallery() {
-      const grid = document.getElementById('galleryGrid');
-      grid.innerHTML = '';
-      PAINTINGS.forEach(p => {
-        const locked = p.id > state.unlocked;
-        const featured = Number(configState.featured_painting) === p.id;
-        const card = document.createElement('div');
-        card.className = `card ${locked ? 'locked' : ''} ${featured ? 'featured' : ''}`;
-        const img = document.createElement('img');
-        img.className = 'card-thumb';
-        img.alt = p.title;
-        attachFallbackImg(img, p.id);
-
-        card.innerHTML = `
-          <span class="badge num">${p.id}</span>
-          <span class="badge grid">${p.grid}×${p.grid}</span>
-          ${featured ? '<span class="badge feat">Haftanın Eseri</span>' : ''}
-          ${locked ? '<div class="lock-overlay">Kilitli</div>' : ''}
-          <div class="card-body">
-            <div class="card-title">${p.title}</div>
-            <div class="card-artist">${p.artist}</div>
-          </div>
-        `;
-        card.prepend(img);
-        card.addEventListener('click', () => {
-          if (locked) return beep(180, 0.14);
-          openPainting(p);
-        });
-        grid.appendChild(card);
-      });
-    }
-
-    function openPainting(p) {
-      currentPainting = p;
-      const n = p.grid;
-      const saved = state.progress[p.id];
-      placedPieces = saved?.placed ? { ...saved.placed } : {};
-      const allIds = Array.from({ length: n * n }, (_, idx) => idx);
-      trayPieces = saved?.tray
-        ? saved.tray.filter(idx => !placedPieces[idx])
-        : shuffleArray(allIds.filter(idx => !placedPieces[idx]));
-      historyStack = [];
-      selectedPiece = null;
-
-      attachFallbackImg(document.getElementById('boardGhost'), p.id);
-      attachFallbackImg(document.getElementById('refCoverImg'), p.id);
-      document.getElementById('refCoverTitle').textContent = p.title;
-
-      const boardGrid = document.getElementById('boardGrid');
-      boardGrid.style.gridTemplateColumns = `repeat(${n}, 1fr)`;
-      boardGrid.style.gridTemplateRows = `repeat(${n}, 1fr)`;
-      boardGrid.innerHTML = '';
-      for (let i = 0; i < n * n; i++) {
-        const cell = document.createElement('div');
-        cell.className = 'board-cell';
-        boardGrid.appendChild(cell);
+    function refillTrayIfEmpty() {
+      if (trayBlocks.every(b => !b)) {
+        trayBlocks = [createRandomTrayBlock(), createRandomTrayBlock(), createRandomTrayBlock()];
       }
-
-      showSection('game');
-      renderBoardAndTray();
     }
 
-    function shuffleArray(arr) {
-      const a = [...arr];
-      for (let i = a.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [a[i], a[j]] = [a[j], a[i]];
+    function shapeBounds(shape) {
+      let maxR = 0, maxC = 0;
+      for (const [r, c] of shape) {
+        if (r > maxR) maxR = r;
+        if (c > maxC) maxC = c;
       }
-      return a;
+      return { rows: maxR + 1, cols: maxC + 1 };
     }
-  function getActivePieceSrc(p) {
-  const refImg = document.getElementById('refCoverImg');
-  if (refImg && refImg.complete && refImg.naturalWidth > 0 && refImg.currentSrc) {
-    return refImg.currentSrc;
-  }
-  const srcs = imgSrcs(p.id);
-  return srcs[srcs.length - 1];
-}
-    function renderBoardAndTray() {
-      if (!currentPainting) return;
-      const p = currentPainting;
-      const n = p.grid;
-      const src = getActivePieceSrc(p);
-      const board = document.getElementById('board');
-      board.querySelectorAll('.placed-piece').forEach(el => el.remove());
 
-      const placedCount = Object.keys(placedPieces).length;
-      document.getElementById('refCoverMeta').textContent = `${p.artist} · ${placedCount}/${n * n} parça`;
+    function canPlaceShape(shape, baseR, baseC) {
+      for (const [dr, dc] of shape) {
+        const r = baseR + dr;
+        const c = baseC + dc;
+        if (r < 0 || r >= BOARD_SIZE || c < 0 || c >= BOARD_SIZE) return false;
+        if (boardCells[r * BOARD_SIZE + c] !== null) return false;
+      }
+      return true;
+    }
 
-      Object.keys(placedPieces).forEach(key => {
-        const idx = Number(key);
-        const r = Math.floor(idx / n);
-        const c = idx % n;
-        const el = document.createElement('div');
-        el.className = 'placed-piece';
-        el.style.left = `${(c / n) * 100}%`;
-        el.style.top = `${(r / n) * 100}%`;
-        el.style.width = `${100 / n}%`;
-        el.style.height = `${100 / n}%`;
-        el.style.backgroundImage = `url("${src}")`;
-        el.style.backgroundSize = `${n * 100}% ${n * 100}%`;
-        el.style.backgroundPosition = `${(c / (n - 1)) * 100}% ${(r / (n - 1)) * 100}%`;
-        board.appendChild(el);
-      });
-
-      const tray = document.getElementById('tray');
-      tray.innerHTML = '';
-      trayPieces.forEach(idx => {
-        const r = Math.floor(idx / n);
-        const c = idx % n;
-        const item = document.createElement('div');
-        item.className = `tray-piece ${selectedPiece === idx ? 'selected' : ''}`;
-        item.style.backgroundImage = `url("${src}")`;
-        item.style.backgroundSize = `${n * 100}% ${n * 100}%`;
-        item.style.backgroundPosition = `${(c / (n - 1)) * 100}% ${(r / (n - 1)) * 100}%`;
-        item.addEventListener('pointerdown', e => startDrag(e, idx, item));
-        tray.appendChild(item);
-      });
-
-      state.progress[p.id] = { placed: placedPieces, tray: trayPieces };
-      saveState();
-
-      if (placedCount === n * n) {
-        if (!state.completed.includes(p.id)) {
-          state.completed.push(p.id);
-          state.score += 100;
-          state.tokens += 20;
-          if (p.id === state.unlocked && state.unlocked < PAINTINGS.length) state.unlocked += 1;
-          saveState();
-          syncLeaderboard();
+    function findLinesToClear(cells) {
+      const rows = [];
+      const cols = [];
+      for (let r = 0; r < BOARD_SIZE; r++) {
+        let full = true;
+        for (let c = 0; c < BOARD_SIZE; c++) {
+          if (!cells[r * BOARD_SIZE + c]) { full = false; break; }
         }
-        beep(660, 0.22);
+        if (full) rows.push(r);
+      }
+      for (let c = 0; c < BOARD_SIZE; c++) {
+        let full = true;
+        for (let r = 0; r < BOARD_SIZE; r++) {
+          if (!cells[r * BOARD_SIZE + c]) { full = false; break; }
+        }
+        if (full) cols.push(c);
+      }
+      return { rows, cols };
+    }
+
+    function placeBlockAt(trayIdx, baseR, baseC) {
+      const block = trayBlocks[trayIdx];
+      if (!block) return false;
+      if (!canPlaceShape(block.shape, baseR, baseC)) {
+        beep(210, 0.1, 'sawtooth');
+        return false;
+      }
+
+      undoStack.push({
+        boardCells: boardCells.map(x => (x ? { ...x } : null)),
+        trayBlocks: trayBlocks.map(b => (b ? { ...b, shape: b.shape.map(p => [...p]) } : null)),
+        score: state.score,
+        tokens: state.tokens,
+        clearedLines: state.clearedLines,
+        combo: state.combo
+      });
+      if (undoStack.length > 20) undoStack.shift();
+
+      for (const [dr, dc] of block.shape) {
+        const idx = (baseR + dr) * BOARD_SIZE + (baseC + dc);
+        boardCells[idx] = { capId: block.capId, color: block.color };
+      }
+
+      trayBlocks[trayIdx] = null;
+      selectedTrayIndex = null;
+
+      let gained = block.shape.length * 10;
+      const { rows, cols } = findLinesToClear(boardCells);
+      const totalLines = rows.length + cols.length;
+      const toClear = new Set();
+
+      rows.forEach(r => {
+        for (let c = 0; c < BOARD_SIZE; c++) toClear.add(r * BOARD_SIZE + c);
+      });
+      cols.forEach(c => {
+        for (let r = 0; r < BOARD_SIZE; r++) toClear.add(r * BOARD_SIZE + c);
+      });
+
+      if (totalLines > 0) {
+        state.combo += 1;
+        state.clearedLines += totalLines;
+        gained += totalLines * 100 * state.combo;
+        state.tokens += totalLines * 5;
+
+        // Animate cleared caps
+        toClear.forEach(idx => {
+          const cellEl = document.querySelector(`.board-cell[data-idx="${idx}"] .cap-piece`);
+          if (cellEl) cellEl.classList.add('cap-clear-anim');
+        });
+
+        beep(740, 0.16, 'triangle');
+        showToast(`${totalLines} satır/sütun temizlendi! +${gained} puan`);
+
+        setTimeout(() => {
+          toClear.forEach(idx => { boardCells[idx] = null; });
+          refillTrayIfEmpty();
+          renderAll();
+        }, 240);
+      } else {
+        state.combo = 1;
+        beep(480, 0.07, 'sine');
+        refillTrayIfEmpty();
+      }
+
+      state.score += gained;
+      saveAll();
+      renderAll();
+      return true;
+    }
+
+    // =========================================================================
+    // 6. Rendering
+    // =========================================================================
+    function renderBoard(ghost = null) {
+      const grid = document.getElementById('boardGrid');
+      if (!grid.children.length) {
+        for (let i = 0; i < BOARD_SIZE * BOARD_SIZE; i++) {
+          const cell = document.createElement('div');
+          cell.className = 'board-cell';
+          cell.dataset.idx = String(i);
+          cell.addEventListener('click', () => {
+            if (selectedTrayIndex === null) return;
+            const r = Math.floor(i / BOARD_SIZE);
+            const c = i % BOARD_SIZE;
+            if (!placeBlockAt(selectedTrayIndex, r, c)) {
+              showToast('Bu alana kapak bloğu sığmıyor.');
+            }
+          });
+          grid.appendChild(cell);
+        }
+      }
+
+      const ghostSet = new Map();
+      if (ghost && ghost.block && ghost.baseR !== null) {
+        const valid = canPlaceShape(ghost.block.shape, ghost.baseR, ghost.baseC);
+        for (const [dr, dc] of ghost.block.shape) {
+          const r = ghost.baseR + dr;
+          const c = ghost.baseC + dc;
+          if (r >= 0 && r < BOARD_SIZE && c >= 0 && c < BOARD_SIZE) {
+            ghostSet.set(r * BOARD_SIZE + c, valid);
+          }
+        }
+      }
+
+      for (let i = 0; i < BOARD_SIZE * BOARD_SIZE; i++) {
+        const cell = grid.children[i];
+        cell.classList.remove('ghost-valid', 'ghost-invalid', 'line-preview');
+        if (ghostSet.has(i)) {
+          cell.classList.add(ghostSet.get(i) ? 'ghost-valid' : 'ghost-invalid');
+        }
+
+        const data = boardCells[i];
+        if (data) {
+          const cap = PAINTINGS.find(c => c.id === data.capId) || currentCap();
+          const src = getActivePieceSrc(cap);
+          let piece = cell.querySelector('.cap-piece');
+          if (!piece) {
+            piece = document.createElement('div');
+            piece.className = 'cap-piece';
+            cell.appendChild(piece);
+          }
+          piece.style.backgroundImage = `url("${src}")`;
+        } else {
+          cell.innerHTML = '';
+        }
       }
     }
 
-    function clearSelection() {
-      if (window.getSelection) {
-        const sel = window.getSelection();
-        if (sel && sel.removeAllRanges) sel.removeAllRanges();
+    function renderTray() {
+      const tray = document.getElementById('trayGrid');
+      tray.innerHTML = '';
+
+      trayBlocks.forEach((block, idx) => {
+        const slot = document.createElement('div');
+        slot.className = 'tray-slot';
+        if (!block) {
+          slot.classList.add('empty');
+          slot.innerHTML = '<span class="text-xs text-slate-600">Boş</span>';
+          tray.appendChild(slot);
+          return;
+        }
+
+        if (selectedTrayIndex === idx) slot.classList.add('selected');
+
+        const { rows, cols } = shapeBounds(block.shape);
+        const grid = document.createElement('div');
+        grid.className = 'shape-grid';
+        grid.style.gridTemplateColumns = `repeat(${cols}, 26px)`;
+        grid.style.gridTemplateRows = `repeat(${rows}, 26px)`;
+
+        const occupied = new Set(block.shape.map(([r, c]) => `${r},${c}`));
+        const cap = PAINTINGS.find(c => c.id === block.capId) || currentCap();
+        const src = getActivePieceSrc(cap);
+
+        for (let r = 0; r < rows; r++) {
+          for (let c = 0; c < cols; c++) {
+            const cell = document.createElement('div');
+            if (occupied.has(`${r},${c}`)) {
+              cell.className = 'shape-cell cap-piece';
+              cell.style.backgroundImage = `url("${src}")`;
+            } else {
+              cell.className = 'shape-cell empty-cell';
+            }
+            grid.appendChild(cell);
+          }
+        }
+
+        slot.appendChild(grid);
+
+        slot.addEventListener('click', () => {
+          selectedTrayIndex = selectedTrayIndex === idx ? null : idx;
+          renderTray();
+        });
+
+        slot.addEventListener('pointerdown', (e) => {
+          if (e.button !== 0 && e.pointerType === 'mouse') return;
+          selectedTrayIndex = idx;
+          startDrag(idx, e.clientX, e.clientY);
+        });
+
+        tray.appendChild(slot);
+      });
+    }
+
+    function renderHudAndCap() {
+      const cap = currentCap();
+      const src = getActivePieceSrc(cap);
+
+      document.getElementById('hudScore').textContent = String(state.score);
+      document.getElementById('hudTokens').textContent = String(state.tokens);
+      document.getElementById('hintCostLabel').textContent = String(configState.hintCost || state.hintCost || 15);
+      document.getElementById('comboBadge').textContent = `Kombo x${state.combo}`;
+      document.getElementById('clearedBadge').textContent = `${state.clearedLines} Temizlendi`;
+
+      document.getElementById('capTitle').textContent = cap.title;
+      document.getElementById('capMeta').textContent = `${cap.artist} · Satır/Sütun temizle`;
+      document.getElementById('capCodeBadge').textContent = `#${cap.id}`;
+      document.getElementById('previewTitle').textContent = cap.title;
+      document.getElementById('previewCategory').textContent = cap.artist;
+
+      document.getElementById('headerCapThumb').src = src;
+      document.getElementById('previewCapImg').src = src;
+      document.getElementById('btnSound').textContent = `Ses: ${state.sound ? 'Açık' : 'Kapalı'}`;
+
+      // Announcement
+      const annBar = document.getElementById('announcementBar');
+      if (configState.announcement && configState.announcement.trim()) {
+        document.getElementById('announcementText').textContent = configState.announcement;
+        annBar.classList.remove('hidden');
+      } else {
+        annBar.classList.add('hidden');
+      }
+
+      // Maintenance with Admin Bypass
+      const maintEl = document.getElementById('maintenanceScreen');
+      const bypassBadge = document.getElementById('adminBypassBadge');
+      if (configState.maintenanceEnabled && !isAdminSession()) {
+        document.getElementById('maintenanceReason').textContent =
+          configState.maintenanceReason || 'Sistem bakım çalışması sürüyor.';
+        maintEl.classList.remove('hidden');
+        bypassBadge.classList.add('hidden');
+      } else {
+        maintEl.classList.add('hidden');
+        bypassBadge.classList.toggle('hidden', !isAdminSession());
       }
     }
 
-    function startDrag(e, pieceIdx, sourceEl) {
-      if (e.button !== undefined && e.button !== 0 && e.pointerType === 'mouse') return;
-      e.preventDefault();
-      clearSelection();
-      selectedPiece = pieceIdx;
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboardList');
+      const sorted = [...leaderboard].sort((a, b) => b.score - a.score).slice(0, 5);
+      if (!sorted.length) {
+        list.innerHTML = '<p class="text-slate-500">Henüz kayıtlı skor yok.</p>';
+        return;
+      }
+      list.innerHTML = sorted.map((row, i) => `
+        <div class="flex items-center justify-between px-2.5 py-1.5 rounded-lg bg-slate-900/80 border border-slate-800">
+          <span><strong class="text-purple-300">#${i + 1}</strong> ${row.nick}</span>
+          <span class="font-bold text-white">${row.score}</span>
+        </div>
+      `).join('');
+    }
 
-      const rect = sourceEl.getBoundingClientRect();
-      const size = Math.max(56, Math.min(rect.width || 72, 92));
-      const ghost = document.createElement('div');
-      ghost.className = 'drag-piece';
-      const n = currentPainting.grid;
-      const r = Math.floor(pieceIdx / n);
-      const c = pieceIdx % n;
-      ghost.style.width = `${size}px`;
-      ghost.style.height = `${size}px`;
-      ghost.style.backgroundImage = `url("${imgSrcs(currentPainting.id)[0]}")`;
-      ghost.style.backgroundSize = `${n * 100}% ${n * 100}%`;
-      ghost.style.backgroundPosition = `${(c / (n - 1)) * 100}% ${(r / (n - 1)) * 100}%`;
-      ghost.style.left = `${e.clientX - size / 2}px`;
-      ghost.style.top = `${e.clientY - size / 2}px`;
+    function renderAll() {
+      renderHudAndCap();
+      renderBoard();
+      renderTray();
+      renderLeaderboard();
+    }
+
+    // =========================================================================
+    // 7. Pointer / Touch Drag-and-Drop
+    // =========================================================================
+    function startDrag(trayIdx, clientX, clientY) {
+      const block = trayBlocks[trayIdx];
+      if (!block) return;
+
+      const { rows, cols } = shapeBounds(block.shape);
+      const cap = PAINTINGS.find(c => c.id === block.capId) || currentCap();
+      const src = getActivePieceSrc(cap);
+      const occupied = new Set(block.shape.map(([r, c]) => `${r},${c}`));
+
+      const dragEl = document.createElement('div');
+      dragEl.className = 'drag-shape';
+      dragEl.style.gridTemplateColumns = `repeat(${cols}, 34px)`;
+      dragEl.style.gridTemplateRows = `repeat(${rows}, 34px)`;
+
+      for (let r = 0; r < rows; r++) {
+        for (let c = 0; c < cols; c++) {
+          const cell = document.createElement('div');
+          if (occupied.has(`${r},${c}`)) {
+            cell.className = 'shape-cell cap-piece';
+            cell.style.backgroundImage = `url("${src}")`;
+          } else {
+            cell.className = 'shape-cell empty-cell';
+          }
+          dragEl.appendChild(cell);
+        }
+      }
 
       const layer = document.getElementById('dragLayer');
       layer.innerHTML = '';
-      layer.appendChild(ghost);
-      document.body.classList.add('is-dragging');
-      dragState = { pieceIdx, size, ghost };
+      layer.appendChild(dragEl);
+
+      dragSession = { trayIdx, block, dragEl };
+      moveDrag(clientX, clientY);
     }
 
-    window.addEventListener('pointermove', e => {
-      if (!dragState) return;
-      clearSelection();
-      dragState.ghost.style.left = `${e.clientX - dragState.size / 2}px`;
-      dragState.ghost.style.top = `${e.clientY - dragState.size / 2}px`;
-    });
-
-    window.addEventListener('pointerup', e => {
-      if (!dragState) return;
-      const { pieceIdx } = dragState;
-      document.getElementById('dragLayer').innerHTML = '';
-      document.body.classList.remove('is-dragging');
-      dragState = null;
-
-      const board = document.getElementById('board');
-      const rect = board.getBoundingClientRect();
-      const inside = e.clientX >= rect.left && e.clientX <= rect.right && e.clientY >= rect.top && e.clientY <= rect.bottom;
-      if (!inside) return;
-
-      const n = currentPainting.grid;
-      const col = Math.floor(((e.clientX - rect.left) / rect.width) * n);
-      const row = Math.floor(((e.clientY - rect.top) / rect.height) * n);
-      const targetIdx = row * n + col;
-
-      if (targetIdx === pieceIdx) {
-        historyStack.push({ pieceIdx, prevPlaced: { ...placedPieces }, prevTray: [...trayPieces] });
-        placedPieces[pieceIdx] = true;
-        trayPieces = trayPieces.filter(x => x !== pieceIdx);
-        state.score += 10;
-        beep(580, 0.08);
-        renderBoardAndTray();
-      } else {
-        board.classList.remove('shake');
-        void board.offsetWidth;
-        board.classList.add('shake');
-        beep(170, 0.14);
+    function hitBoardCell(clientX, clientY) {
+      const grid = document.getElementById('boardGrid');
+      const rect = grid.getBoundingClientRect();
+      if (clientX < rect.left || clientX > rect.right || clientY < rect.top || clientY > rect.bottom) {
+        return null;
       }
+      const c = Math.floor(((clientX - rect.left) / rect.width) * BOARD_SIZE);
+      const r = Math.floor(((clientY - rect.top) / rect.height) * BOARD_SIZE);
+      return { r: Math.max(0, Math.min(BOARD_SIZE - 1, r)), c: Math.max(0, Math.min(BOARD_SIZE - 1, c)) };
+    }
+
+    function moveDrag(clientX, clientY) {
+      if (!dragSession) return;
+      dragSession.dragEl.style.left = `${clientX}px`;
+      dragSession.dragEl.style.top = `${clientY}px`;
+
+      const hit = hitBoardCell(clientX, clientY - 28);
+      if (hit) {
+        renderBoard({ block: dragSession.block, baseR: hit.r, baseC: hit.c });
+      } else {
+        renderBoard(null);
+      }
+    }
+
+    function endDrag(clientX, clientY) {
+      if (!dragSession) return;
+      const { trayIdx, block } = dragSession;
+      const hit = hitBoardCell(clientX, clientY - 28);
+      document.getElementById('dragLayer').innerHTML = '';
+      dragSession = null;
+
+      if (hit && canPlaceShape(block.shape, hit.r, hit.c)) {
+        placeBlockAt(trayIdx, hit.r, hit.c);
+      } else {
+        renderBoard(null);
+        renderTray();
+      }
+    }
+
+    window.addEventListener('pointermove', (e) => {
+      if (!dragSession) return;
+      moveDrag(e.clientX, e.clientY);
     });
 
-    document.getElementById('btnStart').addEventListener('click', () => {
-      const nick = document.getElementById('playerNick').value.trim();
-      if (nick) state.nick = nick;
-      saveState();
-      renderGallery();
-      showSection('menu');
+    window.addEventListener('pointerup', (e) => {
+      if (!dragSession) return;
+      endDrag(e.clientX, e.clientY);
     });
 
-    document.getElementById('btnBackMenu').addEventListener('click', () => {
-      renderGallery();
-      showSection('menu');
-    });
-
+    // =========================================================================
+    // 8. Controls, Gallery & Admin v65
+    // =========================================================================
     document.getElementById('btnHint').addEventListener('click', () => {
-      if (!currentPainting || !trayPieces.length) return;
-      const cost = configState.hint_cost || state.hintCost || 15;
-      if (state.tokens < cost) return alert('Yeterli jeton yok.');
-      const pieceIdx = trayPieces[0];
-      historyStack.push({ pieceIdx, prevPlaced: { ...placedPieces }, prevTray: [...trayPieces] });
-      state.tokens -= cost;
-      placedPieces[pieceIdx] = true;
-      trayPieces = trayPieces.filter(x => x !== pieceIdx);
-      beep(620, 0.1);
-      renderBoardAndTray();
+      const cost = configState.hintCost || state.hintCost || 15;
+      if (state.tokens < cost) {
+        showToast('Yeterli jeton yok.');
+        return;
+      }
+      const idx = trayBlocks.findIndex(Boolean);
+      if (idx === -1) return;
+      const block = trayBlocks[idx];
+      for (let r = 0; r < BOARD_SIZE; r++) {
+        for (let c = 0; c < BOARD_SIZE; c++) {
+          if (canPlaceShape(block.shape, r, c)) {
+            state.tokens -= cost;
+            placeBlockAt(idx, r, c);
+            showToast('İpucuyla uygun kapak bloğu yerleştirildi.');
+            return;
+          }
+        }
+      }
+      showToast('Tahtada uygun yer bulunamadı.');
     });
 
     document.getElementById('btnShuffle').addEventListener('click', () => {
-      trayPieces = shuffleArray(trayPieces);
-      renderBoardAndTray();
+      trayBlocks = [createRandomTrayBlock(), createRandomTrayBlock(), createRandomTrayBlock()];
+      selectedTrayIndex = null;
+      beep(600, 0.08);
+      renderTray();
+      showToast('Kapak blokları yenilendi.');
     });
 
     document.getElementById('btnUndo').addEventListener('click', () => {
-      const last = historyStack.pop();
-      if (!last) return;
-      placedPieces = last.prevPlaced;
-      trayPieces = last.prevTray;
-      renderBoardAndTray();
+      const prev = undoStack.pop();
+      if (!prev) {
+        showToast('Geri alınacak hamle yok.');
+        return;
+      }
+      boardCells = prev.boardCells;
+      trayBlocks = prev.trayBlocks;
+      state.score = prev.score;
+      state.tokens = prev.tokens;
+      state.clearedLines = prev.clearedLines;
+      state.combo = prev.combo;
+      selectedTrayIndex = null;
+      saveAll();
+      renderAll();
+      showToast('Son hamle geri alındı.');
     });
 
-    document.getElementById('btnSound').addEventListener('click', e => {
+    document.getElementById('btnSound').addEventListener('click', () => {
       state.sound = !state.sound;
-      e.target.textContent = `Ses: ${state.sound ? 'Açık' : 'Kapalı'}`;
-      saveState();
+      saveAll();
+      renderHudAndCap();
     });
 
-    document.getElementById('btnHelp').addEventListener('click', () => document.getElementById('helpModal').classList.remove('hidden'));
-    document.getElementById('closeHelp').addEventListener('click', () => document.getElementById('helpModal').classList.add('hidden'));
-
-    document.getElementById('btnLeaderboard').addEventListener('click', async () => {
-      document.getElementById('lbModal').classList.remove('hidden');
-      const body = document.getElementById('lbBody');
-      if (!sb) return (body.textContent = 'Supabase bağlantısı yok.');
-      const { data, error } = await sb.from('leaderboard').select('nick,score,banned').order('score', { ascending: false }).limit(25);
-      if (error) return (body.textContent = `Sıralama alınamadı: ${error.message}`);
-      const rows = (data || []).filter(r => !r.banned);
-      body.innerHTML = `<table><thead><tr><th>#</th><th>Rumuz</th><th>Puan</th></tr></thead><tbody>${
-        rows.map((r, i) => `<tr><td>${i + 1}</td><td>${r.nick}</td><td>${r.score}</td></tr>`).join('')
-      }</tbody></table>`;
-    });
-    document.getElementById('closeLb').addEventListener('click', () => document.getElementById('lbModal').classList.add('hidden'));
-
-    async function syncLeaderboard() {
-      if (!sb) return;
-      try {
-        localStorage.setItem(LB_KEY, JSON.stringify({ nick: state.nick, score: state.score }));
-        await sb.from('leaderboard').upsert({ nick: state.nick, score: state.score }, { onConflict: 'nick' });
-      } catch {}
-    }
-
-    async function writeAuditLog(action, target = null, detail = {}) {
-      if (!sb) return;
-      try {
-        const { data } = await sb.auth.getUser();
-        const email = data?.user?.email || ADMIN_EMAIL;
-        await sb.from('admin_logs').insert({ admin_email: email, action, target, detail });
-      } catch {}
-    }
-
-    function populateFeaturedSelect() {
-      const sel = document.getElementById('featuredArtSelect');
-      sel.innerHTML = '<option value="">Haftanın Eseri: Yok</option>' +
-        PAINTINGS.map(p => `<option value="${p.id}">${p.id}. ${p.title}</option>`).join('');
-      sel.value = configState.featured_painting ?? '';
-    }
-
-    function switchAdminTab(tab) {
-      document.querySelectorAll('.tab-btn').forEach(b => b.classList.toggle('active', b.dataset.tab === tab));
-      document.querySelectorAll('.tab-pane').forEach(p => p.classList.toggle('hidden', p.id !== `tab-${tab}`));
-      if (tab === 'players') loadAdminPlayers();
-      if (tab === 'arts') renderAdminArts();
-      if (tab === 'logs') loadAdminLogs();
-    }
-
-    document.querySelectorAll('.tab-btn').forEach(btn => {
-      btn.addEventListener('click', () => switchAdminTab(btn.dataset.tab));
+    document.getElementById('btnResetBoard').addEventListener('click', () => {
+      boardCells = Array(BOARD_SIZE * BOARD_SIZE).fill(null);
+      state.combo = 1;
+      undoStack = [];
+      saveAll();
+      renderAll();
+      showToast('Tahta temizlendi.');
     });
 
-    async function openAdminModal() {
-      document.getElementById('adminModal').classList.remove('hidden');
-      populateFeaturedSelect();
-      if (!sb) {
-        document.getElementById('adminStatus').textContent = 'Supabase anahtarı tanımlı değil.';
-        return;
-      }
-      const { data } = await sb.auth.getSession();
-      const userEmail = data?.session?.user?.email;
-     const logged = await refreshAdminSession();
-      document.getElementById('adminLoginBox').classList.toggle('hidden', logged);
-      document.getElementById('adminPanelBox').classList.toggle('hidden', !logged);
-      document.getElementById('btnAdminLogout').classList.toggle('hidden', !logged);
-      if (logged) {
-        applyConfigUI();
-        switchAdminTab('live');
-      }
-    }
-
-    document.getElementById('btnAdmin').addEventListener('click', openAdminModal);
-    document.getElementById('btnMaintAdmin').addEventListener('click', openAdminModal);
-    document.getElementById('closeAdmin').addEventListener('click', () => document.getElementById('adminModal').classList.add('hidden'));
-
-    document.getElementById('btnAdminLogin').addEventListener('click', async () => {
-      if (!sb) return alert('Supabase anahtarı tanımlı değil.');
-      const password = document.getElementById('adminPass').value;
-      const { data, error } = await sb.auth.signInWithPassword({ email: ADMIN_EMAIL, password });
-      if (error || data?.user?.email !== ADMIN_EMAIL) {
-        document.getElementById('adminStatus').textContent = error?.message || 'Yetkisiz hesap.';
-        return;
-      }
-      document.getElementById('adminLoginBox').classList.add('hidden');
-      document.getElementById('adminPanelBox').classList.remove('hidden');
-      document.getElementById('btnAdminLogout').classList.remove('hidden');
-      document.getElementById('adminStatus').textContent = 'Giriş başarılı.';
-      await loadConfig();
-      switchAdminTab('live');
-      isAdminSession = true;
-      applyConfigUI();
+    document.getElementById('btnSubmitScore').addEventListener('click', () => {
+      leaderboard.push({ nick: state.nick || 'Oyuncu', score: state.score, capId: state.capId });
+      leaderboard.sort((a, b) => b.score - a.score);
+      leaderboard = leaderboard.slice(0, 10);
+      saveAll();
+      renderLeaderboard();
+      showToast('Skor liderlik tablosuna eklendi.');
     });
 
-    document.getElementById('btnAdminLogout').addEventListener('click', async () => {
-      if (sb) await sb.auth.signOut();
-      document.getElementById('adminPanelBox').classList.add('hidden');
-      document.getElementById('btnAdminLogout').classList.add('hidden');
-      document.getElementById('adminLoginBox').classList.remove('hidden');
-      isAdminSession = false;
-      applyConfigUI();
-    });
-
-    async function saveConfigPayload(overrides = {}) {
-      const payload = {
-        id: 1,
-        announcement: document.getElementById('announceInput').value.trim(),
-        announcement_type: document.getElementById('announceType').value,
-        default_tokens: Number(document.getElementById('tokensInput').value || 100),
-        hint_cost: Math.max(1, Number(document.getElementById('hintCostInput').value || 15)),
-        maintenance_msg: document.getElementById('maintenanceMsgInput').value.trim() || 'Bakım çalışması sürüyor.',
-        maintenance: document.getElementById('maintenanceCheck').checked,
-        featured_painting: document.getElementById('featuredArtSelect').value ? Number(document.getElementById('featuredArtSelect').value) : null,
-        updated_at: new Date().toISOString(),
-        ...overrides
-      };
-      if (!sb) return;
-      const { error } = await sb.from('site_config').upsert(payload, { onConflict: 'id' });
-      if (error) {
-        document.getElementById('adminStatus').textContent = `Kaydedilemedi: ${error.message}`;
-        return;
-      }
-      configState = { ...configState, ...payload };
-      applyConfigUI();
-      await writeAuditLog('config_update', 'site_config', payload);
-      document.getElementById('adminStatus').textContent = 'Canlı ayarlar Supabase’e kaydedildi.';
-    }
-
-    document.getElementById('btnSaveConfig').addEventListener('click', () => saveConfigPayload());
-    document.getElementById('btnClearAnnounce').addEventListener('click', () => {
-      document.getElementById('announceInput').value = '';
-      saveConfigPayload({ announcement: '' });
-    });
-
-    async function loadAdminPlayers() {
-      const box = document.getElementById('adminPlayers');
-      if (!sb) return;
-      const { data, error } = await sb.from('leaderboard').select('nick,score,banned').order('score', { ascending: false }).limit(100);
-      if (error) return (box.textContent = `Oyuncular alınamadı: ${error.message}`);
-      playersCache = data || [];
-      renderAdminPlayersTable();
-    }
-
-    function renderAdminPlayersTable() {
-      const q = document.getElementById('playerSearch').value.trim().toLowerCase();
-      const filter = document.getElementById('playerFilter').value;
-      const rows = playersCache.filter(r => {
-        if (q && !String(r.nick).toLowerCase().includes(q)) return false;
-        if (filter === 'active' && r.banned) return false;
-        if (filter === 'banned' && !r.banned) return false;
-        return true;
-      });
-      const box = document.getElementById('adminPlayers');
-      box.innerHTML = `<table><thead><tr><th>Rumuz</th><th>Puan</th><th>Durum</th><th>İşlem</th></tr></thead><tbody>${
-        rows.map(r => `
-          <tr>
-            <td>${r.nick}</td>
-            <td><input class="field" data-score-nick="${r.nick}" type="number" value="${r.score}" style="width:86px;padding:5px 8px;" /></td>
-            <td><span class="pill ${r.banned ? 'err' : 'ok'}">${r.banned ? 'Banlı' : 'Aktif'}</span></td>
-            <td style="display:flex;gap:4px;flex-wrap:wrap;">
-              <button class="btn sm" onclick="adminAdjustScore('${r.nick}', 50)">+50</button>
-              <button class="btn sm" onclick="adminAdjustScore('${r.nick}', -50)">-50</button>
-              <button class="btn sm ok" onclick="adminSaveRowScore('${r.nick}')">Kaydet</button>
-              <button class="btn sm ${r.banned ? 'ok' : 'danger'}" onclick="adminToggleBan('${r.nick}', ${!r.banned})">${r.banned ? 'Ban Aç' : 'Banla'}</button>
-              <button class="btn sm danger" onclick="adminDeletePlayer('${r.nick}')">Sil</button>
-            </td>
-          </tr>
-        `).join('')
-      }</tbody></table>`;
-    }
-
-    window.adminSaveRowScore = async (nick) => {
-      const input = document.querySelector(`[data-score-nick="${nick}"]`);
-      const score = Number(input?.value || 0);
-      const { error } = await sb.from('leaderboard').update({ score }).eq('nick', nick);
-      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} puanı ${score} yapıldı.`;
-      await writeAuditLog('score_set', nick, { score });
-      loadAdminPlayers();
-    };
-
-    window.adminAdjustScore = async (nick, delta) => {
-      const row = playersCache.find(r => r.nick === nick);
-      const score = Math.max(0, Number(row?.score || 0) + delta);
-      const { error } = await sb.from('leaderboard').update({ score }).eq('nick', nick);
-      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} puanı ${score} oldu.`;
-      await writeAuditLog('score_delta', nick, { delta, score });
-      loadAdminPlayers();
-    };
-
-    window.adminToggleBan = async (nick, banned) => {
-      const { error } = await sb.from('leaderboard').update({ banned }).eq('nick', nick);
-      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} ${banned ? 'banlandı' : 'banı açıldı'}.`;
-      await writeAuditLog(banned ? 'ban' : 'unban', nick);
-      loadAdminPlayers();
-    };
-
-    window.adminDeletePlayer = async (nick) => {
-      if (!confirm(`${nick} kaydı silinsin mi?`)) return;
-      const { error } = await sb.from('leaderboard').delete().eq('nick', nick);
-      document.getElementById('adminStatus').textContent = error ? error.message : `${nick} silindi.`;
-      await writeAuditLog('delete_player', nick);
-      loadAdminPlayers();
-    };
-
-    document.getElementById('playerSearch').addEventListener('input', renderAdminPlayersTable);
-    document.getElementById('playerFilter').addEventListener('change', renderAdminPlayersTable);
-    document.getElementById('btnRefreshPlayers').addEventListener('click', loadAdminPlayers);
-
-    document.getElementById('btnExportCsv').addEventListener('click', () => {
-      const lines = ['nick,score,banned', ...playersCache.map(r => `${r.nick},${r.score},${Boolean(r.banned)}`)];
-      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'artblast-leaderboard.csv';
-      a.click();
-      URL.revokeObjectURL(url);
-    });
-
-    function renderAdminArts() {
-      const box = document.getElementById('adminArtsList');
-      box.innerHTML = PAINTINGS.map(p => {
-        const isUnlocked = p.id <= state.unlocked;
-        const isFeat = Number(configState.featured_painting) === p.id;
-        return `
-          <div class="art-row">
-            <strong>${p.id}. ${p.title}</strong>
-            <span style="color:var(--muted);">${isUnlocked ? 'Açık' : 'Kilitli'}${isFeat ? ' · Öne çıkan' : ''}</span>
-            <div style="display:flex;gap:4px;flex-wrap:wrap;">
-              <button class="btn sm" onclick="adminSetUnlock(${p.id})">Buraya Aç</button>
-              <button class="btn sm" onclick="adminSetFeatured(${isFeat ? 'null' : p.id})">${isFeat ? 'Vurgula Kaldır' : 'Öne Çıkar'}</button>
-            </div>
+    // Gallery
+    function openGallery() {
+      const grid = document.getElementById('galleryGrid');
+      grid.innerHTML = '';
+      PAINTINGS.forEach(cap => {
+        const src = makeRealisticCapDataUrl(cap);
+        const card = document.createElement('button');
+        card.className = `p-3 rounded-2xl border text-left transition flex flex-col items-center gap-2 ${
+          cap.id === state.capId
+            ? 'bg-purple-900/40 border-purple-400'
+            : 'bg-slate-900/70 border-slate-800 hover:border-purple-500/50'
+        }`;
+        card.innerHTML = `
+          <img src="${src}" alt="${cap.title}" class="w-16 h-16 rounded-full shadow-lg" />
+          <div class="text-center">
+            <div class="text-xs font-bold text-white">${cap.title}</div>
+            <div class="text-[11px] text-slate-400">${cap.artist}</div>
           </div>
         `;
-      }).join('');
+        card.addEventListener('click', () => {
+          state.capId = cap.id;
+          saveAll();
+          renderAll();
+          document.getElementById('galleryModal').classList.add('hidden');
+          showToast(`${cap.title} seçildi.`);
+        });
+        grid.appendChild(card);
+      });
+      document.getElementById('galleryModal').classList.remove('hidden');
     }
 
-    window.adminSetUnlock = async (id) => {
-      state.unlocked = id;
-      saveState();
-      renderGallery();
-      renderAdminArts();
-      await writeAuditLog('unlock_set', `painting_${id}`);
-      document.getElementById('adminStatus').textContent = `Açık eser sınırı ${id} yapıldı.`;
-    };
+    document.getElementById('btnGallery').addEventListener('click', openGallery);
+    document.getElementById('closeGallery').addEventListener('click', () => {
+      document.getElementById('galleryModal').classList.add('hidden');
+    });
 
-    window.adminSetFeatured = async (id) => {
-      await saveConfigPayload({ featured_painting: id });
-      renderAdminArts();
-    };
+    // Admin Modal
+    function syncAdminForm() {
+      document.getElementById('adminSessionLabel').textContent = isAdminSession()
+        ? `Aktif (${state.adminEmail})`
+        : 'Kapalı';
+      document.getElementById('adminStatusText').textContent =
+        SUPABASE_URL && SUPABASE_KEY ? 'Supabase bağlı' : 'Yerel v65 mod (placeholder anahtar)';
+      document.getElementById('cfgAnnouncement').value = configState.announcement || '';
+      document.getElementById('cfgHintCost').value = configState.hintCost || 15;
+      document.getElementById('cfgNick').value = state.nick || 'Oyuncu';
+      document.getElementById('cfgMaintEnabled').checked = Boolean(configState.maintenanceEnabled);
+      document.getElementById('cfgMaintReason').value = configState.maintenanceReason || '';
 
-    document.getElementById('btnUnlockAll').addEventListener('click', () => adminSetUnlock(PAINTINGS.length));
-    document.getElementById('btnLockReset').addEventListener('click', () => adminSetUnlock(1));
+      document.getElementById('adminLeaderboard').innerHTML = leaderboard.length
+        ? leaderboard.map((r, i) => `<div class="p-2 rounded bg-slate-900 border border-slate-800">#${i + 1} ${r.nick} — ${r.score} puan</div>`).join('')
+        : '<div class="text-slate-500">Kayıt yok.</div>';
 
-    async function loadAdminLogs() {
-      const box = document.getElementById('adminLogs');
-      if (!sb) return;
-      const { data, error } = await sb.from('admin_logs').select('*').order('created_at', { ascending: false }).limit(40);
-      if (error) return (box.textContent = `Loglar alınamadı: ${error.message}`);
-      box.innerHTML = `<table><thead><tr><th>Tarih</th><th>İşlem</th><th>Hedef</th></tr></thead><tbody>${
-        (data || []).map(l => `<tr><td>${new Date(l.created_at).toLocaleString('tr-TR')}</td><td>${l.action}</td><td>${l.target || '-'}</td></tr>`).join('')
-      }</tbody></table>`;
+      document.getElementById('adminLogsList').innerHTML = adminLogs.length
+        ? adminLogs.map(l => `<div class="p-2 rounded bg-slate-900 border border-slate-800">[${l.time}] ${l.actor}: ${l.action}</div>`).join('')
+        : '<div class="text-slate-500">Henüz denetim kaydı yok.</div>';
     }
-    document.getElementById('btnRefreshLogs').addEventListener('click', loadAdminLogs);
 
-    populateFeaturedSelect();
-    updateTopbar();
-    renderGallery();
-    loadConfig();
-    subscribeRealtime();
+    function openAdmin() {
+      syncAdminForm();
+      document.getElementById('adminModal').classList.remove('hidden');
+    }
+
+    document.getElementById('btnAdmin').addEventListener('click', openAdmin);
+    document.getElementById('btnMaintAdmin').addEventListener('click', openAdmin);
+    document.getElementById('btnMaintRetry').addEventListener('click', renderHudAndCap);
+    document.getElementById('closeAdmin').addEventListener('click', () => {
+      document.getElementById('adminModal').classList.add('hidden');
+    });
+
+    document.querySelectorAll('.admin-tab').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const tab = btn.dataset.tab;
+        document.querySelectorAll('.admin-tab').forEach(b => {
+          b.className = 'admin-tab btn-neon px-3 py-1.5 text-xs bg-slate-800 text-slate-200';
+        });
+        btn.className = 'admin-tab btn-neon px-3 py-1.5 text-xs bg-purple-600 text-white';
+        document.querySelectorAll('.admin-pane').forEach(p => p.classList.add('hidden'));
+        document.getElementById(`tab-${tab}`).classList.remove('hidden');
+      });
+    });
+
+    document.getElementById('btnAdminLogin').addEventListener('click', () => {
+      const email = document.getElementById('adminEmailInput').value.trim().toLowerCase();
+      if (email !== ADMIN_EMAIL.toLowerCase()) {
+        showToast('Yetkisiz yönetici e-postası.');
+        return;
+      }
+      state.adminEmail = email;
+      addLog('Admin oturumu açıldı (maintenance bypass aktif)');
+      saveAll();
+      syncAdminForm();
+      renderHudAndCap();
+      showToast('Admin oturumu açıldı.');
+    });
+
+    document.getElementById('btnAdminLogout').addEventListener('click', () => {
+      addLog('Admin oturumu kapatıldı');
+      state.adminEmail = '';
+      saveAll();
+      syncAdminForm();
+      renderHudAndCap();
+      showToast('Oturum kapatıldı.');
+    });
+
+    document.getElementById('btnSaveConfig').addEventListener('click', () => {
+      configState.announcement = document.getElementById('cfgAnnouncement').value.trim();
+      configState.hintCost = Math.max(1, Number(document.getElementById('cfgHintCost').value) || 15);
+      state.nick = document.getElementById('cfgNick').value.trim() || 'Oyuncu';
+      state.hintCost = configState.hintCost;
+      addLog('Genel ayarlar güncellendi');
+      saveAll();
+      renderAll();
+      showToast('Ayarlar kaydedildi.');
+    });
+
+    document.getElementById('btnSaveMaint').addEventListener('click', () => {
+      configState.maintenanceEnabled = document.getElementById('cfgMaintEnabled').checked;
+      configState.maintenanceReason = document.getElementById('cfgMaintReason').value.trim() || 'Bakım çalışması sürüyor.';
+      addLog(`Bakım modu: ${configState.maintenanceEnabled ? 'AÇIK' : 'KAPALI'}`);
+      saveAll();
+      renderHudAndCap();
+      showToast('Bakım durumu güncellendi.');
+    });
+
+    document.getElementById('btnGrantTokens').addEventListener('click', () => {
+      state.tokens += 100;
+      addLog('+100 jeton eklendi');
+      saveAll();
+      syncAdminForm();
+      renderHudAndCap();
+      showToast('+100 jeton eklendi.');
+    });
+
+    document.getElementById('btnResetScore').addEventListener('click', () => {
+      state.score = 0;
+      state.clearedLines = 0;
+      state.combo = 1;
+      addLog('Skor sıfırlandı');
+      saveAll();
+      syncAdminForm();
+      renderHudAndCap();
+      showToast('Skor sıfırlandı.');
+    });
+
+    // =========================================================================
+    // 9. Boot
+    // =========================================================================
+    (function init() {
+      // Pre-generate all 16 realistic bottle caps on load
+      PAINTINGS.forEach(cap => makeRealisticCapDataUrl(cap));
+      refillTrayIfEmpty();
+      renderAll();
+    })();
   </script>
 </body>
 </html>
