@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.skyrenw.twa",
+        "sha256_cert_fingerprints": ["4A:AC:C0:B8:58:0C:B5:99:F2:9F:14:51:67:97:2D:3B:87:DE:C3:E8:EA:82:0E:6D:E7:D0:08:B8:64:86:90:6A"]
+      }
+    }]
