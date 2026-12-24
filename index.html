@@ -1235,214 +1235,211 @@
 
     // İmza:(@skyren_w) | Admin: kaanorl_ | ArtBlasT v66
     window.ARTBLAST_SIGNATURE = Object.freeze({
-       handle: "skyren_w",
+      handle: "skyren_w",
       adminNick: "kaanorl_",
       version: "v66-caps"
     });
-  <!-- ArtBlasT Değerler Eğitimi Başarı Kartı (Hazır Modül) -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  </script>
 
-<style>
-  #valuesCardModal.hidden { display: none !important; }
-  #valuesCardModal {
-    position: fixed;
-    inset: 0;
-    z-index: 999;
-    background: rgba(7, 5, 15, 0.86);
-    display: grid;
-    place-items: center;
-    padding: 20px;
-    text-align: center;
-  }
-  .values-card-box {
-    max-width: 430px;
-    width: 100%;
-    padding: 28px;
-    border-radius: 22px;
-    background: linear-gradient(160deg, #16102b, #0c0819);
-    border: 2px solid #f5c542;
-    box-shadow: 0 0 36px rgba(245, 197, 66, 0.25);
-    color: #fff;
-  }
-  .values-card-nick {
-    margin: 16px 0 20px;
-    padding: 12px 14px;
-    border-radius: 12px;
-    background: rgba(245, 197, 66, 0.1);
-    border: 1px dashed #f5c542;
-  }
-  .values-card-nick span {
-    display: block;
-    font-size: 12px;
-    color: #cbd5e1;
-  }
-  .values-card-nick strong {
-    font-size: 21px;
-    color: #f5c542;
-    word-break: break-word;
-  }
-  .values-card-actions {
-    display: flex;
-    gap: 10px;
-    justify-content: center;
-    flex-wrap: wrap;
-  }
-  .values-btn-primary {
-    padding: 12px 20px;
-    border: 0;
-    border-radius: 12px;
-    background: linear-gradient(135deg, #f5c542, #e09f1f);
-    color: #111;
-    font-weight: 700;
-    cursor: pointer;
-  }
-  .values-btn-secondary {
-    padding: 12px 18px;
-    border-radius: 12px;
-    border: 1px solid #475569;
-    background: transparent;
-    color: #e2e8f0;
-    cursor: pointer;
-  }
-</style>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 
-<div id="valuesCardModal" class="hidden" role="dialog" aria-modal="true">
-  <div class="values-card-box">
-    <div style="font-size:44px; line-height:1; margin-bottom:8px;">🏆</div>
-    <h2 style="margin:0 0 8px; color:#f5c542;">Tebrikler!</h2>
-    <p style="margin:0; color:#e2e8f0; line-height:1.5;">
-      Değerler Eğitimi görevlerinin tamamını bitirdin. Bu kartı kazanma hakkı kazandın!
-    </p>
-    <div class="values-card-nick">
-      <span>Rumuz</span>
-      <strong id="valuesCardNickText">Oyuncu</strong>
-    </div>
-    <div class="values-card-actions">
-      <button type="button" id="valuesCardDownloadBtn" class="values-btn-primary">Kartı İndir (PDF)</button>
-      <button type="button" id="valuesCardCloseBtn" class="values-btn-secondary">Kapat</button>
+  <style>
+    #valuesCardModal.hidden { display: none !important; }
+    #valuesCardModal {
+      position: fixed;
+      inset: 0;
+      z-index: 999;
+      background: rgba(7, 5, 15, 0.86);
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    .values-card-box {
+      max-width: 430px;
+      width: 100%;
+      padding: 28px;
+      border-radius: 22px;
+      background: linear-gradient(160deg, #16102b, #0c0819);
+      border: 2px solid #f5c542;
+      box-shadow: 0 0 36px rgba(245, 197, 66, 0.25);
+      color: #fff;
+    }
+    .values-card-nick {
+      margin: 16px 0 20px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: rgba(245, 197, 66, 0.1);
+      border: 1px dashed #f5c542;
+    }
+    .values-card-nick span { display: block; font-size: 12px; color: #cbd5e1; }
+    .values-card-nick strong { font-size: 21px; color: #f5c542; word-break: break-word; }
+    .values-card-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    .values-btn-primary {
+      padding: 12px 20px; border: 0; border-radius: 12px;
+      background: linear-gradient(135deg, #f5c542, #e09f1f); color: #111; font-weight: 700; cursor: pointer;
+    }
+    .values-btn-secondary {
+      padding: 12px 18px; border-radius: 12px; border: 1px solid #475569;
+      background: transparent; color: #e2e8f0; cursor: pointer;
+    }
+  </style>
+
+  <div id="valuesCardModal" class="hidden" role="dialog" aria-modal="true">
+    <div class="values-card-box">
+      <div style="font-size:44px; line-height:1; margin-bottom:8px;">🏆</div>
+      <h2 style="margin:0 0 8px; color:#f5c542;">Tebrikler!</h2>
+      <p style="margin:0; color:#e2e8f0; line-height:1.5;">
+        16 tablonun tamamını ve 400 puan barajını geçtin. Değerler Eğitimi Başarı Kartını kazanma hakkı kazandın!
+      </p>
+      <div class="values-card-nick">
+        <span>Rumuz</span>
+        <strong id="valuesCardNickText">Oyuncu</strong>
+      </div>
+      <div class="values-card-actions">
+        <button type="button" id="valuesCardDownloadBtn" class="values-btn-primary">Kartı İndir (PDF)</button>
+        <button type="button" id="valuesCardCloseBtn" class="values-btn-secondary">Kapat</button>
+      </div>
     </div>
   </div>
-</div>
 
-<script>
-(() => {
-  const STORAGE_KEYS = [
-    'artblast_nick', 'artblast_nickname', 'artblast_user', 'artblast_username',
-    'playerNick', 'nickname', 'nick', 'username'
-  ];
+  <script>
+  (() => {
+    const CLAIM_KEY = "artblast_v66_values_card_claimed";
+    const REQUIRED_LEVELS = 16;
+    const REQUIRED_SCORE = 400;
 
-  function detectNickname(explicitNick) {
-    if (typeof explicitNick === 'string' && explicitNick.trim()) return explicitNick.trim();
+    function getNick() {
+      return (state && typeof state.nick === "string" && state.nick.trim()) ? state.nick.trim() : "Oyuncu";
+    }
 
-    for (const key of STORAGE_KEYS) {
-      const raw = localStorage.getItem(key);
-      if (!raw) continue;
-      try {
-        const parsed = JSON.parse(raw);
-        if (typeof parsed === 'string' && parsed.trim()) return parsed.trim();
-        if (parsed && typeof parsed === 'object') {
-          const candidate = parsed.nick || parsed.nickname || parsed.name || parsed.username;
-          if (typeof candidate === 'string' && candidate.trim()) return candidate.trim();
-        }
-      } catch {
-        if (raw.trim()) return raw.trim();
+    function sanitizeFileName(name) {
+      return (name || "Oyuncu").replace(/[\\/:*?"<>|]+/g, "_").trim() || "Oyuncu";
+    }
+
+    function meetsRequirements() {
+      const doneCount = Array.isArray(state.completed) ? state.completed.length : 0;
+      return doneCount >= REQUIRED_LEVELS && Number(state.score || 0) >= REQUIRED_SCORE;
+    }
+
+    function downloadCardPdf(nick) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 1200;
+      canvas.height = 800;
+      const ctx = canvas.getContext("2d");
+
+      const bg = ctx.createLinearGradient(0, 0, 1200, 800);
+      bg.addColorStop(0, "#0d0820");
+      bg.addColorStop(1, "#26134c");
+      ctx.fillStyle = bg;
+      ctx.fillRect(0, 0, 1200, 800);
+
+      ctx.strokeStyle = "#f5c542";
+      ctx.lineWidth = 14;
+      ctx.strokeRect(36, 36, 1128, 728);
+      ctx.lineWidth = 3;
+      ctx.strokeRect(56, 56, 1088, 688);
+
+      ctx.textAlign = "center";
+      ctx.fillStyle = "#f5c542";
+      ctx.font = 'bold 48px "Segoe UI", Arial, sans-serif';
+      ctx.fillText("ARTBLAST — DEĞERLER EĞİTİMİ KARTI", 600, 175);
+
+      ctx.fillStyle = "#e2e8f0";
+      ctx.font = '28px "Segoe UI", Arial, sans-serif';
+      ctx.fillText("16 Tablo & 400+ Puan Şartı Tamamlandı", 600, 245);
+
+      ctx.fillStyle = "rgba(245, 197, 66, 0.14)";
+      ctx.fillRect(220, 325, 760, 145);
+      ctx.strokeStyle = "#f5c542";
+      ctx.lineWidth = 2;
+      ctx.strokeRect(220, 325, 760, 145);
+
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '22px "Segoe UI", Arial, sans-serif';
+      ctx.fillText("RUMUZ", 600, 368);
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = 'bold 58px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(nick, 600, 438);
+
+      ctx.fillStyle = "#cbd5e1";
+      ctx.font = '24px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(`Puan: ${state.score} · Tamamlanan: ${state.completed.length}/${REQUIRED_LEVELS}`, 600, 565);
+
+      const today = new Date().toLocaleDateString("tr-TR");
+      ctx.fillStyle = "#94a3b8";
+      ctx.font = '22px "Segoe UI", Arial, sans-serif';
+      ctx.fillText(`Tarih: ${today}`, 600, 675);
+
+      const imgData = canvas.toDataURL("image/png");
+      const jsPdfLib = window.jspdf && window.jspdf.jsPDF;
+
+      if (jsPdfLib) {
+        const pdf = new jsPdfLib({ orientation: "landscape", unit: "px", format: [1200, 800] });
+        pdf.addImage(imgData, "PNG", 0, 0, 1200, 800);
+        pdf.save(`ArtBlasT-Degerler-Karti-${sanitizeFileName(nick)}.pdf`);
+      } else {
+        const a = document.createElement("a");
+        a.href = imgData;
+        a.download = `ArtBlasT-Degerler-Karti-${sanitizeFileName(nick)}.png`;
+        a.click();
       }
     }
 
-    const domCandidate = document.querySelector('[data-player-nick], #playerNick, #userNick, .player-nick');
-    if (domCandidate && domCandidate.textContent.trim()) return domCandidate.textContent.trim();
+    function openModal(nick) {
+      const modal = document.getElementById("valuesCardModal");
+      const nickEl = document.getElementById("valuesCardNickText");
+      const dlBtn = document.getElementById("valuesCardDownloadBtn");
+      const closeBtn = document.getElementById("valuesCardCloseBtn");
+      if (!modal || !nickEl || !dlBtn || !closeBtn) return;
 
-    return 'Oyuncu';
-  }
-
-  function sanitizeFileName(name) {
-    return (name || 'Oyuncu').replace(/[\\/:*?"<>|]+/g, '_').trim() || 'Oyuncu';
-  }
-
-  function downloadCardPdf(nick) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 1200;
-    canvas.height = 800;
-    const ctx = canvas.getContext('2d');
-
-    const bg = ctx.createLinearGradient(0, 0, 1200, 800);
-    bg.addColorStop(0, '#0d0820');
-    bg.addColorStop(1, '#26134c');
-    ctx.fillStyle = bg;
-    ctx.fillRect(0, 0, 1200, 800);
-
-    ctx.strokeStyle = '#f5c542';
-    ctx.lineWidth = 14;
-    ctx.strokeRect(36, 36, 1128, 728);
-    ctx.lineWidth = 3;
-    ctx.strokeRect(56, 56, 1088, 688);
-
-    ctx.textAlign = 'center';
-    ctx.fillStyle = '#f5c542';
-    ctx.font = 'bold 48px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('ARTBLAST — DEĞERLER EĞİTİMİ KARTI', 600, 175);
-
-    ctx.fillStyle = '#e2e8f0';
-    ctx.font = '28px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('Tebrikler! Bu kartı kazanma hakkı kazandın.', 600, 245);
-
-    ctx.fillStyle = 'rgba(245, 197, 66, 0.14)';
-    ctx.fillRect(220, 325, 760, 145);
-    ctx.strokeStyle = '#f5c542';
-    ctx.lineWidth = 2;
-    ctx.strokeRect(220, 325, 760, 145);
-
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '22px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('RUMUZ', 600, 368);
-
-    ctx.fillStyle = '#ffffff';
-    ctx.font = 'bold 58px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(nick, 600, 438);
-
-    ctx.fillStyle = '#cbd5e1';
-    ctx.font = '24px "Segoe UI", Arial, sans-serif';
-    ctx.fillText('Tüm değerler eğitimi görevleri tamamlandı.', 600, 565);
-
-    const today = new Date().toLocaleDateString('tr-TR');
-    ctx.fillStyle = '#94a3b8';
-    ctx.font = '22px "Segoe UI", Arial, sans-serif';
-    ctx.fillText(`Tarih: ${today}`, 600, 675);
-
-    const imgData = canvas.toDataURL('image/png');
-    const jsPdfLib = window.jspdf && window.jspdf.jsPDF;
-
-    if (jsPdfLib) {
-      const pdf = new jsPdfLib({ orientation: 'landscape', unit: 'px', format: [1200, 800] });
-      pdf.addImage(imgData, 'PNG', 0, 0, 1200, 800);
-      pdf.save(`ArtBlasT-Degerler-Karti-${sanitizeFileName(nick)}.pdf`);
-    } else {
-      const a = document.createElement('a');
-      a.href = imgData;
-      a.download = `ArtBlasT-Degerler-Karti-${sanitizeFileName(nick)}.png`;
-      a.click();
+      nickEl.textContent = nick;
+      dlBtn.onclick = () => downloadCardPdf(nick);
+      closeBtn.onclick = () => modal.classList.add("hidden");
+      modal.classList.remove("hidden");
     }
-  }
 
-  function unlock(explicitNick) {
-    const nick = detectNickname(explicitNick);
-    const modal = document.getElementById('valuesCardModal');
-    const nickEl = document.getElementById('valuesCardNickText');
-    const dlBtn = document.getElementById('valuesCardDownloadBtn');
-    const closeBtn = document.getElementById('valuesCardCloseBtn');
+    function checkAndUnlock() {
+      if (!meetsRequirements()) return false;
+      const nick = getNick();
+      if (localStorage.getItem(CLAIM_KEY) !== "1") {
+        localStorage.setItem(CLAIM_KEY, "1");
+        if (typeof addLog === "function") {
+          addLog(`${nick}, Değerler Eğitimi Başarı Kartını kazandı.`);
+          saveState();
+        }
+        openModal(nick);
+        return true;
+      }
+      return false;
+    }
 
-    if (!modal || !nickEl || !dlBtn || !closeBtn) return;
+    // Bölüm bitince otomatik kontrol et
+    const origRenderAll = window.renderAll;
+    const origSaveState = saveState;
+    let lastCheckedKey = "";
+    const hookCheck = () => {
+      const key = `${state.completed.length}:${state.score}`;
+      if (key !== lastCheckedKey) {
+        lastCheckedKey = key;
+        checkAndUnlock();
+      }
+    };
+    setInterval(hookCheck, 800);
 
-    nickEl.textContent = nick;
-    dlBtn.onclick = () => downloadCardPdf(nick);
-    closeBtn.onclick = () => modal.classList.add('hidden');
-    modal.classList.remove('hidden');
-  }
-
-  window.ArtBlasTValuesCard = { unlock };
-})();
-
-</script>
+    window.ArtBlasTValuesCard = {
+      checkAndUnlock,
+      openPreview: () => openModal(getNick()),
+      status: () => ({
+        completed: state.completed.length,
+        requiredLevels: REQUIRED_LEVELS,
+        score: state.score,
+        requiredScore: REQUIRED_SCORE,
+        claimed: localStorage.getItem(CLAIM_KEY) === "1"
+      })
+    };
+  })();
   </script>
 </body>
 </html>
