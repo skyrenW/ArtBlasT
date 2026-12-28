@@ -264,20 +264,124 @@
     .log-row { padding: 8px 10px; border-radius: 10px; background: var(--panel-2); border: 1px solid var(--line); }
 
     #maintenanceScreen {
-  position: fixed;
-  inset: 0;
-  z-index: 200;
-  background: #07050f;
-  display: grid;
-  place-items: center;
-  padding: 20px;
-  text-align: center;
-}
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #07050f;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+      text-align: center;
+    }
+    #maintenanceScreen.hidden,
+    #maintenanceScreen[hidden] {
+      display: none;
+    }
 
-#maintenanceScreen.hidden,
-#maintenanceScreen[hidden] {
-  display: none;
-}
+    /* === HER TABLO SONU DEĞER KARTI MODALI === */
+    .level-value-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 9999;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      background: rgba(10, 6, 24, 0.8);
+      backdrop-filter: blur(8px);
+    }
+    .level-value-backdrop.is-open {
+      display: flex;
+    }
+    .level-value-card {
+      width: min(440px, 100%);
+      border-radius: 24px;
+      padding: 22px;
+      color: #f8f5ff;
+      background: linear-gradient(160deg, #241347 0%, #3d1f73 55%, #1c1036 100%);
+      border: 2px solid rgba(245, 197, 66, 0.88);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.58);
+      text-align: center;
+    }
+    .level-value-badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #1d1035;
+      background: #f5c542;
+    }
+    .level-value-img-wrap {
+      margin: 14px auto;
+      width: min(260px, 78vw);
+      aspect-ratio: 3 / 4;
+      border-radius: 18px;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(245, 197, 66, 0.48);
+    }
+    .level-value-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+      display: none;
+    }
+    .level-value-img-wrap.has-img img {
+      display: block;
+    }
+    .level-value-img-wrap.has-img .level-value-emoji {
+      display: none;
+    }
+    .level-value-emoji {
+      font-size: 64px;
+      line-height: 1;
+    }
+    .level-value-title {
+      margin: 6px 0 4px;
+      font-size: 24px;
+      font-weight: 800;
+    }
+    .level-value-desc {
+      margin: 0 0 10px;
+      font-size: 14px;
+      line-height: 1.45;
+      color: rgba(248, 245, 255, 0.92);
+    }
+    .level-value-slogan {
+      margin: 0 0 16px;
+      padding: 10px 12px;
+      border-radius: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffe28a;
+      background: rgba(255, 255, 255, 0.08);
+    }
+    .level-value-actions {
+      display: flex;
+      gap: 10px;
+    }
+    .level-value-btn {
+      flex: 1;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .level-value-btn--primary {
+      color: #1c1036;
+      background: #f5c542;
+    }
+    .level-value-btn--secondary {
+      color: #fff;
+      background: rgba(255, 255, 255, 0.14);
+    }
   </style>
 </head>
 <body>
@@ -466,6 +570,23 @@
       <h2>⚙ Bakım Modu Aktif</h2>
       <p style="color:var(--muted);">Sistem şu an güncelleniyor. Admin şifresiyle giriş yapıp kapatabilirsin.</p>
       <button class="btn warn" id="btnMaintAdminOpen"><svg class="ico-svg ico-shield"><use href="#icon-shield"/></svg> Admin Girişi</button>
+    </div>
+  </div>
+
+  <div id="levelValueModal" class="level-value-backdrop" role="dialog" aria-modal="true" aria-labelledby="levelValueTitle">
+    <div class="level-value-card">
+      <span id="levelValueBadge" class="level-value-badge">Tablo 1 Tamamlandı</span>
+      <div id="levelValueImgWrap" class="level-value-img-wrap">
+        <span id="levelValueEmoji" class="level-value-emoji">♻️</span>
+        <img id="levelValueImg" alt="" />
+      </div>
+      <h3 id="levelValueTitle" class="level-value-title">Sorumluluk</h3>
+      <p id="levelValueDesc" class="level-value-desc"></p>
+      <div id="levelValueSlogan" class="level-value-slogan"></div>
+      <div class="level-value-actions">
+        <button type="button" id="levelValueCloseBtn" class="level-value-btn level-value-btn--secondary">Kapat</button>
+        <button type="button" id="levelValueNextBtn" class="level-value-btn level-value-btn--primary">Sonraki Tablo</button>
+      </div>
     </div>
   </div>
 
@@ -826,24 +947,37 @@
 
       const remaining = state.board.filter(x => x === null).length;
       if (remaining === 0) {
-        if (!state.completed.includes(state.activeLevelId)) {
-          state.completed.push(state.activeLevelId);
+        const finishedLevelId = state.activeLevelId;
+        if (!state.completed.includes(finishedLevelId)) {
+          state.completed.push(finishedLevelId);
           state.tokens += 25;
           state.score += 15;
-          addLog(`${state.nick}, Bölüm ${state.activeLevelId} tablosunu tamamladı (+25 jeton).`);
+          addLog(`${state.nick}, Bölüm ${finishedLevelId} tablosunu tamamladı (+25 jeton).`);
         }
-        if (state.unlockedLevel < CAP_LEVELS.length && state.activeLevelId === state.unlockedLevel) {
+        if (state.unlockedLevel < CAP_LEVELS.length && finishedLevelId === state.unlockedLevel) {
           state.unlockedLevel += 1;
         }
-        state.statusMode = "cleared";
-      } else {
-        const hasAny = state.tray.some(b => b && canPlaceAt(b, b.homeR, b.homeC));
-        if (!hasAny) {
-          state.tray = state.tray.map(b => b ? createPuzzlePiece() : null);
-        }
-        if (state.tray.every(x => x === null)) refillTray();
-        state.statusMode = null;
+        syncLeaderboard();
+        saveState();
+        renderAll();
+
+        window.ArtBlasTLevelCards?.onLevelComplete(finishedLevelId, () => {
+          state.statusMode = "cleared";
+          saveState();
+          renderAll();
+          if (finishedLevelId >= CAP_LEVELS.length) {
+            window.ArtBlasTValuesCard?.checkAndUnlock?.();
+          }
+        });
+        return true;
       }
+
+      const hasAny = state.tray.some(b => b && canPlaceAt(b, b.homeR, b.homeC));
+      if (!hasAny) {
+        state.tray = state.tray.map(b => b ? createPuzzlePiece() : null);
+      }
+      if (state.tray.every(x => x === null)) refillTray();
+      state.statusMode = null;
 
       syncLeaderboard();
       saveState();
@@ -1224,6 +1358,10 @@
       state.undoStack = [];
       state.board = Array(state.gridCols * state.gridRows).fill(null);
       refillTray();
+      try {
+        localStorage.removeItem("artblast_unlocked_value_cards_v1");
+        localStorage.removeItem("artblast_v66_values_card_claimed");
+      } catch (_) {}
       addLog("İlerleme sıfırlandı.");
       saveState();
       renderAll();
@@ -1238,7 +1376,107 @@
       handle: "skyren_w",
       adminNick: "kaanorl_",
       version: "v66-caps"
-   });
+    });
+  </script>
+
+  <script>
+  (() => {
+    const VALUE_CARDS = [
+      { key: "01_Sorumluluk", title: "Sorumluluk", emoji: "🌍", desc: "Yaptığımız her işte sorumluluk sahibiyiz.", slogan: "Daha yaşanabilir bir dünya için!" },
+      { key: "02_Tasarruf", title: "Tasarruf", emoji: "💧", desc: "Kaynakları bilinçli kullanmak geleceğimizi korur.", slogan: "Tasarruf et, doğayı koru!" },
+      { key: "03_Duyarlilik", title: "Duyarlılık", emoji: "💜", desc: "Doğaya ve canlılara karşı duyarlı olalım.", slogan: "Duyarlı ol, fark yarat!" },
+      { key: "04_Sabir", title: "Sabır", emoji: "⏳", desc: "Doğru olanı yapmak için sabırlı olmalıyız.", slogan: "Sabır, başarının anahtarıdır!" },
+      { key: "05_Is_Birligi", title: "İş Birliği", emoji: "🧩", desc: "Birlikte daha güçlü ve daha başarılıyız.", slogan: "El ele, daha temiz bir dünya!" },
+      { key: "06_Temizlik", title: "Temizlik", emoji: "♻️", desc: "Temiz bir çevre, sağlıklı bir yaşam demektir.", slogan: "Temiz çevre, mutlu yarınlar!" },
+      { key: "07_Saygi", title: "Saygı", emoji: "🌱", desc: "Doğaya, insanlara ve tüm canlılara saygı duyalım.", slogan: "Saygı, daha iyi bir dünya demektir!" },
+      { key: "08_Yardimlasma", title: "Yardımlaşma", emoji: "🤝", desc: "İhtiyacı olanlara yardım etmek iyilik getirir.", slogan: "Bir iyilik, bin mutluluk!" },
+      { key: "09_Bilincli_Tuketim", title: "Bilinçli Tüketim", emoji: "🛍️", desc: "Sadece ihtiyacımız kadar tüketelim.", slogan: "Bilinçli tüket, geleceği koru!" },
+      { key: "10_Doga_Sevgisi", title: "Doğa Sevgisi", emoji: "🌳", desc: "Doğayı sevmek, geleceğimizi sevmektir.", slogan: "Doğayı koru, yaşamı yaşat!" },
+      { key: "11_Adalet", title: "Adalet", emoji: "⚖️", desc: "Herkese eşit davranalım, hakkaniyeti gözetelim.", slogan: "Adalet, daha güçlü bir toplum demektir!" },
+      { key: "12_Hosgoru", title: "Hoşgörü", emoji: "🕊️", desc: "Farklılıkları kabul edelim, barış içinde yaşayalım.", slogan: "Hoşgörü, sevgi demektir!" },
+      { key: "13_Sevgi", title: "Sevgi", emoji: "❤️", desc: "Doğayı, insanları ve yaşamı sevelim.", slogan: "Sevgiyle daha güzel bir dünya!" },
+      { key: "14_Paylasma", title: "Paylaşma", emoji: "🎁", desc: "Sahip olduklarımızı paylaşarak çoğaltalım.", slogan: "Paylaş, mutluluğu artır!" },
+      { key: "15_Cevre_Bilinci", title: "Çevre Bilinci", emoji: "🌐", desc: "Doğayı korumak hepimizin sorumluluğudur.", slogan: "Doğayı koru, geleceği kurtar!" }
+    ];
+
+    const STORAGE_KEY = "artblast_unlocked_value_cards_v1";
+    const backdrop = document.getElementById("levelValueModal");
+    const badgeEl = document.getElementById("levelValueBadge");
+    const imgWrap = document.getElementById("levelValueImgWrap");
+    const imgEl = document.getElementById("levelValueImg");
+    const emojiEl = document.getElementById("levelValueEmoji");
+    const titleEl = document.getElementById("levelValueTitle");
+    const descEl = document.getElementById("levelValueDesc");
+    const sloganEl = document.getElementById("levelValueSlogan");
+    const closeBtn = document.getElementById("levelValueCloseBtn");
+    const nextBtn = document.getElementById("levelValueNextBtn");
+
+    let onContinueCallback = null;
+    let lastShownGuard = "";
+
+    function loadUnlocked() {
+      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"); }
+      catch { return []; }
+    }
+
+    function saveUnlocked(key) {
+      const list = new Set(loadUnlocked());
+      list.add(key);
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify([...list])); } catch {}
+    }
+
+    function closeModal(runNext = false) {
+      backdrop.classList.remove("is-open");
+      lastShownGuard = "";
+      const cb = onContinueCallback;
+      onContinueCallback = null;
+      if (runNext && typeof cb === "function") cb();
+    }
+
+    function openForLevel(levelIndex = 1, onContinue = null) {
+      const safeIndex = Math.max(1, Number(levelIndex) || 1);
+      const card = VALUE_CARDS[(safeIndex - 1) % VALUE_CARDS.length];
+      onContinueCallback = onContinue;
+
+      badgeEl.textContent = `Tablo ${safeIndex} Tamamlandı · Değer Kartı`;
+      titleEl.textContent = card.title;
+      descEl.textContent = card.desc;
+      sloganEl.textContent = card.slogan;
+      emojiEl.textContent = card.emoji;
+      imgEl.alt = `${card.title} Değer Kartı`;
+      nextBtn.textContent = safeIndex >= 16 ? "Başarı Kartını Gör" : "Sonraki Tablo";
+
+      const candidateSrc = `./${card.key}.png`;
+      imgWrap.classList.remove("has-img");
+      imgEl.onload = () => imgWrap.classList.add("has-img");
+      imgEl.onerror = () => imgWrap.classList.remove("has-img");
+      imgEl.src = candidateSrc;
+
+      backdrop.classList.add("is-open");
+    }
+
+    function triggerForLevel(levelIndex, onContinue) {
+      const safeIndex = Math.max(1, Number(levelIndex) || 1);
+      const card = VALUE_CARDS[(safeIndex - 1) % VALUE_CARDS.length];
+      const guard = `${safeIndex}:${card.key}`;
+      if (backdrop.classList.contains("is-open") && lastShownGuard === guard) return;
+      lastShownGuard = guard;
+      saveUnlocked(card.key);
+      openForLevel(safeIndex, onContinue);
+    }
+
+    closeBtn.addEventListener("click", () => closeModal(false));
+    nextBtn.addEventListener("click", () => closeModal(true));
+    backdrop.addEventListener("click", (e) => {
+      if (e.target === backdrop) closeModal(false);
+    });
+
+    window.ArtBlasTLevelCards = {
+      cards: VALUE_CARDS,
+      getUnlocked: loadUnlocked,
+      onLevelComplete: triggerForLevel
+    };
+  })();
   </script>
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -1401,6 +1639,7 @@
     }
 
     function checkAndUnlock() {
+      if (document.getElementById("levelValueModal")?.classList.contains("is-open")) return false;
       if (!meetsRequirements()) return false;
       const nick = getNick();
       if (localStorage.getItem(CLAIM_KEY) !== "1") {
@@ -1415,11 +1654,9 @@
       return false;
     }
 
-    // Bölüm bitince otomatik kontrol et
-    const origRenderAll = window.renderAll;
-    const origSaveState = saveState;
     let lastCheckedKey = "";
     const hookCheck = () => {
+      if (state.statusMode === "cleared" && state.activeLevelId < CAP_LEVELS.length) return;
       const key = `${state.completed.length}:${state.score}`;
       if (key !== lastCheckedKey) {
         lastCheckedKey = key;
